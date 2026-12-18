@@ -1,0 +1,408 @@
+{
+  "platforms": [
+    {
+      "slug": "windows",
+      "path": "/guides/windows",
+      "osName": "Windows 10 / 11",
+      "title": "Windows 客户端使用教程｜Clash Verge Rev 与 v2rayN 标准化配置手册",
+      "description": "面向 Windows 10/11 桌面系统的代理客户端安装、订阅导入、TUN 虚拟网卡开启及常见系统代理冲突排查指南。",
+      "recommendedClients": [
+        {
+          "name": "Clash Verge Rev",
+          "kernel": "Mihomo (Clash Meta)",
+          "license": "开源免费",
+          "bestFor": "全协议支持、UI 现代、分流规则直观"
+        },
+        {
+          "name": "v2rayN",
+          "kernel": "Xray-core / sing-box",
+          "license": "开源免费",
+          "bestFor": "轻量级单进程、多协议调试与自定义路由"
+        },
+        {
+          "name": "FlClash",
+          "kernel": "Mihomo",
+          "license": "开源免费",
+          "bestFor": "桌面与移动端统一界面、低内存占用"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 核验安装包来源并完成基础安装",
+          "detail": "优先从项目官方 GitHub Release 下载带签名校验的安装包（x64 或 arm64 对应架构），避免在第三方网盘搜索下载未知修改版。"
+        },
+        {
+          "step": "2. 导入机场订阅链接并更新配置文件",
+          "detail": "在机场控制台复制 Clash / Meta 专属订阅地址，粘贴至客户端「订阅 / Profiles」栏点击导入，确认拉取成功并显示节点数量。"
+        },
+        {
+          "step": "3. 选择规则模式（Rule）与节点测速",
+          "detail": "将代理模式保持为「规则（Rule）」，使国内网站直连不耗费套餐流量；进入节点列表执行一次并发测速，挑选延迟稳定的专线或中转节点。"
+        },
+        {
+          "step": "4. 按需切换「系统代理」或「TUN 虚拟网卡」",
+          "detail": "日常浏览器检索开启「系统代理」即可；若需要让终端 Git、Docker、Python 脚本或桌面游戏客户端同步走代理，请先安装服务模式后开启 TUN 模式。"
+        }
+      ],
+      "tips": [
+        "若同时使用系统自带安全中心或其他加速软件，请放行 mihomo.exe 并避免端口 7890/7897 冲突。",
+        "关机或退出客户端前建议关闭系统代理，防止系统残留 127.0.0.1 代理地址导致断网。"
+      ],
+      "faq": [
+        {
+          "q": "系统代理和 TUN 模式该如何选择？日常全部一直开着 TUN 更好吗？",
+          "a": "日常只用浏览器访问网页，或者工作机还需要连接公司内部 SSL VPN/OA 系统办公时，保持轻量级“系统代理模式”最安全，完全不侵入修改系统路由表；当需要使用终端 CLI（git/curl/npm）、WSL2、Docker 或不支持系统代理的独立软件且未连接企业 VPN 时，再切换开启 Service Mode 服务权限下的 TUN 模式。"
+        },
+        {
+          "q": "旧版 Clash for Windows 导入订阅之后节点为空或者连不上怎么解决？",
+          "a": "原版 Clash 核心早已停止开发维护，完全不认识现代主流机场订阅下发的 VLESS、Reality 和 Hysteria2 协议字段。请直接卸载旧程序，前往 GitHub 官方项目仓库下载安装 Clash Verge Rev 或最新版 v2rayN，然后重新粘贴官方订阅链接拉取配置即可完整恢复节点显示。"
+        },
+        {
+          "q": "电脑强退客户端或断电重启后，不开代理连国内百度或微信都上不去怎么办？",
+          "a": "这是因为异常退出的程序来不及自动还原 Windows 注册表代理设置或虚拟网卡 DNS 地址。若此前仅开系统代理，只需进入 Windows 设置 -> 网络和 Internet -> 代理，关闭“使用代理服务器”即可；若此前开了 TUN，进入网卡适配器将 IPv4 DNS 改回“自动获取”并在终端运行 ipconfig /flushdns 即可秒级恢复。"
+        }
+      ],
+      "overview": [
+        "Windows 10 与 Windows 11 是桌面办公、科研检索与工程开发使用频次最高的终端系统。在现代协议标准下，曾经风靡一时的原版 Clash for Windows 已归档停止迭代且无法识别 23 家建档品牌普遍使用的 VLESS 与 Reality 参数；当前新装与老机升级建议统一锁定内置 Mihomo 内核的 Clash Verge Rev，或基于 Xray/sing-box 多引擎体系的最新版 v2rayN，兼顾易用性、定时订阅更新与长连接稳定性。",
+        "在模式治理上，Windows 用户最关键的区分是识别「系统代理」与「TUN 虚拟网卡」的能力边界：普通 Chrome/Edge 浏览器遵循系统代理即可，但命令行终端（PowerShell、Git、pip、npm）、WSL2、Docker 与微软 UWP 沙盒应用则必须借助安装 Service Mode 驱动后的 TUN 模式或定向终端环境变量才能接管出境请求。同时切忌将代理 TUN 模式与公司企业 VPN 或第三方游戏加速器并行同开，避免路由跃点数抢夺引发系统瞬断。"
+      ]
+    },
+    {
+      "slug": "macos",
+      "path": "/guides/macos",
+      "osName": "macOS (Apple Silicon / Intel)",
+      "title": "macOS 客户端使用教程｜Clash Verge Rev、Stash 与 Surge 配置详解",
+      "description": "macOS 苹果电脑代理客户端选型指南，覆盖 Apple M 系列芯片安装权限处理、系统增强模式及终端环境变量配置。",
+      "recommendedClients": [
+        {
+          "name": "Clash Verge Rev",
+          "kernel": "Mihomo",
+          "license": "开源免费",
+          "bestFor": "免费全能、支持 Reality/Hysteria2 与自定义脚本"
+        },
+        {
+          "name": "Stash",
+          "kernel": "Clash 兼容增强",
+          "license": "付费买断/订阅",
+          "bestFor": "原生 SwiftUI 体验、与 iOS/iPadOS iCloud 同步"
+        },
+        {
+          "name": "Surge for Mac",
+          "kernel": "闭源高性能自研",
+          "license": "商业授权",
+          "bestFor": "专业开发者抓包、网络诊断与复杂网关接管"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 区分 Apple Silicon 与 Intel 架构安装",
+          "detail": "M1/M2/M3/M4 芯片务必下载 `aarch64` / `arm64` 安装包以获得原生低功耗性能；首次打开若提示无法验证开发者，在「系统设置 - 隐私与安全性」中点击仍要打开。"
+        },
+        {
+          "step": "2. 导入配置文件并配置定时更新",
+          "detail": "粘贴机场订阅后，建议开启每 24 小时自动更新订阅，确保节点 IP 或域名变更时自动同步。"
+        },
+        {
+          "step": "3. 开启系统代理与增强模式（Enhanced / TUN）",
+          "detail": "macOS 菜单栏状态图标可一键启用「设置为系统代理」；若使用 Terminal、Homebrew、Xcode 或容器开发，建议开启增强模式（utun 虚拟网卡）。"
+        },
+        {
+          "step": "4. 验证终端直连与代理分流",
+          "detail": "在终端运行 `curl -I https://www.google.com` 验证代理连通性，同时确认国内镜像源保持直连速度。"
+        }
+      ],
+      "tips": [
+        "macOS 开启 TUN 模式后，请检查「系统设置 - 网络 - VPN 与过滤」内不要同时运行多个互斥 VPN 工具。",
+        "搭配浏览器与终端开发时，可将本地 `127.0.0.1` 和 `.local` 域加入跳过代理列表。"
+      ],
+      "faq": [
+        {
+          "q": "为什么打开部分新版开源 Mac 客户端时提示“软件已损坏，建议移到废纸篓”？",
+          "a": "绝大多数开源免费客户端并没有向苹果官方每年缴纳开发者企业签名或公证费用，下载后系统 Gatekeeper 会为其附加隔离保护属性。只要确认你是从真实官方 GitHub Releases 仓库下载并匹配对 M 系列 Apple Silicon（aarch64）或 Intel（x64）正确芯片架构版本，在“系统设置 -> 隐私与安全性”底部允许“仍要打开”即可合规授权运行。"
+        },
+        {
+          "q": "MacBook 每次合盖休眠过夜、早上打开后网页与终端就卡住不通怎么处理？",
+          "a": "这是因为旧的 TCP 长连接会话在网卡休眠期间已超时失效，而客户端或者系统内置的私有 DNS 接口没有及时收到重置信号。建议在客户端配置开启“网络切换自动重置连接”，或直接在需要终端下载时点亮服务模式下的增强 TUN 模式；若偶发断网仅需顺手在客户端右键执行一次重连核心或刷新接口。"
+        },
+        {
+          "q": "Safari 与 Chrome 上网很顺畅，但 iTerm2 命令行里用 Homebrew 或 Git 为什么依然报错超时？",
+          "a": "macOS 系统终端环境（zsh/bash）默认不会自动继承图形界面中的系统 HTTP/SOCKS 代理配置。你有两种官方做法解决：要么开启客户端“增强模式（TUN）”接管所有网络层出口请求；要么直接在 `~/.zshrc` 里添加环境变量快捷别名（`export https_proxy=http://127.0.0.1:7897`），只在终端有代理需求时临时启用即可。"
+        }
+      ],
+      "overview": [
+        "macOS（覆盖 M1–M4 系列 Apple Silicon 与早期 Intel 芯片设备）在代理软件选择方面拥有桌面平台最优雅的一体化生态，但在 macOS Sonoma 与 Sequoia 等近年新版系统中，苹果收紧了第三方网络扩展（Network Extension）、辅助服务权限授权以及未公证开源安装包的安全拦截机制，因此首次安装与每次跨系统升级时尤其需要按规范放行权限。",
+        "工具选型上，希望完全开源免费且无缝吃透标准 Clash YAML 订阅的用户，Mac 首选原生 ARM64 编译的 Clash Verge Rev（Mihomo 内核）；对苹果生态多端美观同步要求极高或需跨 Mac/iPhone/iPad 配合的用户，可选用 Stash；而专业网络调试开发者或习惯高阶脚本控制的用户则拥有商业旗舰 Surge 作为终极选择。务必注意定期检查休眠重连行为与代理退出后的系统网络清理开关。"
+      ]
+    },
+    {
+      "slug": "linux",
+      "path": "/guides/linux",
+      "osName": "Linux (Ubuntu / Debian / Arch)",
+      "title": "Linux 客户端使用教程｜桌面端 GUI 与无桌面 mihomo systemd 部署指南",
+      "description": "面向 Linux 桌面发行版与无桌面开发工作站的代理配置手册，包含 AppImage/deb 安装、systemd 服务托管与 Web 面板管理。",
+      "recommendedClients": [
+        {
+          "name": "mihomo (CLI + systemd)",
+          "kernel": "Mihomo",
+          "license": "开源免费",
+          "bestFor": "服务器/无桌面环境、SSH 远程管理与透明网关"
+        },
+        {
+          "name": "Clash Verge Rev (.deb / .AppImage)",
+          "kernel": "Mihomo",
+          "license": "开源免费",
+          "bestFor": "Ubuntu / Fedora / Arch GNOME/KDE 桌面用户"
+        },
+        {
+          "name": "sing-box",
+          "kernel": "sing-box",
+          "license": "开源免费",
+          "bestFor": "极简二进制、原生 systemd 集成与精细路由"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 桌面环境或二进制内核准备",
+          "detail": "Ubuntu/Debian 桌面用户可直接安装 `.deb` 包；无桌面终端环境建议下载对应 `linux-amd64` 或 `linux-arm64` 的 `mihomo` 二进制至 `/usr/local/bin/mihomo`。"
+        },
+        {
+          "step": "2. 拉取配置并设置外部控制端口",
+          "detail": "将机场提供的 Clash 配置保存为 `/etc/mihomo/config.yaml`，确保开启 `external-controller: 127.0.0.1:9090` 以便通过浏览器面板切换节点。"
+        },
+        {
+          "step": "3. 使用 systemd 注册守护进程",
+          "detail": "编写 `/etc/systemd/system/mihomo.service` 并执行 `systemctl enable --now mihomo`，实现开机自启与日志自动归档至 journald。"
+        },
+        {
+          "step": "4. 配置 Shell 环境变量或 TUN 接管",
+          "detail": "在 `~/.bashrc` 或 `~/.zshrc` 中添加快捷代理开关函数（设置 `http_proxy=http://127.0.0.1:7890`），需要全局接管 Docker 或 APT 时可配置 TUN。"
+        }
+      ],
+      "tips": [
+        "若宿主机同时运行 Docker，请注意避免 198.18.0.0/16 Fake-IP 网段与自定义 bridge 网段发生冲突。",
+        "无桌面环境下切勿将 external-controller 直接绑定 0.0.0.0 且不设置 secret 密钥。"
+      ],
+      "faq": [
+        {
+          "q": "服务器终端已经 export 了代理变量，为什么 docker pull 拉镜像依然报错网络不通？",
+          "a": "因为 `docker pull` 是命令行向系统后台一直在运转的 `dockerd` 守护进程发送指令，真正的网络镜像层请求是由 `dockerd` 进程发起的，它完全无法读取你当前 SSH 会话窗口里导出的临时环境变量。必须新建 `/etc/systemd/system/docker.service.d/http-proxy.conf` 为 Docker 服务本身配置 `HTTPS_PROXY` 与 `NO_PROXY` 并重启守护进程才会生效。"
+        },
+        {
+          "q": "在无桌面远程云主机或软路由 Linux 上启用 TUN 模式需要注意什么致命风险？",
+          "a": "如果未配置精细的策略路由排除（例如未保护公网入站管理接口 IP 或漏掉局域网和 SSH 22 端口回包直连规则），直接开启全路由接管的 TUN 虚拟网卡会在三秒内导致你的 SSH 远程控制终端断联卡死。线上无桌面主机优先推荐 Mixed Port + 环境变量按需代理方案，如确实要用透明隧道务必先挂 5 分钟自动复位保险任务并测试策略路由回程。"
+        },
+        {
+          "q": "Ubuntu 系统开启客户端本地 DNS 监听时报错 53 端口被占用怎么修复？",
+          "a": "新版 Ubuntu/Debian 桌面与服务端通常自带了 `systemd-resolved` 占位监听着 `127.0.0.53:53`。不需要强行删掉系统 DNS 服务，最安全的做法是在 Mihomo/sing-box 配置中把自身内部 DNS 监听改到高端口（例如 `1053`），仅作为后端解析池配合 TUN 自动转发或环境变量使用，避免直接争抢系统的 53 端口引发断网风险。"
+        }
+      ],
+      "overview": [
+        "Linux 环境跨度极大，涵盖带有 GNOME/KDE 桌面环境的日常工作站（Ubuntu Desktop、Arch Linux、Fedora）以及长期纯黑框 SSH 远程运维的云主机与家庭 HomeLab NAS 服务器（Debian / Rocky Linux）。两类环境对客户端的配置哲学截然不同，绝不可把桌面无脑点开的全局模式生搬硬套到无界面线上服务器中。",
+        "针对桌面 Linux 发行版，直接下载对应系统格式的 Clash Verge Rev 安装包（`.deb`/`.rpm`）或 sing-box GUI 即可像 Windows 一样管理订阅规则与系统代理；而在无头服务器和 Docker 宿主机上，安全规范的最佳实践是通过 `systemd` 托管 Mihomo/sing-box 守护进程并只暴露 `127.0.0.1` 混合本地端口，再针对性向交互 Shell、`apt` 及 `dockerd` 守护服务注入代理环境变量，从根源避免 SSH 管理会话失联事故。"
+      ]
+    },
+    {
+      "slug": "ios",
+      "path": "/guides/ios",
+      "osName": "iOS (iPhone)",
+      "title": "iOS 客户端使用教程｜Shadowrocket、Stash 与 Quantumult X 上手指南",
+      "description": "iPhone 端代理工具购买下载注意事项（外区 Apple ID）、一键导入订阅、规则分流及蜂窝网络省电设置教程。",
+      "recommendedClients": [
+        {
+          "name": "Shadowrocket (小火箭)",
+          "kernel": "自研多协议",
+          "license": "App Store 一次性付费",
+          "bestFor": "全协议支持最全、上手最快、轻量省电"
+        },
+        {
+          "name": "Stash",
+          "kernel": "Clash 兼容",
+          "license": "App Store 订阅/买断",
+          "bestFor": "与桌面 Clash 配置无缝一致、UI 清晰"
+        },
+        {
+          "name": "Quantumult X",
+          "kernel": "自研高性能",
+          "license": "App Store 一次性付费",
+          "bestFor": "进阶分流规则、脚本重写与网络调试"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 通过合规外区 App Store 获取正版客户端",
+          "detail": "由于区域商店限制，需使用非国区 Apple ID 在 App Store 搜索并购买下载正版客户端。切勿使用陌生共享账号登录系统级 iCloud，仅在 App Store 媒体与购买项目中切换。"
+        },
+        {
+          "step": "2. 一键导入或手动粘贴订阅链接",
+          "detail": "在手机浏览器打开机场控制台点击「一键导入」，或复制订阅 URL 后在 App 右上角选择「+ -> 类型 Subscribe」粘贴保存。"
+        },
+        {
+          "step": "3. 将全局路由切换为「配置（Config）」",
+          "detail": "以 Shadowrocket 为例，将首页「全局路由」设为「配置」并选用包含国内直连规则的列表，避免国内微信、支付宝和网盘流量绕道海外。"
+        },
+        {
+          "step": "4. 授权 VPN 配置并完成连通测试",
+          "detail": "首次打开连接开关时需通过面容 ID 授权系统添加 VPN 描述文件，随后进行连通性测试即可正常使用。"
+        }
+      ],
+      "tips": [
+        "地铁、电梯等弱网切网频繁的场景，可优先选择机场提供的 Hysteria2 或 Reality 节点。",
+        "开启「按需连接」可在回到信任局域网或特定条件下自动管理代理状态。"
+      ],
+      "faq": [
+        {
+          "q": "外区 Apple ID 切换下载软件安全注意事项有哪些？会锁死我的手机吗？",
+          "a": "只要绝对不从网盘或卖家处购买并登录他人共用的“共享 Apple ID”，且无论何时都不要把外区账号填到「系统设置最顶部主账户（iCloud）」栏位里，就不会有被别人远程锁机的风险。最安全操作是用本人邮箱亲手注册个外区个人号，并只打开蓝色图标的 **App Store** 商店右上角切换账号下载或通过官方礼品卡充值正版软件，下载完随时切换回国内主 ID 日常使用。"
+        },
+        {
+          "q": "为什么我开着代理刷几十分钟微信后，手机偶尔发烫或者发现境外网页突然断了需要重开开关？",
+          "a": "第一请立刻核查软件中的路由设置是否为“配置（规则模式）”而不是全部加密转发的“代理（全局模式）”；第二检查是否导入了包含数万至十几万条正则过滤条件的超大型去广告或全量域名分流配置——这极易撑爆 iOS 给后台隧道扩展限制的内存天花板引发系统强杀（OOM），把规则集切换为精简轻量模式并关闭不必要全局 HTTPS 解密即可显著降温并保持持久在线。"
+        },
+        {
+          "q": "在 iPhone 上用 VLESS + Reality 订阅节点，买 Shadowrocket 还是 Stash 更好？",
+          "a": "两者在最新版均已完整支持 VLESS 与 Reality、Hysteria2 现代协议。如果你只需要导入订阅链接安稳上外网、追求极致轻量低耗电和低一次性购入成本，Shadowrocket 是大多数 iPhone 用户的最高性价比选择；如果你电脑端正在精细维护一套复杂的 Clash YAML 策略组希望跨终端同步一致，选支持 YAML 语法与 iCloud 同步的 Stash 会更契合。"
+        }
+      ],
+      "overview": [
+        "在 Apple iPhone 生态下部署网络工具，关键认知只有两条：合规安全的客户端获取通道（绝不用来历不明的共享公用账号登录 iCloud），以及受限内存沙盒约束下的轻量规则配置习惯。由于中国大陆区 App Store 不上架代理相关工具，所有正版客户端（Shadowrocket、Stash、Quantumult X、Surge）均需切换由自己个人持有的外区 Apple ID 登录 App Store 下载。",
+        "系统机理上，iOS 所有网络接管程序一律通过苹果官方框架 `NetworkExtension`（NE）隧道扩展实现，苹果对扩展进程分配的后台常驻运行内存极为克制。因此 iPhone 端极其适合选用轻量高效的 Shadowrocket 或经过精简规则处理的 Stash，务必将路由模式保持在基于规则自动分流的“配置（Config）”状态下，既能在外顺畅办公与调用 AI，又让国内高频软件全程直连省电不绕弯。"
+      ]
+    },
+    {
+      "slug": "android",
+      "path": "/guides/android",
+      "osName": "Android",
+      "title": "Android 客户端使用教程｜Clash Meta for Android 与 v2rayNG 配置与分应用代理",
+      "description": "安卓手机与平板客户端下载校验、订阅导入、分应用绕过（Bypass）及后台防杀进程保活设置指南。",
+      "recommendedClients": [
+        {
+          "name": "Clash Meta for Android (CMFA)",
+          "kernel": "Mihomo",
+          "license": "开源免费",
+          "bestFor": "兼容 Clash 规则、支持 Reality/HY2、分应用代理易用"
+        },
+        {
+          "name": "v2rayNG",
+          "kernel": "Xray-core",
+          "license": "开源免费",
+          "bestFor": "老机型兼容性好、界面极简、单节点管理直观"
+        },
+        {
+          "name": "FlClash / NekoBox",
+          "kernel": "Mihomo / sing-box",
+          "license": "开源免费",
+          "bestFor": "现代跨平台体验、完整协议簇支持"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 选择对应 CPU 架构的官方 APK",
+          "detail": "现代安卓手机通常安装 `arm64-v8a` 版本安装包；安装前建议对照发布页校验 SHA256 或确认开源仓库来源。"
+        },
+        {
+          "step": "2. 新建配置并导入订阅链接",
+          "detail": "在「配置 -> 新建 -> 从 URL 导入」填入机场订阅链接，设置自动更新间隔为 1440 分钟（24 小时）。"
+        },
+        {
+          "step": "3. 配置「访问控制（分应用代理）」",
+          "detail": "在「设置 -> 网络 -> 访问控制模式」选择黑名单（仅允许所选之外的应用走代理），勾选国内银行、网约车与本地政务应用绕过代理，大幅提升日常兼容度。"
+        },
+        {
+          "step": "4. 设置电池优化白名单防止后台断连",
+          "detail": "在手机系统电池设置中将客户端设为「无限制」，并在多任务卡片中锁定，避免锁屏后系统回收 VPN 服务。"
+        }
+      ],
+      "tips": [
+        "部分国产定制安卓系统开启「私人 DNS（Private DNS）」时若与代理内置 DNS 冲突，可尝试暂时关闭系统私人 DNS。",
+        "遇到安卓浏览器网页加载慢而 App 正常，多为 QUIC/HTTP3 拦截或 IPv6 干扰所致。"
+      ],
+      "faq": [
+        {
+          "q": "国产手机安装官方开源 APK 时系统弹窗提示未在商店上架存在风险，该怎么确认安全性？",
+          "a": "这属于安卓手机自带安全框架对外部非自带商店渠道安装包的常规拦截提醒，不代表开源代码本身存在木马。关键前提在于「下载源头必须纯正」：务必亲自核对官方开源主页地址（GitHub 官方仓库如 MetaCubeX、2dust/v2rayNG 等发行版页面）下载官方原包并匹配自身 CPU（主流手机选 arm64-v8a），千万别去百度竞价排名网站或不明论坛下经过二次加壳魔改的所谓“中文优化绿色版”。"
+        },
+        {
+          "q": "开启连接后手机顶部有个小钥匙标志，但手机息屏十来分钟以后节点经常自己断掉怎么办？",
+          "a": "这是各家安卓手机激进的省电策略把后台网络隧道进程冻结强杀了。必须完成三项系统放行步骤：去“电池与性能/耗电保护”把代理软件改为“无限制后台运行”；去“权限与自启动”开启允许后台自启动；同时在手机多任务滑动切换画面下将对应代理软件卡片下拉或长按加一把锁，防止手误一键清屏时把后台 VPN 服务一块关掉。"
+        },
+        {
+          "q": "为什么开启了手机代理以后打开王者荣耀、抖音或者国内网银变得卡顿甚至打不开？",
+          "a": "请直接启用安卓客户端最实用的「分应用代理（Access Control）」功能：切到黑名单/排除模式勾选全部常用国产社交、出行、银行、网游 App，或者干脆切到白名单/仅代理模式只选中海外浏览器、AI 软件与视频工具。未纳入通道的国产应用将会直接走物理网卡原生直连，速度毫发无损且绝不泄露国内敏感交易环境。"
+        }
+      ],
+      "overview": [
+        "Android 平台对技术爱好者极为友好：完全不需要借道海外商店账户，绝大多数顶尖开源多核代理应用均直接在 GitHub 官方开源仓库公开直连发布 APK 安装包，免费且零功能阉割支持 VLESS、Reality、Trojan 与 Hysteria2 全栈现代协议。日常配置推荐以规则生态完善的 Clash Meta for Android（或 FlClash）和轻量简洁灵活度极高的 v2rayNG / NekoBox 为主力阵容。",
+        "要在小米（澎湃 OS）、OPPO、vivo 与华为等深度定制系统上真正用好安卓端客户端，关键在于做好两项系统调优：其一是开启“分应用代理（黑白名单）”把微信、支付宝、高德及本地网银完全划出 VPN 通道实现零延迟原生直连；其二是做好厂商后台电池无限制授权与最近任务界面加锁保活，防止息屏半小时即被系统智能后台静默清退。",
+        "此外，在选购订阅机场时建议留意“安卓端分应用流量统计与并发设备上限”。由于国内安卓平板、车载车机与主力手机常常共挂一个家庭订阅号，购买前务必在官方控制台核实同时在线终端数量（当前建档 23 家具体并发数统一标注为待核实）；对于需要 24 小时挂机同步海外推送的应用，记得在安卓系统关闭电池优化与流量节省限制。"
+      ]
+    },
+    {
+      "slug": "ipados",
+      "path": "/guides/ipados",
+      "osName": "iPadOS",
+      "title": "iPadOS 客户端使用教程｜大屏多任务分屏、流媒体分流与 iCloud 跨端同步",
+      "description": "针对 iPad 大屏平板场景优化的 Shadowrocket / Stash 配置手册，覆盖 4K 流媒体策略组、台前调度与 iPad/Mac 规则同步。",
+      "recommendedClients": [
+        {
+          "name": "Stash for iPad",
+          "kernel": "Clash 兼容",
+          "license": "App Store 通用版",
+          "bestFor": "大屏分栏界面优秀、与 iPhone/Mac iCloud 自动同步配置"
+        },
+        {
+          "name": "Shadowrocket",
+          "kernel": "自研多协议",
+          "license": "App Store 通用购买",
+          "bestFor": "一次购买同时在 iPhone 与 iPad 上安装使用"
+        },
+        {
+          "name": "Surge iOS/iPadOS",
+          "kernel": "自研高性能",
+          "license": "商业授权",
+          "bestFor": "专业 iPad 办公、台前调度并发连接稳定"
+        }
+      ],
+      "steps": [
+        {
+          "step": "1. 利用通用购买在 iPad 安装客户端",
+          "detail": "若此前已在 iPhone 上用同一外区 Apple ID 购买过 Shadowrocket 或 Stash，在 iPad App Store 已购项目中可直接免费下载。"
+        },
+        {
+          "step": "2. 启用 iCloud 同步或导入平板专属分流规则",
+          "detail": "如果 iPad 主要用于 YouTube 4K、Netflix 追剧及海外电子书/论文阅读，可将「流媒体策略组」单独固定在解锁稳定的香港/台湾/日本或新加坡节点。"
+        },
+        {
+          "step": "3. 关闭「低数据模式」下的后台限制",
+          "detail": "在 iPad 无线局域网详情中确认未误开启低数据模式，以免后台订阅规则集更新被系统暂停。"
+        },
+        {
+          "step": "4. 配合外接键盘与 Split View 顺畅切换",
+          "detail": "通过菜单快捷键或组件快捷指令控制 VPN 开关，减少在分屏阅读学术文献时切出界面的中断感。"
+        }
+      ],
+      "tips": [
+        "iPad 查看 Netflix 等高码率视频流量消耗较快（4K 约 7GB/小时），请合理评估月度套餐配额或搭配不限时按量包。",
+        "若用 iPad 作为副屏通过随航（Sidecar）连接 Mac，注意两者不必同时重复套娃代理。"
+      ],
+      "faq": [
+        {
+          "q": "iPad 分屏一侧看国内 B 站网课一侧查阅海外文献或调 AI 时怎么设置既流畅又不浪费高速节点流量？",
+          "a": "关键在于把 Shadowrocket 或 Stash 的路由总开关牢固设定在“配置（Rule）”规则分流模式，切不可全天开“代理（全部转发全局）”。同时如果订阅分流精细，你甚至可以在规则列表里把常见 AI 域单独指向非香港区落地节点组，而国内视频网盘域自动命中 `DIRECT` 直接直连本地 Wi-Fi，同屏多窗即可各行其道零互扰。"
+        },
+        {
+          "q": "iPad 从休眠状态唤醒后状态栏显示 VPN 图标仍在，但海外软件半天打不开页面怎么办？",
+          "a": "休眠期间由于无线网卡休眠节电和服务端 TCP 空闲超时断开，扩展与节点的旧隧道可能成了“空壳假连接”。在软件设置中检查是否打开了“网络变更时重置句柄”，或者快速进软件点击关闭重连一次节点即可瞬间恢复；另外如曾使用过校园 VPN，请进入 iPad“设置 -> VPN 与设备管理”确保旧配置未与当前代理隧道争抢触发权。"
+        },
+        {
+          "q": "我同时有 MacBook 和 iPad，选 Shadowrocket 还是 Stash 更省心？",
+          "a": "若平时你只想给两台机器各导入同一个机场提供的官方一键订阅链接且不想折腾手写扩展配置文件，iPad 用轻量便宜稳健的 Shadowrocket（搭配 Mac 用免费的 Clash Verge Rev）性价比极高；只有当你在电脑上花精力专门编排了一套个性化规则分流组，希望一处修改借助 iCloud 直接在 iPad 原样同步使用才推荐在平板购入 Stash。"
+        }
+      ],
+      "overview": [
+        "iPadOS 继承了 iOS 平台严格的沙盒网络扩展（NetworkExtension）安全边界和 App Store 外区获取制度，但在大屏日常应用上具备“台前调度（Stage Manager）、多窗分屏并发查阅与长期挂载固定 Wi-Fi 网络长时间运行”的显著办公科研特征。主力工具依旧围绕轻省通用的 Shadowrocket 以及支持完整 YAML 和 iCloud 桌面联动配置的 Stash 展开。",
+        "针对 iPad 用户高频同时运行海外网课直播、文献库浏览、Notion 笔记同步及远程终端的复杂并发场景，重点优化策略应放在为 AI/海外生产力软件绑定不冲突的固定地区分流策略组，精简高内存消耗广告正则规则库防止后台被强杀，以及排查休眠唤醒后的连接重建与机构/企业 VPN 单隧道排他规则冲突。",
+        "同时，iPad Pro / Air 如搭配妙控键盘连接 Wi-Fi 充当轻办公主力机使用，在开启多标签浏览器研发检索与 SSH 终端（如 Termius）时，建议优先挑选支持底层多流复用稳定且丢包低的 IEPL 或 IPLC 线路机场，并将经常同时激活的 AI 平台域名与常用港日节点分离配置策略组，避免在同一块屏幕内来回弹窗切换节点。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "brandName": "全球机场研究所",
+  "englishName": "GLOBAL AIRPORT INSTITUTE",
+  "shortName": "全球机场研究所",
+  "acronym": "GAI",
+  "domain": "https://quanqiujichang.mom",
+  "tagline": "机场服务档案、线路技术解析、套餐价格观察与全端网络知识研究平台",
+  "description": "全球机场研究所（GLOBAL AIRPORT INSTITUTE）立足于客观实证与透明披露原则，提供 23 家机场服务档案、IEPL/IPLC/VLESS+Reality 线路技术解析、套餐价格对比、六大系统客户端教程及网络知识文档。",
+  "archiveVersion": "2026-Q4 / 2027 观测周期",
+  "lastUpdated": "2026-12-18",
+  "contactEmail": "research@quanqiujichang.mom",
+  "searchVerification": {
+    "googleSiteVerification": "",
+    "googleHtmlVerificationFile": "",
+    "bingSiteVerification": "",
+    "bingIndexNowKey": ""
+  },
+  "disclosureSummary": "本所对全部 23 家服务档案采取统一字段与客观展示标准，不存在任何固定排位或席位宣称；商业合作入口均标注推广披露，并保留原始渠道参数。",
+  "palette": {
+    "deepSeaPetrol": "#0D3538",
+    "graphiteBlack": "#14171A",
+    "glacierSilver": "#EEF2F5",
+    "champagneGold": "#C8AE7D",
+    "amberOrange": "#D97724"
+  },
+  "metrics": [
+    { "label": "建档服务品牌", "value": "23 家", "note": "统一参数与优缺点核验" },
+    { "label": "深度研究长文", "value": "70 篇", "note": "20核心问题 / 专线 / 商业专题 / 六端" },
+    { "label": "AI 工具指南", "value": "16 篇", "note": "模型 / 编程 / 多模态网络适配" },
+    { "label": "档案更新日期", "value": "2026-12", "note": "周期性复核价格与线路" }
+  ]
+}

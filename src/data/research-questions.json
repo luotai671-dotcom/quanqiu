@@ -1,0 +1,182 @@
+[
+  {
+    "code": "Q-01",
+    "question": "2027年机场应该如何选择？不同使用需求对应哪些筛选条件？",
+    "slug": "2027-airport-selection-matrix",
+    "url": "/research/2027-airport-selection-matrix",
+    "category": "核心选型研究",
+    "searchIntent": "2027机场选购决策矩阵：按场景拆解预算、线路、协议与设备筛选阈值",
+    "relatedBrandIds": ["shandianshu", "yunjiexian", "jilianyun", "sujie"]
+  },
+  {
+    "code": "Q-02",
+    "question": "不同机场服务商之间应该比较哪些关键指标？",
+    "slug": "provider-evaluation-kpis",
+    "url": "/research/provider-evaluation-kpis",
+    "category": "核心选型研究",
+    "searchIntent": "构建可量化的机场横向对比指标体系，替代主观口号评判",
+    "relatedBrandIds": ["shandianshu", "dalaoyun", "jilianyun", "langwang"]
+  },
+  {
+    "code": "Q-03",
+    "question": "IEPL专线与普通中转线路在实际使用中有什么区别？",
+    "slug": "iepl-vs-standard-relay-experience",
+    "url": "/research/iepl-vs-standard-relay-experience",
+    "category": "线路技术实验室",
+    "searchIntent": "从实际晚高峰会话体验角度对比 IEPL 二层专线与普通公网中转",
+    "relatedBrandIds": ["shandianshu", "dalaoyun", "huanqiuti", "liulianyun"]
+  },
+  {
+    "code": "Q-04",
+    "question": "IPLC与IEPL分别适合什么样的网络需求？",
+    "slug": "iplc-vs-iepl-workload-matching",
+    "url": "/research/iplc-vs-iepl-workload-matching",
+    "category": "线路技术实验室",
+    "searchIntent": "按具体工作负载（实时会议/游戏/多省移动办公/AI）匹配 IPLC 与 IEPL",
+    "relatedBrandIds": ["sujie", "lingdongyun", "shandianshu", "feiv"]
+  },
+  {
+    "code": "Q-05",
+    "question": "VLESS协议为什么受到越来越多客户端关注？",
+    "slug": "why-clients-adopt-vless",
+    "url": "/research/why-clients-adopt-vless",
+    "category": "线路技术实验室",
+    "searchIntent": "剖析开源客户端与 23 家服务商全面向 VLESS 收敛的工程动因",
+    "relatedBrandIds": ["shandianshu", "shenxing", "kunpeng", "ermaoyun"]
+  },
+  {
+    "code": "Q-06",
+    "question": "Reality配置与传统TLS连接有哪些技术差异？",
+    "slug": "reality-vs-traditional-tls-handshake",
+    "url": "/research/reality-vs-traditional-tls-handshake",
+    "category": "线路技术实验室",
+    "searchIntent": "对比 REALITY 无自有证书回落与传统 TLS 握手验证链条",
+    "relatedBrandIds": ["jilianyun", "guangnianti", "shanyue"]
+  },
+  {
+    "code": "Q-07",
+    "question": "低价机场与高价机场应该如何比较实际价值？",
+    "slug": "low-cost-vs-premium-value-model",
+    "url": "/research/low-cost-vs-premium-value-model",
+    "category": "价格与市场研究",
+    "searchIntent": "建立 8–10 元起步档与 24–30 元档位的边际价值评估模型",
+    "relatedBrandIds": ["shandianshu", "guangnianti", "shanyue", "langwang"]
+  },
+  {
+    "code": "Q-08",
+    "question": "一元机场、一分机场与免费机场有哪些区别？",
+    "slug": "one-yuan-one-cent-free-tier-taxonomy",
+    "url": "/research/one-yuan-one-cent-free-tier-taxonomy",
+    "category": "价格与市场研究",
+    "searchIntent": "横向区分三种超低门槛入口的防刷机制、节点隔离与安全风险",
+    "relatedBrandIds": ["dalaoyun", "huanqiuti", "liulianyun"]
+  },
+  {
+    "code": "Q-09",
+    "question": "月付、季付和年付套餐应该如何选择？",
+    "slug": "billing-cycle-risk-allocation",
+    "url": "/research/billing-cycle-risk-allocation",
+    "category": "价格与市场研究",
+    "searchIntent": "从资金沉没风险与验证窗口周期规划付费节奏",
+    "relatedBrandIds": ["shandianshu", "yunjiexian", "tiziyun"]
+  },
+  {
+    "code": "Q-10",
+    "question": "机场服务的节点数量是否能够代表实际网络质量？",
+    "slug": "node-count-myth-vs-real-quality",
+    "url": "/research/node-count-myth-vs-real-quality",
+    "category": "核心选型研究",
+    "searchIntent": "揭示多入口虚拟分裂节点与真实有效物理容量的区别",
+    "relatedBrandIds": ["jilianyun", "yinxingren", "shunyun"]
+  },
+  {
+    "code": "Q-11",
+    "question": "跨境网络延迟受到哪些因素影响？",
+    "slug": "cross-border-latency-factors",
+    "url": "/research/cross-border-latency-factors",
+    "category": "线路技术实验室",
+    "searchIntent": "逐层拆解物理距离、国内跨网、加密握手与落地上游对延迟的贡献",
+    "relatedBrandIds": ["sujie", "guangsu", "yuntu"]
+  },
+  {
+    "code": "Q-12",
+    "question": "网络丢包、延迟波动和连接中断应该如何排查？",
+    "slug": "packet-loss-jitter-disconnect-playbook",
+    "url": "/research/packet-loss-jitter-disconnect-playbook",
+    "category": "客户端与排障",
+    "searchIntent": "面向非专业用户的故障树定位清单：本地/宽带/协议/出口分段排障",
+    "relatedBrandIds": ["shandianshu", "bianyuanjiedian", "xingdaomeng"]
+  },
+  {
+    "code": "Q-13",
+    "question": "Clash Meta、sing-box和v2rayN应该怎样选择？",
+    "slug": "clash-meta-sing-box-v2rayn-selection",
+    "url": "/research/clash-meta-sing-box-v2rayn-selection",
+    "category": "客户端与排障",
+    "searchIntent": "三大开源内核与代表客户端在订阅兼容、内存与生态上的选型指南",
+    "relatedBrandIds": ["shandianshu", "shenxing", "muguang"]
+  },
+  {
+    "code": "Q-14",
+    "question": "Windows电脑如何配置代理客户端与系统路由？",
+    "slug": "windows-client-and-system-routing",
+    "url": "/research/windows-client-and-system-routing",
+    "category": "客户端与排障",
+    "searchIntent": "Windows 系统代理、TUN 路由优先权与企业内网兼容实战",
+    "relatedBrandIds": ["dalaoyun", "yunjiexian", "feiv"]
+  },
+  {
+    "code": "Q-15",
+    "question": "macOS设备如何处理代理权限和网络连接问题？",
+    "slug": "macos-proxy-permissions-and-network-fixes",
+    "url": "/research/macos-proxy-permissions-and-network-fixes",
+    "category": "客户端与排障",
+    "searchIntent": "macOS Gatekeeper、utun/NetworkExtension 授权及休眠修复实务",
+    "relatedBrandIds": ["jilianyun", "lingdongyun", "tiziyun"]
+  },
+  {
+    "code": "Q-16",
+    "question": "iPhone、Android与iPad应该如何选择客户端？",
+    "slug": "mobile-tablet-client-comparison",
+    "url": "/research/mobile-tablet-client-comparison",
+    "category": "客户端与排障",
+    "searchIntent": "跨移动端与平板三大系统在购买授权、分应用隔离与多端同步上的客户端匹配",
+    "relatedBrandIds": ["shandianshu", "huanqiuti", "kunpeng"]
+  },
+  {
+    "code": "Q-17",
+    "question": "AI工具访问出现连接异常时应该检查哪些设置？",
+    "slug": "ai-tool-connection-diagnostics",
+    "url": "/research/ai-tool-connection-diagnostics",
+    "category": "AI 与应用适配",
+    "searchIntent": "诊断 AI 网站地区拦截、Cloudflare 挑战、HTTP/2 冲突与终端不走代理",
+    "relatedBrandIds": ["shandianshu", "shanyue", "yinxingren"]
+  },
+  {
+    "code": "Q-18",
+    "question": "不同网络环境下如何判断线路是否稳定？",
+    "slug": "measuring-route-stability-across-networks",
+    "url": "/research/measuring-route-stability-across-networks",
+    "category": "核心选型研究",
+    "searchIntent": "在电信/联通/移动/校园网与 5G 热点下开展有效稳定性自测的方法",
+    "relatedBrandIds": ["dalaoyun", "sujie", "ermaoyun"]
+  },
+  {
+    "code": "Q-19",
+    "question": "机场服务商的优惠活动和退款条款应该如何核对？",
+    "slug": "verifying-promos-and-refund-terms",
+    "url": "/research/verifying-promos-and-refund-terms",
+    "category": "价格与市场研究",
+    "searchIntent": "下单前核对优惠码生效范围、循环折扣与退款政策透明度",
+    "relatedBrandIds": ["shandianshu", "yunjiexian", "bianyuanjiedian", "langwang"]
+  },
+  {
+    "code": "Q-20",
+    "question": "选择机场服务之前有哪些容易忽略的检查事项？",
+    "slug": "pre-purchase-overlooked-checklist",
+    "url": "/research/pre-purchase-overlooked-checklist",
+    "category": "核心选型研究",
+    "searchIntent": "汇总倍率、设备数、订阅域名可用性、邮箱隔离与待核实边界等遗漏盲点",
+    "relatedBrandIds": ["shandianshu", "bianyuanjiedian", "xingdaomeng"]
+  }
+]

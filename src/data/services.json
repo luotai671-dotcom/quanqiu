@@ -1,0 +1,1438 @@
+[
+  {
+    "id": "shandianshu",
+    "dossierCode": "GAI-01",
+    "name": "闪电鼠",
+    "displayRank": 1,
+    "officialUrl": "/go/shandianshu",
+    "couponCode": "sd88",
+    "startingPrice": 8,
+    "billingUnit": "月",
+    "priceTier": "entry",
+    "routeType": "IEPL + 内网专线",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": true,
+    "description": "闪电鼠（GAI-01）在档案库中位列第一条入门专线样本，主打 8 元/月低沉没试错成本、IEPL + 内网专线复合路由与 VLESS 现代传输栈，并公开提供参考码 sd88；适合重视日常办公、学术检索与多端通用客户端开箱即用的理性试错人群。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/shandianshu/",
+    "useCases": [
+      "日常跨境检索",
+      "低门槛 IEPL 专线体验",
+      "VLESS 现代客户端部署"
+    ],
+    "pros": [
+      "已登记 IEPL + 内网专线传输架构，入口起步月费 8 元具备较高性价比门槛",
+      "支持 VLESS 现代传输协议，适配当前主流桌面与移动端内核",
+      "公开提供参考优惠码 sd88，便于在官网结算页核验折扣"
+    ],
+    "limitations": [
+      "具体月流量配额、高阶套餐梯度与同时在线设备数限制：待核实",
+      "全天候晚高峰分运营商实测延迟及流媒体具体解锁列表：待核实"
+    ],
+    "purchaseNotes": [
+      "下单前请在官方网站结算页实测输入优惠码 sd88 核对最终应付金额。",
+      "首次测试建议优先从 8 元月付基础档起步，确认本地宽带连通性后再评估长期周期。",
+      "本档案包含商业合作建档与站内 302 跳转入口，所有未公开细节均标为待核实。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "vless-reality-and-xtls-vision-deep-dive",
+      "how-to-avoid-fake-1x-and-multiplier-traps"
+    ],
+    "faqs": [
+      {
+        "q": "闪电鼠（GAI-01）8 元/月起步档位和优惠码 sd88 如何合理搭配试错？",
+        "a": "已登记 8 元/月为建档库最低梯队入门价，公开参考优惠码为 sd88。初次评测建议在官网结算框测试输入 sd88 核验是否支持月付首单或特定周期优惠，切勿跳开首月宽带兼容性校验直接购买年付大单，实际流媒体与流量梯度以官网实时下单页为准。"
+      },
+      {
+        "q": "闪电鼠同时标注 IEPL 与内网专线，在多端客户端和协议支持上有何要求？",
+        "a": "其公开记录核心采用 VLESS 协议，要求在 Windows/macOS 使用 Mihomo（Clash Verge Rev）、v2rayN 或 sing-box 现代核心，iOS/iPadOS 使用 Shadowrocket 或 Stash；已停止更新的原版老 Clash 无法完整识别 VLESS 现代参数。"
+      },
+      {
+        "q": "哪些闪电鼠信息尚未披露且需要在下单前亲自核对？",
+        "a": "各月付/季付具体流量配额、高阶节点倍率（是否 1x 或存在加权）、同时在线设备并发数上限以及退款工单政策均尚未在基础资料中公开，当前统一标注为“待核实”。点击页面「官方购买」即经服务端 /go/shandianshu 无感 302 直达官网并保留合作识别参数。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过站内服务端 302 通道 /go/shandianshu 前往品牌官网，保留合作披露与独立参数核验。",
+    "plannedTopics": [
+      "闪电鼠 IEPL 与内网专线协同调度架构解析（2026–2027 实证专题）",
+      "8 元起步档位下的 VLESS 协议吞吐效率与客户端调优笔记",
+      "闪电鼠参考优惠码 sd88 使用条件与月付试测核验清单",
+      "广港/沪日专线与低门槛入门套餐的性价比边界对比",
+      "闪电鼠节点倍率、设备数与晚高峰丢包率待核实跟踪计划"
+    ]
+  },
+  {
+    "id": "dalaoyun",
+    "dossierCode": "GAI-02",
+    "name": "大佬云",
+    "displayRank": 2,
+    "officialUrl": "/go/dalaoyun",
+    "couponCode": "dly88",
+    "startingPrice": 8,
+    "billingUnit": "月",
+    "priceTier": "entry",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "大佬云（GAI-02）定位 8 元/月起步的 IEPL 专线代表品牌，结合 VLESS 协议与参考优惠码 dly88，在预算可控的前提下兼顾桌面与移动端日常连接体验，适用于需要低成本切入独立二层专线体系进行长期观测的个人用户。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/dalaoyun/",
+    "useCases": [
+      "入门预算专线试用",
+      "日常文献与资讯检索",
+      "VLESS 客户端兼容场景"
+    ],
+    "pros": [
+      "起步月费 8 元即标注 IEPL 专线架构，资金试错门槛较低",
+      "支持 VLESS 协议，可搭配 Mihomo 或 Sing-box 等现代客户端",
+      "建档保留可用参考优惠码 dly88"
+    ],
+    "limitations": [
+      "各档位具体月度流量额度、节点地区分布与节点倍率规则：待核实",
+      "晚高峰吞吐速率与特定流媒体平台原生解锁表现：待核实"
+    ],
+    "purchaseNotes": [
+      "请在品牌官网核对 8 元起步套餐对应的流量额度及周期限制。",
+      "结账时可测试输入优惠码 dly88 确认适用的套餐周期。",
+      "建议先按月付周期验证本地电信/联通/移动宽带晚高峰表现。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "vless-reality-and-xtls-vision-deep-dive"
+    ],
+    "faqs": [
+      {
+        "q": "大佬云与其他 8 元起档位相比，公开建档参数中有何辨识特征？",
+        "a": "大佬云核心采用纯粹标明的 IEPL 国际以太网专线传输架构，协议栈登记为 VLESS，并配备独立公开的参考优惠码 dly88。对于不想接触一元超售池又严格限制月均支出在十元以内的访客，是很直接的入门建档样本。"
+      },
+      {
+        "q": "使用大佬云接入 AI 工具或远程开发环境需要注意什么地区设置？",
+        "a": "任何服务在调用 ChatGPT、Claude 或 Gemini API 时，都切忌将其所有节点塞进自动测速池来回跳区，尤其应避开受限的香港节点。大佬云具体包含哪些海外落地国别及 IP 声誉现状目前标为待核实，建议首月试用时先手动锁定日本或北美等落地再看验证通过率。"
+      },
+      {
+        "q": "通过大佬云详情页“官方购买”跳转会丢失优惠标识吗？",
+        "a": "站内入口由服务端 /go/dalaoyun 直接返回 HTTP 302 跳转至官网并完整附带原始合作参数，不弹出确认拦截框；如需使用折扣码 dly88，仍须在注册进入官网套餐结账页面时人工粘贴填入核验实际折扣力度。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过站内服务端 /go/dalaoyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "大佬云 8 元 IEPL 起步模型与同价位专线成本拆解",
+      "VLESS 协议在大佬云多端客户端（Mihomo / Shadowrocket）配置手册",
+      "大佬云优惠码 dly88 实付核验与季付/年付切换时机评估",
+      "8 元低预算专线作为主力补充或备用通道的可行性分析",
+      "大佬云月度流量配额与区域出口 IP 纯净度待核实档案"
+    ]
+  },
+  {
+    "id": "huanqiuti",
+    "dossierCode": "GAI-03",
+    "name": "环球梯",
+    "displayRank": 3,
+    "officialUrl": "/go/huanqiuti",
+    "couponCode": "hq66",
+    "startingPrice": 8,
+    "billingUnit": "月",
+    "priceTier": "entry",
+    "routeType": "内网专线 + IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "环球梯（GAI-03）登记为内网专线与 IEPL 混合通道服务，同样把月付起步标准定在 8 元/月，支持现代 VLESS 传输协议并提供优惠码 hq66，适合看重混合传输路径适应度与较低门槛体验多端订阅分流的用户群体。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/huanqiuti/",
+    "useCases": [
+      "低门槛内网专线体验",
+      "日常网页与办公检索",
+      "跨平台 VLESS 部署"
+    ],
+    "pros": [
+      "内网专线 + IEPL 双重传输标记，8 元/月起步价格亲民",
+      "支持主流 VLESS 协议，兼容 Windows/macOS/Linux/iOS/Android",
+      "提供参考优惠码 hq66"
+    ],
+    "limitations": [
+      "月度流量规格、高阶套餐及同时在线设备限制：待核实",
+      "不同运营商晚高峰实测丢包率与落地地区清单：待核实"
+    ],
+    "purchaseNotes": [
+      "注册下单前请在官网面板确认优惠码 hq66 的生效条件与折扣力度。",
+      "建议首次购买选择月付方案验证本地网络稳定度后再决定续费周期。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "windows-tun-mode-vs-system-proxy"
+    ],
+    "faqs": [
+      {
+        "q": "环球梯标注的“内网专线 + IEPL”混合路由对普通宽带有何实际意义？",
+        "a": "这意味着其在跨境段借助二层以太网通道规避民用国际出口拥堵的同时，前端可能结合了机房内网汇接路由。对于电信、联通或移动跨网宽带用户而言，实际第一跳接入顺滑度仍受地区机房部署影响（具体地区 POP 点待核实），推荐先买一个月测试晚高峰手感。"
+      },
+      {
+        "q": "在苹果 iPhone 与 iPad 上配置环球梯订阅时推荐哪款客户端？",
+        "a": "因其基础设施基于 VLESS 协议构建，iOS 与 iPadOS 端须使用个人外区账号下载的最新版 Shadowrocket 或 Stash；如果习惯电脑端 Clash YAML 规则体系同步，Stash 更省心，注重低内存后台长待机则推荐 Shadowrocket。"
+      },
+      {
+        "q": "环球梯优惠码 hq66 是否自动抵扣以及退款细则如何确认？",
+        "a": "参考优惠码 hq66 须在官网结账界面的折扣框手工粘贴并检查实时减免额度（是否限于季付/年付或首单待核实）；具体允许的同时在线设备台数、流量倍率与售后工单退款边界目前在档案中均记为待核实。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：点击访问按钮将经 /go/huanqiuti 执行 302 跳转。",
+    "plannedTopics": [
+      "环球梯“内网专线 + IEPL”双标签路由特征与延迟预期分析",
+      "8 元月付起点下环球梯 VLESS 订阅导入与分流规则配置",
+      "环球梯参考码 hq66 适用周期核验与防自动续费注意事项",
+      "环球梯对比同价位 8 元档 IEPL 服务的入口冗余差异观察",
+      "环球梯设备并发限制与流媒体区域解锁清单待核实记录"
+    ]
+  },
+  {
+    "id": "yunjiexian",
+    "dossierCode": "GAI-04",
+    "name": "云界线",
+    "displayRank": 4,
+    "officialUrl": "/go/yunjiexian",
+    "couponCode": "yjx888",
+    "startingPrice": 15,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "云界线（GAI-04）聚焦 15 元/月中端主流 IEPL 专线价位带，依托 VLESS 协议生态与参考优惠码 yjx888 构建服务体系，面向追求从极低门槛平滑升级、需要更宽裕基础带宽预期以支撑常规办公协同和高清音视频的订阅者。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/yunjiexian/",
+    "useCases": [
+      "主流价位日常办公",
+      "学术资料检索",
+      "VLESS 客户端兼容接入"
+    ],
+    "pros": [
+      "15 元/月处于主流入门高性价比价格带，搭配 IEPL 专线标识",
+      "支持 VLESS 协议，现代客户端内核兼容性良好",
+      "提供优惠码 yjx888 供下单核验"
+    ],
+    "limitations": [
+      "各档位流量配额、倍率规则与设备限制上限：待核实",
+      "美欧/AI 平台出口纯净度与流媒体实测清单：待核实"
+    ],
+    "purchaseNotes": [
+      "下单前核对 15 元基础档流量总额及节点倍率是否按 1x 计费。",
+      "可输入参考优惠码 yjx888 确认是否支持首单或续费减免。"
+    ],
+    "relatedArticles": [
+      "how-to-avoid-fake-1x-and-multiplier-traps",
+      "vless-reality-and-xtls-vision-deep-dive"
+    ],
+    "faqs": [
+      {
+        "q": "云界线起步价 15 元/月，相比 8 元入门档用户通常期望核验哪些差异？",
+        "a": "在中端 15 元价位区间，购买者往往重点关注更高比例的 1x 倍率可用节点、更多入口地区冗余以及更克制的并发用户密度控制。不过云界线具体的月流量总量及节点数细项当前未在原始资料披露，仍须列为待核实并在月付控制台核对。"
+      },
+      {
+        "q": "云界线在 Windows 研发环境（Terminal / Cursor / Docker）兼容性如何？",
+        "a": "依托全站统一的 VLESS 规范，使用 Clash Verge Rev 开启 Service Mode 下的 TUN 虚拟网卡模式即可稳定接管终端命令行与主流 IDE 插件。如同时运行公司内部办公 VPN，建议退回系统代理避免双向虚拟网卡冲突。"
+      },
+      {
+        "q": "云界线的优惠码 yjx888 以及官网跳转入口如何使用才安全？",
+        "a": "点击站内「官方购买」按钮会由服务端路由 /go/yunjiexian 执行无感 302 直达官网并隔离源页信息；注册时坚持使用独立密码与副邮箱，在下单结算前主动填入 yjx888 查看最终减免后实付金额再付款。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/yunjiexian 执行 302 跳转并保留推广披露。",
+    "plannedTopics": [
+      "云界线 15 元档 IEPL 专线定位分析：入门向主流的成本跃迁",
+      "优惠码 yjx888 核验流程与云界线月付起步性价比评估",
+      "VLESS 协议配合 TUN 模式在云界线跨平台终端上的部署指南",
+      "15 元档 IEPL 与同价位 IPLC 专线在日常检索中的选型取舍",
+      "云界线节点地区覆盖、流量倍率与退款条款待核实跟进"
+    ]
+  },
+  {
+    "id": "liulianyun",
+    "dossierCode": "GAI-05",
+    "name": "榴莲云",
+    "displayRank": 5,
+    "officialUrl": "/go/liulianyun",
+    "couponCode": "ll88",
+    "startingPrice": 8,
+    "billingUnit": "月",
+    "priceTier": "entry",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "榴莲云（GAI-05）是建档中另一款采用 8 元/月低起步门槛的 IEPL 专线样本，配套支持 VLESS 协议并收录参考优惠码 ll88；对于喜欢在 8 元梯队内做两家交叉对比测速、或者寻找备胎辅助通道的新老用户颇具观察价值。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/liulianyun/",
+    "useCases": [
+      "低预算入门日常使用",
+      "个人轻量备份通道",
+      "VLESS 多端适配"
+    ],
+    "pros": [
+      "8 元/月入门价格较低，结合 IEPL 线路描述",
+      "支持 VLESS 协议，适配新版 Mihomo 与 Sing-box 客户端",
+      "公开提供参考优惠码 ll88"
+    ],
+    "limitations": [
+      "各档套餐具体流量、设备数及高倍率节点情况：待核实",
+      "晚高峰实测延迟与具体解锁地区清单：待核实"
+    ],
+    "purchaseNotes": [
+      "购买前确认 8 元起步档的流量上限及月度重置日规则。",
+      "结账页面可试用参考码 ll88 验证实付折扣。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "how-to-avoid-fake-1x-and-multiplier-traps"
+    ],
+    "faqs": [
+      {
+        "q": "为什么同一批对比测试时，建议把榴莲云纳入 8 元门槛对照组？",
+        "a": "在同等 8 元起步价且同属 IEPL + VLESS 阵营的情况下，不同服务商采购的境内接入运营商机房、境外落地 IP 商宽/数据中心分布以及对高倍率限制往往各不相同；用极低投入交叉试用能快速看出哪一家的入口刚好最契合你所住城市宽带。"
+      },
+      {
+        "q": "如果手机从室内 Wi-Fi 切换到户外 5G 时，榴莲云订阅会容易断开吗？",
+        "a": "跨网切换时的卡顿通常源自设备旧套接字重建延时，而客户端与核心协议选择影响更大。建议在 Android 使用支持最新 VLESS 规范的 Clash Meta for Android 并开启电池无限制保活，同时在面板核实其是否额外提供了 Hysteria2 备用节点（待核实）。"
+      },
+      {
+        "q": "榴莲云的优惠码 ll88 与多设备共享边界怎么界定？",
+        "a": "优惠码 ll88 在结算前由用户手动复制到官网优惠栏生效，同时建议仔细阅读用户中心关于“最大同时在线客户端设备数”以及“是否限制多地域 IP 并发”条款（上述精细限制在本所目前档案中标注待核实）。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/liulianyun 执行 302 跳转并披露推广关系。",
+    "plannedTopics": [
+      "榴莲云 8 元月付 IEPL 入门方案的轻量办公适配度评估",
+      "参考优惠码 ll88 使用说明与榴莲云首月试测避坑清单",
+      "榴莲云 VLESS 节点在移动端弱网环境下的 DNS 分流设置",
+      "8 元级 IEPL 专线与一元低价站点的基础设施稳定性对照",
+      "榴莲云各周期流量配额及高并发速率限制待核实记录"
+    ]
+  },
+  {
+    "id": "shenxing",
+    "dossierCode": "GAI-06",
+    "name": "神行加速",
+    "displayRank": 6,
+    "officialUrl": "/go/shenxing",
+    "couponCode": "sx0077",
+    "startingPrice": 15,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "神行加速（GAI-06）同样位于 15 元/月 IEPL 专线梯队，完整适配 VLESS 现代加密栈并提供参考折扣码 sx0077；适合在工作日晚上高频查阅海外学术文献、跨区视频协作及尝试搭建客户端精细分流规则的常规进阶使用者。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/shenxing/",
+    "useCases": [
+      "日常办公与跨境检索",
+      "主流 15 元档对比参考",
+      "VLESS 协议客户端接入"
+    ],
+    "pros": [
+      "15 元/月主流起步价位与 IEPL 专线架构组合",
+      "支持 VLESS 协议，符合当前主流客户端内核趋势",
+      "建档保留优惠码 sx0077"
+    ],
+    "limitations": [
+      "具体套餐流量、设备并发限制与周期折扣细节：待核实",
+      "各地区出口 IP 纯净度及长期可用性采样：待核实"
+    ],
+    "purchaseNotes": [
+      "注册后请先查阅官网公告栏确认节点倍率与设备上限说明。",
+      "支付前可测试输入参考优惠码 sx0077。"
+    ],
+    "relatedArticles": [
+      "vless-reality-and-xtls-vision-deep-dive",
+      "dns-leak-prevention-and-fake-ip-explained"
+    ],
+    "faqs": [
+      {
+        "q": "神行加速 15 元/月起步在同类 IEPL 服务里适合什么类型的消费者？",
+        "a": "相比最低 8 元档位的试水属性，15 元起步区间在定价逻辑上一般对应更完整的日常流量梯队配置或更优入口线路冗余分配。若每月规律上网且流量需求偏标准，可用单月付核验其在晚间 20:00–23:30 窗口的实际延迟方差。"
+      },
+      {
+        "q": "使用神行加速时，为何要关闭浏览器的“安全 DNS（DoH）”功能？",
+        "a": "不仅针对神行加速，所有使用 VLESS 协议借助客户端分流工具上网的用户，一旦开启 Chrome/Edge 独立内置安全 DNS 且不配置劫持拦截，浏览器就会把境外域名查询偷跑回国内解析器造成打不开或归属地误判；交给客户端规则接管并结合 Fake-IP 更可靠。"
+      },
+      {
+        "q": "关于神行加速节点分布国家与退款规定有哪些未确认事项？",
+        "a": "建档原始资料中保留了起步价 15 元、IEPL、VLESS 与优惠码 sx0077 四项核心记录，而具体覆盖国家节点个数、是否含不过期按量流量包及具体退款门槛当前一律标为待核实，购买前宜先看清官方服务条款页面。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/shenxing 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "神行加速 15 元 IEPL 专线档案：主流入门预算下的传输架构考察",
+      "神行加速优惠码 sx0077 结算核验与周期套餐比对方法",
+      "Linux 与 macOS 下导入神行加速 VLESS 订阅的标准步骤",
+      "15 元档 IEPL 面对跨境文献与开发包拉取的适配评估",
+      "神行加速多设备在线数、倍率标记与客服时效待核实清单"
+    ]
+  },
+  {
+    "id": "jilianyun",
+    "dossierCode": "GAI-07",
+    "name": "极连云",
+    "displayRank": 7,
+    "officialUrl": "/go/jilianyun",
+    "couponCode": "jly888",
+    "startingPrice": 18,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "极连云（GAI-07）以 18 元/月作为基础门槛定位于 IEPL 专线体系中上延展带，接入 VLESS 现代协议体系且公开记录优惠码 jly888；该定位常吸引希望兼顾日常流畅度、避开极端拥挤低价盘且重视跨端规则统一的用户。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/jilianyun/",
+    "useCases": [
+      "中端 IEPL 日常主力备选",
+      "跨平台开发与文档检索",
+      "VLESS 协议生态接入"
+    ],
+    "pros": [
+      "18 元/月处于合理 IEPL 成本区间，价格定位相对务实",
+      "支持 VLESS 传输协议，易于导入主流客户端",
+      "提供优惠码 jly888"
+    ],
+    "limitations": [
+      "套餐总流量、节点分布城市与流媒体解锁清单：待核实",
+      "高并发下的单线带宽上限与客服响应时效：待核实"
+    ],
+    "purchaseNotes": [
+      "在官方网站结算页核对优惠码 jly888 适用范围后按月试用。",
+      "核对订阅类型是否同时提供 Clash Meta 与 V2Ray 兼容格式。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "ai-workflow-clean-ip-and-routing-rules"
+    ],
+    "faqs": [
+      {
+        "q": "极连云 18 元起步的门槛处于 23 家库的什么位置，选型前重点对比什么？",
+        "a": "在 23 家服务中 18 元恰好处于入门 8–10 元与中高端 24–30 元档位之间的承上启下位置。建议核对官网同等价格下给出月流量总量是否合理、主节点是否全线遵循 1x 倍率计费，以及配合参考码 jly888 后的实际续费单价。"
+      },
+      {
+        "q": "在 Linux 无桌面服务器拉取 Docker 镜像可以导入极连云的 VLESS 订阅吗？",
+        "a": "完全支持。凭借通用的 VLESS 协议规范，在 Ubuntu/Debian 服务器端使用 systemd 运行 Mihomo 或 sing-box 守护进程监听本地端口，并通过 Docker systemd drop-in 注入代理环境变量即可稳定拉取容器镜像，无需在服务器开启高危全局路由。"
+      },
+      {
+        "q": "极连云是否支持特定海外区域 AI 与流媒体平台全线稳定解锁？",
+        "a": "节点具体出口 IP 声誉、人机挑战频率与各地区流媒体解锁实时列表属于动态变化指标，在未获官方实时说明前一律视为“待核实”。如侧重 Claude/Gemini 访问，推荐先按月付锁定日美区节点亲自验证再定后续周期。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/jilianyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "极连云 18 元 IEPL 专线定位研究：中端均衡预算的价值支撑",
+      "极连云优惠码 jly888 核验指南与周期折算单价评估",
+      "VLESS + Fake-IP 模式在极连云 Windows/Android 端实践",
+      "18 元档 IEPL 对比 8 元及 25 元档位在抗波动上的预期差异",
+      "极连云节点列表分布、AI 出口风控与设备上限待核实计划"
+    ]
+  },
+  {
+    "id": "guangnianti",
+    "dossierCode": "GAI-08",
+    "name": "光年梯",
+    "displayRank": 8,
+    "officialUrl": "/go/guangnianti",
+    "couponCode": "未提供",
+    "startingPrice": 10,
+    "billingUnit": "月",
+    "priceTier": "entry",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "光年梯（GAI-08）定价 10 元/月起步，是 23 家建档库内唯一卡位 10 元整关口的 IEPL 专线服务样本，底层支持 VLESS 协议（原始档案暂未附带优惠码）；适合在 8 元基础门槛外再额外对比一条平价专线入口作备份测试之用。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/guangnianti/",
+    "useCases": [
+      "十元级轻量专线试水",
+      "个人日常资讯检索",
+      "多端 VLESS 订阅"
+    ],
+    "pros": [
+      "10 元/月较低门槛即标明 IEPL 线路与 VLESS 协议支持",
+      "无复杂折扣门槛，起步价格清晰"
+    ],
+    "limitations": [
+      "优惠码：未提供（以官网实时活动为准）",
+      "完整套餐流量、设备数、节点列表及晚高峰实测表现：待核实"
+    ],
+    "purchaseNotes": [
+      "官网暂无登记优惠码，购买前可直接比较基础月付的实付性价比。",
+      "核查该 10 元档位是否存在节点分组或限速差异。"
+    ],
+    "relatedArticles": [
+      "how-to-avoid-fake-1x-and-multiplier-traps",
+      "2026-q4-iepl-vs-bgp-latency-benchmark"
+    ],
+    "faqs": [
+      {
+        "q": "光年梯目前公开档案中没有优惠码，10 元/月原价怎么核验真实单价？",
+        "a": "光年梯当前在档案库中标示优惠码为「未提供」，意味着不需要盲目四处寻找过期活动码，可以直接看准官网各月付或季付档的标明实际价格。对比性价比时，记得套用「实际金额 ÷（标称流量 ÷ 主力常用节点倍率）」验证是否足够透明。"
+      },
+      {
+        "q": "用老版本的 Clash for Windows 无法解析光年梯订阅怎么办？",
+        "a": "光年梯支持现代 VLESS 协议架构，早已停止更新且内核陈旧的原版 Clash 会因看不懂 VLESS 参数直接导入空白节点。只需更换为开源活跃的 Clash Verge Rev 或最新版 v2rayN 重新拉取订阅链接即可立刻恢复识别。"
+      },
+      {
+        "q": "光年梯同时在线设备和不同地区宽带的适配情况在哪里可以确认？",
+        "a": "建档已确认其 10 元起步、IEPL 架构及 VLESS 兼容事实，而具体节点城市分布、每账号并发连接数限制与是否支持按量不限时套餐目前列为待核实，建议先通过 `/go/guangnianti` 跳转官网控制台实地翻阅套餐明细。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/guangnianti 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "光年梯 10 元 IEPL 专线入门档：无优惠码下的裸价竞争力观察",
+      "十元级预算使用光年梯 VLESS 协议的客户端内存与规则优化",
+      "光年梯 10 元档与 8 元/15 元档 IEPL 品牌的横向参数对照",
+      "无预设折扣码条件下光年梯首次月付试测与止损建议",
+      "光年梯分档位节点权限差异与月流量配额待核实跟踪"
+    ]
+  },
+  {
+    "id": "sujie",
+    "dossierCode": "GAI-09",
+    "name": "速界",
+    "displayRank": 9,
+    "officialUrl": "/go/sujie",
+    "couponCode": "sujie80",
+    "startingPrice": 15,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "速界（GAI-09）是建档 11 家 IPLC 专线阵营里门槛最具亲和力的代表之一，以 15 元/月提供国际私有租用电路底座并搭配 VLESS 协议与优惠码 sujie80，适合看重固定路由低抖动特性又希望把尝试支出维持在平价档位的技术人员。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/sujie/",
+    "useCases": [
+      "IPLC 点对点线路入门测试",
+      "日常低抖动办公参考",
+      "VLESS 客户端兼容"
+    ],
+    "pros": [
+      "15 元/月起步价位在标注 IPLC 专线的服务中具备较低入门门槛",
+      "支持 VLESS 协议，便于多终端统一导入",
+      "提供参考优惠码 sujie80"
+    ],
+    "limitations": [
+      "各档位流量配额、IPLC 覆盖城市与设备并发上限：待核实",
+      "UDP 转发及流媒体解锁稳定性采样：待核实"
+    ],
+    "purchaseNotes": [
+      "结账时可验证优惠码 sujie80 的实际抵扣比例与适用套餐。",
+      "确认 15 元起步档是否完整包含 IPLC 节点或另有分组划分。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "vless-reality-and-xtls-vision-deep-dive"
+    ],
+    "faqs": [
+      {
+        "q": "速界在 15 元/月价位提供 IPLC 专线，相比同价位 IEPL 有什么值得观察的点？",
+        "a": "在 15 元这一黄金重叠价位带（本所同价档既有 IEPL 也有 IPLC 品牌），速界以点对点 IPLC 架构配合公开参考码 sujie80 切入市场。如果您日常偏爱深港或沪日固定方向的低抖动语音/远程终端会话，可以用单月周期验证其在晚高峰时期的实际包序稳定性。"
+      },
+      {
+        "q": "使用速界导入 Clash Meta for Android 时如何做到不耽误微信、支付宝等国内应用？",
+        "a": "除保持主模式为规则分流（Rule）外，安卓手机还可以直接在客户端开启“分应用代理（绕过黑名单）”，把所有银行支付、社交聊天与导航地图软件彻底划出 VPN 接管清单，直接由物理硬件网卡走直连，丝毫不影响速度。"
+      },
+      {
+        "q": "速界的具体流量包规格及高倍率限制在档案里清楚了吗？",
+        "a": "公开资料仅锁定了起步价格 15 元、IPLC 专线、VLESS 与优惠码 sujie80 四大主维度，针对具体 15 元档包含多少 GB 流量、高成本冷门区节点是否存在加权扣费以及退款政策等尚未完整披露项，统统严谨标注为待核实。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/sujie 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "速界 15 元 IPLC 专线档案：点对点私有线路如何进入主流入门价位",
+      "速界优惠码 sujie80 折扣核验与月付试水实操清单",
+      "IPLC 专线固定路径特征对速界 VLESS 延迟方差的影响分析",
+      "15 元级 IPLC（速界）与同价位 IEPL 品牌的技术路线比较",
+      "速界 IPLC 覆盖城市、UDP 转发及流媒体解锁待核实清单"
+    ]
+  },
+  {
+    "id": "shanyue",
+    "dossierCode": "GAI-10",
+    "name": "闪跃",
+    "displayRank": 10,
+    "officialUrl": "/go/shanyue",
+    "couponCode": "shanyue",
+    "startingPrice": 24,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "闪跃（GAI-10）定价于 24 元/月起步的中高档位区间，底层部署 IEPL 国际以太网专线及 VLESS 传输协议，公开收录参考优惠码 shanyue；面向工作负载偏高、对入口多线调度及节点容错预期略高于极简入门档的长期使用者。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/shanyue/",
+    "useCases": [
+      "中端专线日常工作与协作",
+      "海外开发及 AI 工具接入参考",
+      "VLESS 客户端使用"
+    ],
+    "pros": [
+      "24 元/月价位匹配商业 IEPL 专线常规成本区间",
+      "支持 VLESS 协议并附带专属参考优惠码 shanyue"
+    ],
+    "limitations": [
+      "各周期套餐流量额度、节点数及设备限制：待核实",
+      "出口 IP 纯净度与 4K 流媒体实测情况：待核实"
+    ],
+    "purchaseNotes": [
+      "在品牌结算页面测试输入优惠码 shanyue 核验折扣细节。",
+      "购买前确认节点是否采用全 1x 倍率及是否存在退款政策说明。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "ai-workflow-clean-ip-and-routing-rules"
+    ],
+    "faqs": [
+      {
+        "q": "闪跃起步价为 24 元/月，适合在购买前和哪些项目作纵向价值衡量？",
+        "a": "在 24 元档起步意味着消费者对高峰时段带宽余量、多设备同时在线灵活性（待核实）或大月流量总额抱有更高期许。购买时推荐结合优惠码 shanyue 测算实付月均成本，并将其与 15 元档 IEPL 服务的真实本地表现放进同一周期对照组验证。"
+      },
+      {
+        "q": "闪跃是否完全兼容苹果 iPadOS 与 macOS 上的 Stash 和 Surge 工具？",
+        "a": "凭借标准建档的 VLESS 协议输出，macOS 版 Clash Verge Rev、Stash 以及 iPad 端 Stash / Shadowrocket 均可顺畅接入；如使用 Surge 等采用私有 INI 语法的平台，需先核实服务后台是否原生提供对应订阅转换模板（待核实）。"
+      },
+      {
+        "q": "关于闪跃的节点实时并发限制与退款声明需要注意什么？",
+        "a": "任何服务在不明确披露后台细则前均须谨慎预判——闪跃节点总数目、各档月度流量池与退款受理规则在本所目前档案中标注为待核实，初次接触最稳的节奏仍是按一单月付体验完三网不同晚高峰再升级周期。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/shanyue 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "闪跃 24 元 IEPL 专线架构分析：中高端定位的带宽冗余预期",
+      "闪跃同名优惠码 shanyue 使用提示与周期成本测算",
+      "高并发开发及远程会议场景下闪跃 VLESS 配置要点",
+      "24 元 IEPL（闪跃）与同档 24–25 元服务的参数与披露对比",
+      "闪跃具体流量包配额、原生 IP 分布与退款政策待核实档案"
+    ]
+  },
+  {
+    "id": "kunpeng",
+    "dossierCode": "GAI-11",
+    "name": "鲲鹏加速",
+    "displayRank": 11,
+    "officialUrl": "/go/kunpeng",
+    "couponCode": "未提供",
+    "startingPrice": 15,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "鲲鹏加速（GAI-11）切入 15 元/月平价 IPLC 专线市场，采用 VLESS 协议栈作为加密认证基底（目前档案中暂无参考优惠码记录），适合预算锁定 15 元左右、希望在日韩及主流亚太路径测试点对点专线连续性的轻量开发与科研人群。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/kunpeng/",
+    "useCases": [
+      "15 元档 IPLC 专线比较参考",
+      "日常跨境阅读与检索",
+      "VLESS 多端支持"
+    ],
+    "pros": [
+      "15 元/月即标注 IPLC 专线传输与 VLESS 协议支持",
+      "起步门槛明晰，无需额外核对复杂优惠码"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "流量上限、并发设备限制、地区节点数及实测延迟：待核实"
+    ],
+    "purchaseNotes": [
+      "确认 15 元档位对应的可用节点范围与月度流量配额。",
+      "首次使用建议优先按月购买并记录本地网络丢包率。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "windows-tun-mode-vs-system-proxy"
+    ],
+    "faqs": [
+      {
+        "q": "鲲鹏加速没有公布优惠码是否意味着不具备价格竞争力？",
+        "a": "优惠码只是部分商家的阶段性促销手段，并不直接等于基础性价比全貌。鲲鹏加速本身 15 元/月的原始起步门槛在全站 11 家 IPLC 建档样本（15–30 元区间）中已处于起步最低一档；重点依然要进去后台检查其 15 元档究竟给了多少有效 1x 流量与可连接终端数（待核实）。"
+      },
+      {
+        "q": "如果家用宽带是北方联通或东北移动，接入鲲鹏加速等 IPLC 服务需要注意什么？",
+        "a": "某些偏重点对点单南向（如深港）路径的专线对于北方家庭用户来说，境内跨省长途光缆往返会增加基础 RTT 基数；建议在官方控制台了解实际分布有多城入口还是仅单城汇聚（待核实），并通过月付测试观察自家宽带首跳是否存在绕路。"
+      },
+      {
+        "q": "点击页面进入鲲鹏加速官网通道后为什么页面没有自动弹窗提醒我？",
+        "a": "根据无感服务端直达规范，本所已全面杜绝低效骚扰的 confirm 确认弹窗或广告倒计时中间页。您点击「官方购买」或「查看套餐」后，服务器 /go/kunpeng 会立即返回标准 HTTP 302 直接将您送达鲲鹏加速官方注册页面，同时保留渠道参数与源页隐私保护。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/kunpeng 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "鲲鹏加速 15 元 IPLC 专线观察：无优惠码简明定价模型分析",
+      "鲲鹏加速 VLESS 协议在 iOS Shadowrocket 与 Stash 中的规则设置",
+      "15 元档 IPLC 专线在日常学术检索与跨境阅读中的适用边界",
+      "鲲鹏加速与同价位 15 元 IPLC/IEPL 品牌的已核验参数对照",
+      "鲲鹏加速各档套餐流量上限与多端并发数待核实记录"
+    ]
+  },
+  {
+    "id": "lingdongyun",
+    "dossierCode": "GAI-12",
+    "name": "灵动云",
+    "displayRank": 12,
+    "officialUrl": "/go/lingdongyun",
+    "couponCode": "ld888",
+    "startingPrice": 20,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "灵动云（GAI-12）位于 20 元/月档 IPLC 国际私有电路阵营，结合现代 VLESS 协议底座与公开优惠码 ld888；定位于满足追求稳健点对点传输逻辑、同时需要留足清晰价格减免试水空间的中等预算跨境联网群体。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/lingdongyun/",
+    "useCases": [
+      "20 元中端 IPLC 专线备选",
+      "办公与学习跨区访问",
+      "VLESS 客户端兼容"
+    ],
+    "pros": [
+      "标注 IPLC 专线架构与 VLESS 协议支持，定价处于 20 元主流区间",
+      "提供参考优惠码 ld888"
+    ],
+    "limitations": [
+      "各周期月流量、设备数、倍率与具体区域解锁清单：待核实",
+      "不同宽带运营商晚高峰实测表现：待核实"
+    ],
+    "purchaseNotes": [
+      "付款前在官方结算页面验证优惠码 ld888 是否适用于基础月付套餐。",
+      "确认账户是否支持跨设备同时在线及工单支持渠道。"
+    ],
+    "relatedArticles": [
+      "how-to-avoid-fake-1x-and-multiplier-traps",
+      "apple-ecosystem-clash-surge-stash-guide"
+    ],
+    "faqs": [
+      {
+        "q": "灵动云 20 元/月起并带优惠码 ld888，适合哪些日常联网应用场景？",
+        "a": "基于点对点 IPLC 电路在路由确定性与抗民用骨干抖动上的固有优势，搭配 VLESS 轻量化引擎后，通常适用于跨区远程协同、稳定的学术论文抓取检索以及视频会议缓冲；具体各个月付梯度配额与是否支持全平台流媒体解锁在档案库均列为待核实。"
+      },
+      {
+        "q": "在 Mac 合盖睡醒之后发现灵动云连不上了怎么办？",
+        "a": "苹果 MacBook 休眠过程中系统会切断无线适配器以省电，导致原有的长连接句柄失效假死。并非节点本身停机，建议在 Clash Verge Rev 等客户端打开“网络变更自动重连/清理旧连接”选项，并在遇到网页卡住时顺手重新切换连接策略开关即迅速还原。"
+      },
+      {
+        "q": "下单核对灵动云的优惠码 ld888 时要预防哪种常见错漏？",
+        "a": "首先要注意英文字符 `ld888` 全小写核对完整，切勿在前后多带空格粘贴失效；其次确认该代码在结算页面究竟应用于月付首月还是限定长周期（适用边界待核实），务必等系统页面实时减去折扣显示最终应付余额后再行付款。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/lingdongyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "灵动云 20 元 IPLC 专线架构解析：中端价位的点对点低抖动取向",
+      "灵动云优惠码 ld888 核验方法与季付成本敏感度评估",
+      "iPadOS 与 macOS 跨端同步使用灵动云 VLESS 订阅指南",
+      "20 元档 IPLC 专线面向跨境办公与语音会议的选型考量",
+      "灵动云节点城市清单、倍率结构与 AI 支持度待核实档案"
+    ]
+  },
+  {
+    "id": "feiv",
+    "dossierCode": "GAI-13",
+    "name": "飞V",
+    "displayRank": 13,
+    "officialUrl": "/go/feiv",
+    "couponCode": "fly1111",
+    "startingPrice": 25,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "飞V（GAI-13）处于 25 元/月较高预算梯度内，采用 IEPL 国际以太网专线并支持 VLESS 协议，公开提供参考优惠码 fly1111；适合月均联网时间较长、期望通过中等偏高预算换取充足月度流量或更优并发设备冗余的长期办公者（明细待核实）。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/feiv/",
+    "useCases": [
+      "25 元档 IEPL 专线主力参考",
+      "高频远程协作评估",
+      "VLESS 现代客户端使用"
+    ],
+    "pros": [
+      "标注 IEPL 专线传输与 VLESS 协议支持",
+      "公开提供参考优惠码 fly1111"
+    ],
+    "limitations": [
+      "流量总额、设备数量及长周期套餐折算单价：待核实",
+      "AI 服务访问风控表现及地区覆盖清单：待核实"
+    ],
+    "purchaseNotes": [
+      "购买前请测试优惠码 fly1111 在目标套餐周期下的实际扣减金额。",
+      "确认节点倍率说明及是否支持标准 Clash Meta 订阅导入。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "ai-workflow-clean-ip-and-routing-rules"
+    ],
+    "faqs": [
+      {
+        "q": "飞V 起步月费高于 8 元及 15 元档 IEPL，购前重点在官网确认什么？",
+        "a": "当入门门槛抬升至 25 元/月时，购买前应优先在控制台查明高预算带来的具体权益回报——例如初始流量包是不是比基础款大一倍、全节点是否统一严格执行 1x 计费不设暗倍率、以及允许同时在线的手机和电脑数量是否更加充裕（以上均标为待核实）。"
+      },
+      {
+        "q": "用飞V 处理日常编程工作时，Windows 端必须用 TUN 模式吗？",
+        "a": "如果主要借助 Chrome 查文档与管理海外后台，系统代理已满足；一旦要在 PowerShell/WSL2/Cursor 终端调用境外包管理器和命令行 AI 助手，配合服务模式下的 TUN 模式能直接透传底层端口请求，减少给每个开发工具配置环境变量的繁琐工作。"
+      },
+      {
+        "q": "如何在飞V 官方页验证参考优惠码 fly1111 的实际适用门槛？",
+        "a": "通过本页 `/go/feiv` 跳转进入官方网站后，选定目标周期套装并在结账输入栏填入 `fly1111` 点击验证即可看到系统实时计算出的实付金额；建议初次检验仍按月付小周期起步验证本地真实网络质量后再行延展。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/feiv 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "飞V 25 元 IEPL 专线研究：中高端 IEPL 价格带的参数结构分析",
+      "飞V优惠码 fly1111 实付验证与长周期锁定风险提示",
+      "飞V VLESS 协议在 Windows TUN 模式下接管开发终端步骤",
+      "25 元档 IEPL（飞V）对比同档 IPLC 服务的路由调度差异",
+      "飞V各套餐流量额度、设备限制与客服响应待核实清单"
+    ]
+  },
+  {
+    "id": "muguang",
+    "dossierCode": "GAI-14",
+    "name": "暮光加速",
+    "displayRank": 14,
+    "officialUrl": "/go/muguang",
+    "couponCode": "mm88",
+    "startingPrice": 20,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "暮光加速（GAI-14）归属于 20 元/月 IPLC 专线序列，全系基于 VLESS 传输架构并登记参考优惠码 mm88；面向重视点对点物理路由固定特征、需要兼容多操作系统现代客户端且预算宽裕稳定的常规跨网用户。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/muguang/",
+    "useCases": [
+      "20 元档 IPLC 专线对比",
+      "日常跨境办公与资料阅读",
+      "VLESS 客户端配置"
+    ],
+    "pros": [
+      "20 元/月定位主流价格带，标注 IPLC 专线架构",
+      "支持 VLESS 协议，并提供参考优惠码 mm88"
+    ],
+    "limitations": [
+      "详细节点城市、月流量配额及设备并发上限：待核实",
+      "流媒体与游戏联机实测延迟：待核实"
+    ],
+    "purchaseNotes": [
+      "下单前请在官网结账处核验优惠码 mm88 的有效状态。",
+      "首次选择建议以月付测试本地宽带连接质量。"
+    ],
+    "relatedArticles": [
+      "vless-reality-and-xtls-vision-deep-dive",
+      "dns-leak-prevention-and-fake-ip-explained"
+    ],
+    "faqs": [
+      {
+        "q": "暮光加速同处在 20 元档 IPLC 阵容，用户评测时该如何和别家作独立比对？",
+        "a": "由于仅公开基础四字段后许多详细参数（如流量总容量、设备上限、入口归属运营商细节）在档案中保持待核实，对比暮光加速、灵动云或瞬云等同档品牌最科学的方式，是在同一个城市、同一台手机或电脑上通过一个月付周期测试各自在晚高峰（20:00–23:30）的网页秒开率及丢包表现。"
+      },
+      {
+        "q": "在暮光加速上访问 Google Gemini 或 Anthropic Claude 时为何仍要注意节点选择？",
+        "a": "即使底层 IPLC 专线通信再平稳，若选择的落地出口节点归属地在香港地区，依然会遭到 Gemini 与 Claude 服务方的区域准入封锁。购买后导入订阅应切分出独立的 AI 规则分组，人为锁定日/新/美节点落地并禁止高频自动测速乱切区。"
+      },
+      {
+        "q": "暮光加速的优惠码 mm88 能否直接决定要不要直接买半年或包年？",
+        "a": "任何参考优惠码都只能降低部分支付单价，绝不能替代本地宽带的真实测试检验。即使折扣满意，首次使用也务必要求先用 20 元月付实测完一个完整的周末夜晚后再考虑季付。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/muguang 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "暮光加速 20 元 IPLC 专线档案：中端点对点专线定价与优惠结构",
+      "暮光加速参考码 mm88 适用范围核验与月付试用策略",
+      "VLESS 协议与 DNS 防泄漏配置在暮光加速中的落地实践",
+      "20 元档 IPLC 阵营内部横向对比（暮光加速 vs 同价位品牌）",
+      "暮光加速地区节点数量与高峰时段吞吐实测待核实计划"
+    ]
+  },
+  {
+    "id": "guangsu",
+    "dossierCode": "GAI-15",
+    "name": "光速云",
+    "displayRank": 15,
+    "officialUrl": "/go/guangsu",
+    "couponCode": "未提供",
+    "startingPrice": 15,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "光速云（GAI-15）采用 15 元/月平价起步定位，搭载 IPLC 专线通道与 VLESS 传输规范（档案库未附优惠码字段），适合期望以 15 元合理成本接入 IPLC 架构试测点对点低波动表现、并对开源全平台客户端兼容性有刚需的访问者。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/guangsu/",
+    "useCases": [
+      "15 元档 IPLC 线路尝试",
+      "常规跨境信息查阅",
+      "VLESS 客户端兼容场景"
+    ],
+    "pros": [
+      "15 元/月起步门槛相对亲民且标注 IPLC 专线架构",
+      "支持 VLESS 传输协议，多端适配性好"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "月度流量规格、高阶套餐梯度及实测抖动数据：待核实"
+    ],
+    "purchaseNotes": [
+      "当前无公开优惠码登记，建议直接对照官网各周期原价与流量比值。",
+      "首次订购优先选月付评估本地连通性与稳定度。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "how-to-avoid-fake-1x-and-multiplier-traps"
+    ],
+    "faqs": [
+      {
+        "q": "光速云作为 15 元门槛 IPLC 服务，在三类关键词核验里有哪些项目仍待核实？",
+        "a": "除已知的 15 元/月起步价、IPLC 专线类型与 VLESS 协议支撑外，关于光速云完整的全国多端节点地区分布明细、每档详细流量总量、并发端设备数以及具体退款与售后服务条款目前均标为待核实，下单前宜通过官网入口查实确认。"
+      },
+      {
+        "q": "使用光速云遇到某些国内网银打不开或者视频网站一直转圈怎么排查？",
+        "a": "90% 以上原因是手机或电脑端的路由模式误切到了“全局代理（Global）”导致所有本土资源也绕行了境外机房再回国内。请检查软件总开关处于“规则分流（Rule/配置）”模式，或者在安卓设备打开分应用黑名单跳过国内软件即可立刻恢复本地原速直连。"
+      },
+      {
+        "q": "在未配置优惠码情况下，光速云适合拿来充当主用线路还是应急备用线路？",
+        "a": "15 元月费在全站 23 家样本库恰好处于中心稳健价格带。无论打算充当主用通道还是与一套 8 元档 IEPL 构成一主一备双通道方案，都先测试它跟本地宽带运营商（特别是移动或长城等局部二级宽带）的深夜稳定性再锁定定位。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/guangsu 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "光速云 15 元 IPLC 专线解析：入门主流交叉价位的基础架构",
+      "无预设优惠码背景下光速云 15 元月付起步的评估方法",
+      "光速云 VLESS 订阅在 Android 分应用代理中的精细配置",
+      "15 元 IPLC（光速云）与 8–10 元 IEPL 服务的预算梯度权衡",
+      "光速云套餐流量配额、限速策略与解锁能力待核实档案"
+    ]
+  },
+  {
+    "id": "yinxingren",
+    "dossierCode": "GAI-16",
+    "name": "隐形人",
+    "displayRank": 16,
+    "officialUrl": "/go/yinxingren",
+    "couponCode": "yxr888",
+    "startingPrice": 24,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "隐形人（GAI-16）定位在 24 元/月中高位 IPLC 专线带，核心协议采用 VLESS 并收录参考优惠码 yxr888；面向看重固定路由低抖动传输表现、需在复杂跨境办公或连续会话环境下兼顾多端软件兼容性的进阶人群。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/yinxingren/",
+    "useCases": [
+      "中高端 IPLC 专线候选",
+      "低抖动办公与协作需求",
+      "VLESS 现代内核使用"
+    ],
+    "pros": [
+      "标注 IPLC 专线架构与 VLESS 协议支持",
+      "公开提供参考优惠码 yxr888"
+    ],
+    "limitations": [
+      "流量额度、倍率规则、落地地区及设备限制：待核实",
+      "晚高峰实测吞吐与流媒体解锁清单：待核实"
+    ],
+    "purchaseNotes": [
+      "结账前在官网验证优惠码 yxr888 适用套餐周期。",
+      "核查订阅是否支持 Clash / Sing-box 及主流客户端一键导入。"
+    ],
+    "relatedArticles": [
+      "vless-reality-and-xtls-vision-deep-dive",
+      "dns-leak-prevention-and-fake-ip-explained"
+    ],
+    "faqs": [
+      {
+        "q": "隐形人 24 元/月定价较 15 元档 IPLC 贵出一截，在核验购买时该着重查什么？",
+        "a": "跨上 24 元/月价位后，推荐进到官网控制台重点对比：基础档位的有效 1x 流量是不是显著更高、是否带有面向稀缺 AI 落地/原生地区的优化分组、以及同一订阅允许几台 PC 与移动端同时在线（相关未知细则均列为待核实）。"
+      },
+      {
+        "q": "在 iPhone 使用隐形人配套的小火箭订阅，有哪些方法可以延长电池续航并防断线？",
+        "a": "确保全局路由设定在“配置（Rule 分流）”而非全量代理，同时切勿加载几十万条超重正则去广告拦截列表以免撑爆苹果后台 NetworkExtension 内存天花板造成反复杀后台掉线。"
+      },
+      {
+        "q": "点击隐形人“官方购买”进入网站时输入 yxr888 需要注意哪些条款？",
+        "a": "经由服务端 `/go/yinxingren` 302 跳转入站后，结账框手工填入 `yxr888` 检查该折扣是否只适用特定长周期还是月付通用（待核实），切忌未验证本地线路前盲从大额预付费套餐。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/yinxingren 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "隐形人 24 元 IPLC 专线档案：中高价位 IPLC 架构与优惠机制",
+      "隐形人参考优惠码 yxr888 折扣核验与订阅周期选择建议",
+      "VLESS 协议在隐形人服务中的 Xray/Mihomo 内核兼容性说明",
+      "24 元档 IPLC 与同价位 IEPL 服务在稳定性侧重点上的对比",
+      "隐形人出口 IP 声誉、设备并发限制与退款条款待核实记录"
+    ]
+  },
+  {
+    "id": "shunyun",
+    "dossierCode": "GAI-17",
+    "name": "瞬云",
+    "displayRank": 17,
+    "officialUrl": "/go/shunyun",
+    "couponCode": "未提供",
+    "startingPrice": 20,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "瞬云（GAI-17）按 20 元/月档位构建 IPLC 私有租用线路体系并标准接入 VLESS 传输协议（暂无登记优惠码），在 23 家服务库中属于中端稳健路线样本之一，适用于个人学术文献搜集、日常跨国协同以及作为主备交替观察通道。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/shunyun/",
+    "useCases": [
+      "20 元中端 IPLC 专线对比",
+      "日常跨区浏览与研发查阅",
+      "VLESS 客户端兼容"
+    ],
+    "pros": [
+      "20 元/月主流价格定位，搭配 IPLC 专线与 VLESS 协议支持",
+      "直接标注起步月费，价格透明"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "各档套餐流量配额、设备上限及地区节点明细：待核实"
+    ],
+    "purchaseNotes": [
+      "官方注册页面自带邀请参数，购买前可核对是否有站内限时折扣。",
+      "建议先按单月体验确认与本地运营商的路由兼容度。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "windows-tun-mode-vs-system-proxy"
+    ],
+    "faqs": [
+      {
+        "q": "瞬云目前建档的已知参数有哪些，未核实边界又涵盖哪些项目？",
+        "a": "目前在案可查数据为：起步价 20 元/月、线路架构为 IPLC 专线、传输协议支持 VLESS、暂未提供站内参考优惠码；关于具体的地区节点总数、不限时按量产品是否有售、测速延迟数值与工单退款条款目前统一诚实标注为待核实。"
+      },
+      {
+        "q": "如果购买了瞬云且打算部署到 Linux 软路由或家庭 NAS 上全家共享，对硬件有要求吗？",
+        "a": "因现代主流机场基于 VLESS 及外部 TLS 通信，百元级的老旧单核硬路由在硬解码与处理高并发线程时容易跑满 CPU 引发丢包卡顿；建议软路由至少具备双核及以上现代 ARM64 或 x86 架构处理器，并在路由器套件内将核心更新到最新 Mihomo / sing-box 版本。"
+      },
+      {
+        "q": "使用瞬云过程中为什么系统时间差 8 小时会导致节点彻底连不上？",
+        "a": "装有 Windows + Linux 双系统的电脑经常修改硬件主板 RTC 导致时间跳变 8 小时；哪怕 VLESS 本身放宽了时间戳校验，外层标准 TLS 证书有效期校验机制依然会对时间严重偏差的连接产生阻断。进系统设置点开自动网络校准时间即可立即解决。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/shunyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "瞬云 20 元 IPLC 专线档案：20 元中端档无优惠码直购特征分析",
+      "瞬云 VLESS 订阅导入与本地系统时间/TLS 故障排查指南",
+      "20 元 IPLC 专线在跨区网页加载与轻量协作中的适用评估",
+      "瞬云与同价位带有优惠码的 IPLC 服务实际成本对比",
+      "瞬云月度流量上限、地区节点分布及倍率规则待核实清单"
+    ]
+  },
+  {
+    "id": "bianyuanjiedian",
+    "dossierCode": "GAI-18",
+    "name": "边缘节点",
+    "displayRank": 18,
+    "officialUrl": "/go/bianyuanjiedian",
+    "couponCode": "xk808",
+    "startingPrice": 22,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "未提供",
+    "routeCategory": "待核实",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "边缘节点（GAI-18）是 23 家服务档案库内定价 22 元/月、协议支持 VLESS 并公开配备优惠码 xk808 的特殊样本——因其公开资料中尚未明确写明底层采用 IEPL、IPLC 还是公网中转架构，在本所档案库内已客观标示线路类型为“未提供（待核实）”。",
+    "verificationStatus": "部分参数已核验（线路架构与完整配额待核实）",
+    "detailPath": "/services/bianyuanjiedian/",
+    "useCases": [
+      "VLESS 协议接入候选",
+      "结合优惠码实地测试参考"
+    ],
+    "pros": [
+      "支持 VLESS 协议并公开提供参考优惠码 xk808",
+      "起步月费 22 元明码标注"
+    ],
+    "limitations": [
+      "底层线路架构（IEPL/IPLC/中转/直连）：未提供（待核实）",
+      "流量上限、并发设备数及晚高峰实测表现：待核实"
+    ],
+    "purchaseNotes": [
+      "由于原始资料未披露具体跨境传输架构，购买前务必在官网确认线路说明并先以月付试测。",
+      "结账时可试用优惠码 xk808 验证折扣效果。"
+    ],
+    "relatedArticles": [
+      "how-to-avoid-fake-1x-and-multiplier-traps",
+      "vless-reality-and-xtls-vision-deep-dive"
+    ],
+    "faqs": [
+      {
+        "q": "为什么只有边缘节点的“线路架构”在全站统计表里显示为“未提供”？",
+        "a": "因为全球机场研究所坚持“有一说一、严禁替商户脑补补充技术规格”。在整理 23 家原始资料档案时，其他 22 家分别清楚写明了 IEPL 或 IPLC，唯独边缘节点未在建档材料披露其底层的跨境传输路由模式，故本所直接保持原样标为「未提供（待核实）」。"
+      },
+      {
+        "q": "如果想客观测试边缘节点真实处于公网中转还是专线梯队，自己该如何验证？",
+        "a": "可以在利用参考优惠码 xk808 考虑首月最低试用后，锁定北京时间晚间 20:30–22:30 高峰时段对比两组指标：观察其 HTTP 204 URL-Test 多次连续点击测出的波形抖动幅度，并在播放长视频或跑 SSH 终端 20 分钟内观察断流重传次数；白天流畅而晚九点显著卡顿通常是典型公网波动信号。"
+      },
+      {
+        "q": "边缘节点协议标示为 VLESS，在安卓与 iOS 设备上的客户端挑选受影响吗？",
+        "a": "只要底层确立标准 VLESS 支持，客户端适配逻辑就不受线路未披露的影响——安卓端下载 Clash Meta for Android / v2rayNG，苹果端使用 Shadowrocket / Stash 均可正常解析订阅连接；只需确保别停留在已归档的老 Clash 旧壳子里即可。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/bianyuanjiedian 执行 302 跳转；未披露线路信息已如实标为待核实。",
+    "plannedTopics": [
+      "边缘节点信息透明度观察：线路类型“未提供”时的理性试测原则",
+      "边缘节点 22 元起步价与优惠码 xk808 的独立核验价值分析",
+      "在底层线路待核实前提下配置边缘节点 VLESS 客户端的安全建议",
+      "22 元档位与明确标注 IEPL/IPLC 的 20–24 元服务风险收益对比",
+      "边缘节点实际传输架构、节点清单与并发限制待核实专档"
+    ]
+  },
+  {
+    "id": "tiziyun",
+    "dossierCode": "GAI-19",
+    "name": "梯子云",
+    "displayRank": 19,
+    "officialUrl": "/go/tiziyun",
+    "couponCode": "2hy85",
+    "startingPrice": 25,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "梯子云（GAI-19）位处 25 元/月预算定位带，整合 IPLC 专线技术架构、VLESS 核心加密与参考优惠码 2hy85；适用于希望在中高档起步区间内考察 IPLC 固定路径抗波动表现，并注重跨终端使用习惯一致性的订阅参考用户。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/tiziyun/",
+    "useCases": [
+      "25 元档 IPLC 专线候选",
+      "跨区研发与团队办公参考",
+      "VLESS 客户端配置"
+    ],
+    "pros": [
+      "标注 IPLC 专线架构与 VLESS 协议支持",
+      "提供参考优惠码 2hy85"
+    ],
+    "limitations": [
+      "月度流量规格、高阶周期价目与设备限制：待核实",
+      "流媒体与 AI 工具专项解锁实测：待核实"
+    ],
+    "purchaseNotes": [
+      "结算前确认优惠码 2hy85 的折扣比例及有效期。",
+      "核对官网节点列表是否包含您主要使用的国家/地区。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "apple-ecosystem-clash-surge-stash-guide"
+    ],
+    "faqs": [
+      {
+        "q": "梯子云起步价 25 元/月且记录优惠码 2hy85，首次下单该如何把试错成本降到最低？",
+        "a": "即便是 25 元起的定位品牌，最理性的起步方式依然是先勾选官方最低时限的月付基础档（在结算区粘贴输入参考码 `2hy85` 检验是否适用当期立减），绝不跳步骤直接一次性选购一年以上大合约，先确保自己常用城市的宽带在晚高峰连入表现满足期待后再考虑长期方案。"
+      },
+      {
+        "q": "在桌面系统用梯子云的订阅看海外教学直播时总在切集处卡顿，可能和 DNS 有关吗？",
+        "a": "存在很大关联。如果在只开启系统代理且没接管浏览器安全 DNS 情况下访问海外大型 CDN 平台，解析结果有时会跑偏到非节点所在地区的远端服务器造成缓冲飙升；切为开启客户端自带 Encrypted DNS 的 Fake-IP（或规范配置分流的 Redir-Host）并关闭浏览器独立 DoH 能有效改善。"
+      },
+      {
+        "q": "梯子云具体的设备连接数上限、是否含 0.5x/2x 倍率节点及客服售后保障如何？",
+        "a": "基于当前公开建档文本内容，上述设备并发数量、流媒体清单、全线节点倍率构成与官方退换款规定均未披露细节，本所均如实将其列为“待核实”，购买前可在 `/go/tiziyun` 直达其官方网站核查详情。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/tiziyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "梯子云 25 元 IPLC 专线档案：中高端价位与优惠码 2hy85 核验",
+      "苹果生态（macOS/iOS/iPadOS）适配梯子云 VLESS 规则实践",
+      "25 元档 IPLC 专线在实时交互与低包序抖动场景下的理论定位",
+      "梯子云对比同价位 25 元 IEPL 服务的技术架构与预算取舍",
+      "梯子云套餐流量总额、设备上限及区域解锁情况待核实档案"
+    ]
+  },
+  {
+    "id": "yuntu",
+    "dossierCode": "GAI-20",
+    "name": "云图",
+    "displayRank": 20,
+    "officialUrl": "/go/yuntu",
+    "couponCode": "未提供",
+    "startingPrice": 20,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "云图（GAI-20）定位于 20 元/月起步的 IPLC 专线档位，采用现代 VLESS 传输引擎（原始档案未列优惠码）；面向期望以中端成本考察点对点专网链路在跨国协同办公、技术资料查询与长会话请求场景稳定性表现的使用者。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/yuntu/",
+    "useCases": [
+      "20 元档 IPLC 专线备选",
+      "日常工作与资讯访问",
+      "VLESS 客户端兼容"
+    ],
+    "pros": [
+      "20 元/月主流价格档提供 IPLC 专线与 VLESS 协议支持",
+      "定价结构直观"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "套餐流量总额、倍率说明与设备上限：待核实"
+    ],
+    "purchaseNotes": [
+      "注册后查看官网套餐页的流量额度与同时在线设备数说明。",
+      "建议先以单月测试网络稳定性。"
+    ],
+    "relatedArticles": [
+      "vless-reality-and-xtls-vision-deep-dive",
+      "linux-headless-mihomo-systemd-setup"
+    ],
+    "faqs": [
+      {
+        "q": "云图与同在 20 元档起步的瞬云、星岛梦相比，档案记录上存在什么相同点与未知边界？",
+        "a": "从建档数据库静态指标看，三者目前记录的共同基础特性都是：20 元/月起步、IPLC 专线架构、支持 VLESS 协议且暂未提供公开优惠码；至于各家实际采购的落地区域（例如美/日/港/新比例）、月度配额流量和设备限制均属于尚未披露的“待核实”差异变量，需要实地看后台面板及试跑区分。"
+      },
+      {
+        "q": "连接云图 VLESS 节点在公司使用企业内网邮箱和 OA 系统会相互冲突吗？",
+        "a": "只要你的办公电脑坚持使用普通系统代理配合正确的“规则分流（Rule）”模式，并将公司内网网段或专有企业域留在 `DIRECT` 直连清单，日常内外部请求各走其道几乎零冲突；只有当公司强制挂上了独立的企业零信任加密 VPN 客户端时，代理软件切勿打开虚拟网卡 TUN 模式以免撞车。"
+      },
+      {
+        "q": "为什么说在选云图等中端品牌前，先把系统教程和客户端升好版本更重要？",
+        "a": "许多用户买回订阅后连不上第一反应是骂机场坏了，其实 70% 属于本地电脑还残留老版软件不认识 VLESS 协议，或者双系统电脑时间相差 8 小时引起 TLS 验证失败。提前装好新版 Clash Verge Rev 或 Shadowrocket 并校验时钟能大幅消除无谓沟通。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/yuntu 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "云图 20 元 IPLC 专线观察：无优惠码中端专线的基础参数结构",
+      "Linux 无桌面工作站通过 systemd 部署云图 VLESS 订阅教程",
+      "云图 20 元起步价与同价位多品牌专线在信息公开度上的对照",
+      "云图首次月付试测期间的 RTT 采样与 DNS 泄漏自检步骤",
+      "云图具体流量配额、高阶套餐与流媒体支持待核实记录"
+    ]
+  },
+  {
+    "id": "ermaoyun",
+    "dossierCode": "GAI-21",
+    "name": "二猫云",
+    "displayRank": 21,
+    "officialUrl": "/go/ermaoyun",
+    "couponCode": "未提供",
+    "startingPrice": 25,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IEPL",
+    "routeCategory": "IEPL",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "二猫云（GAI-21）标价 25 元/月起并基于 IEPL 国际以太网专线及 VLESS 协议运作（未记录站内公开优惠码）；处于 23 家样本库的 25 元中高门槛端，适合不以极端低价为核心诉求、希望独立对比高门槛 IEPL 资源冗余表现的用户观察。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/ermaoyun/",
+    "useCases": [
+      "25 元档 IEPL 专线备选",
+      "日常跨区访问与办公参考",
+      "VLESS 客户端兼容"
+    ],
+    "pros": [
+      "标注 IEPL 专线架构与 VLESS 协议支持",
+      "定价处于 25 元/月常见专线区间"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "月度流量上限、设备数及流媒体实测清单：待核实"
+    ],
+    "purchaseNotes": [
+      "下单前核实官网基础档的月度流量与是否支持不限时升级。",
+      "确认客户端订阅更新域名在本地宽带下可直接拉取。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "how-to-avoid-fake-1x-and-multiplier-traps"
+    ],
+    "faqs": [
+      {
+        "q": "二猫云在 25 元档起步提供 IEPL，没有优惠码时值得关注哪些隐含价值？",
+        "a": "在同等底层 IEPL 架构下（本所建档涵盖 8 元到 25 元档），更高起步售价往往用于覆盖较大的单月基础流量包、相对宽裕的同时在线设备允许数或是更克制的带宽超售控制。不过上述实际权益在二猫云公开记录里仍列为“待核实”，购买前宜进官网对比套餐列表具体数字后再决定。"
+      },
+      {
+        "q": "日常如果把二猫云拿来同时服务 MacBook 和 iPhone 两台苹果设备，配置文件推荐怎么同步？",
+        "a": "最简洁的方式是直接分别在 Mac 上的 Clash Verge Rev 与 iPhone 上的 Shadowrocket/Stash 贴入官网分配的通用订阅地址并设定每日自动刷新（注意在 iPhone 端精简过于臃肿的广告拦截词库防止扩展内存超限），无需复杂的手写跨平台配置文件也能实现近乎一致的选路体验。"
+      },
+      {
+        "q": "购买二猫云前关于退款与并发限制应该做哪些预期准备？",
+        "a": "建档档案未含二猫云具体工单响应承诺、多倍扣费系数以及 7 天/24 小时退款细则，在未获取官方网站明白说明之前一概按“待核实”处理。务实做法是先买一个月度周期验证自家电信/联通/移动三网晚高峰可用性再做季度续约打算。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/ermaoyun 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "二猫云 25 元 IEPL 专线档案：中高端 IEPL 裸价定位分析",
+      "二猫云在缺少公开优惠码情况下的月付试错与性价比评估",
+      "VLESS 协议与 Clash Meta 规则集在二猫云客户端中的配合用法",
+      "25 元 IEPL（二猫云）与 15–18 元 IEPL 品牌的价格分层比较",
+      "二猫云月流量规格、设备限制及晚高峰实测数据待核实档案"
+    ]
+  },
+  {
+    "id": "xingdaomeng",
+    "dossierCode": "GAI-22",
+    "name": "星岛梦",
+    "displayRank": 22,
+    "officialUrl": "/go/xingdaomeng",
+    "couponCode": "未提供",
+    "startingPrice": 20,
+    "billingUnit": "月",
+    "priceTier": "mainstream",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "星岛梦（GAI-22）是建档 20 元/月档位里的另一例 IPLC 国际私有电路方案，适配全主流客户端可识别的 VLESS 协议（公开未提供参考优惠码）；为注重路径确定性、同时习惯在不同独立 IPLC 供应商之间横向对比试水的读者提供观察参照。",
+    "verificationStatus": "已核验基础参数（完整套餐配额与优惠活动待核实）",
+    "detailPath": "/services/xingdaomeng/",
+    "useCases": [
+      "20 元档 IPLC 专线备选",
+      "日常检索与跨端适配",
+      "VLESS 协议客户端使用"
+    ],
+    "pros": [
+      "20 元/月主流起步价位且标注 IPLC 专线支持",
+      "支持 VLESS 协议，兼容当前主流客户端"
+    ],
+    "limitations": [
+      "优惠码：未提供",
+      "流量配额、设备数及多地区延迟采样：待核实"
+    ],
+    "purchaseNotes": [
+      "在官网核对具体套餐说明与可同时登录设备数。",
+      "首次订购建议优先月付测试当地运营商晚高峰丢包率。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "dns-leak-prevention-and-fake-ip-explained"
+    ],
+    "faqs": [
+      {
+        "q": "星岛梦公开信息中哪些特征已核实，购买还需补查哪些字段？",
+        "a": "档案已明确记录并交叉复核过：月付起步定价 20 元、底层线路类型标注为 IPLC 专线、协议支持 VLESS、无公开参考优惠码；但关于具体月流量配额、冷门及稀缺落地地区是否存在多倍倍率扣费、以及支持同时连接多少设备等细则仍为“待核实”。"
+      },
+      {
+        "q": "使用星岛梦等 IPLC 服务访问高敏感度的海外人工智能平台（如 Claude / Cursor）有哪些经验诀窍？",
+        "a": "务必牢记一条独立规则原则：无论底层线路本身是不是稳如磐石的 IPLC，只要出口节点落地位于香港就会瞬间触及 OpenAI、Claude 与 Gemini 的地理拦截防线！在客户端单独将 AI 域名拆出归入固定美国/日本节点策略组，同时禁用高频测速切 IP，方可保障持续编码会话稳定不掉。"
+      },
+      {
+        "q": "站内跳转至星岛梦官网的过程安全吗？会不会残留隐私跟踪信息？",
+        "a": "绝对安全透明。本站购买按钮导向 `/go/xingdaomeng` 服务端重定向入口，直接返回 HTTP 302 附带合作识别参数，并强制下发 `no-store` 与 `no-referrer` 响应头隔离您访问过的页面来源轨迹；且全程无任何干扰弹窗提醒。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/xingdaomeng 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "星岛梦 20 元 IPLC 专线档案：中端价格带无折扣码直售模式研究",
+      "星岛梦 VLESS 订阅在双栈 IPv4/IPv6 网络下的防泄漏配置",
+      "20 元档 IPLC 阵营多品牌横向对照与本地宽带实测筛选法",
+      "星岛梦首次购买月付套餐前的条款与设备并发核对要点",
+      "星岛梦具体节点分布、月度流量与解锁表现待核实清单"
+    ]
+  },
+  {
+    "id": "langwang",
+    "dossierCode": "GAI-23",
+    "name": "浪网",
+    "displayRank": 23,
+    "officialUrl": "/go/langwang",
+    "couponCode": "lw888",
+    "startingPrice": 30,
+    "billingUnit": "月",
+    "priceTier": "premium",
+    "routeType": "IPLC专线",
+    "routeCategory": "IPLC",
+    "protocol": "VLESS",
+    "featured": false,
+    "description": "浪网（GAI-23）在 23 家服务库中起步价格位于 30 元/月高价位段，配备 IPLC 专线通道与 VLESS 现代协议体系，且登记有参考优惠码 lw888；定位于面向愿意投入较高单月成本来比对高端专线配置与大流量或精细服务体验的进阶人群（细则待核实）。",
+    "verificationStatus": "已核验基础参数（完整套餐配额待核实）",
+    "detailPath": "/services/langwang/",
+    "useCases": [
+      "30 元高阶 IPLC 专线对比",
+      "长时稳定办公评估参考",
+      "VLESS 现代内核部署"
+    ],
+    "pros": [
+      "标注 IPLC 专线架构与 VLESS 协议支持",
+      "公开提供参考优惠码 lw888"
+    ],
+    "limitations": [
+      "具体流量档位、设备上限及高倍率节点标注：待核实",
+      "实测峰值带宽与特定海外服务解锁表现：待核实"
+    ],
+    "purchaseNotes": [
+      "在品牌官网下单前测试使用参考优惠码 lw888 确认折后价格。",
+      "核对 30 元起步档对应月流量是否匹配您的日常消耗。"
+    ],
+    "relatedArticles": [
+      "2026-q4-iepl-vs-bgp-latency-benchmark",
+      "ai-workflow-clean-ip-and-routing-rules"
+    ],
+    "faqs": [
+      {
+        "q": "浪网 30 元/月起步是全站建档库里门槛最高的一档，下单前怎么评估值不值？",
+        "a": "当基础门槛来到 30 元/月时，更需把钱花在明明白白的位置：点开官方页面重点看该 30 元档究竟包含了多少 1x 有效月流量、覆盖了哪些稀有地区（例如商宽原生落地或冷门国家节点）及允许几台终端同时并发（全数标为待核实）；如确认定位契合，还可输入参考码 lw888 测算实付折扣价。"
+      },
+      {
+        "q": "使用浪网遇到晚高峰本地宽带下载还是提不起来，一定是机场线路的问题吗？",
+        "a": "并非必定是机场问题！高价专线最怕碰到的隐性瓶颈其实是用户自家的局部环境：包括 2.4G Wi-Fi 信道拥堵、同屋其他人或 NAS 满速挂网盘上传打满家庭狭窄上行带宽引起光猫胀包、以及忘记关掉本地 IPv6 旁路导致半死黑洞等。用网线直连或手机 5G 热点各测试五分钟最能秒辨责任边界。"
+      },
+      {
+        "q": "为什么全球机场研究所不会因为浪网客单价最高就给它打上“最强高端推荐第一名”？",
+        "a": "价格高从来不直接等同于全维度体验第一。在本所评测哲学中，没有任何一家品牌能拿到永久人为固定名次，我们坚持通过同等客观字段展现 8 元档到 30 元档的客观差异与各自待核实风险，帮助预算与工作场景各异的读者自主做出明智选型。"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-18",
+    "disclosureNote": "商业合作建档品牌：通过 /go/langwang 执行 302 跳转并如实披露推广关系。",
+    "plannedTopics": [
+      "浪网 30 元 IPLC 专线档案：全站最高起步价档位的参数与预期分析",
+      "浪网优惠码 lw888 核验策略及 30 元高价门槛理性评估清单",
+      "面向长时研发与高频海外协作的浪网 VLESS 分流规则建议",
+      "30 元 IPLC（浪网）对比 15–25 元档位应具备的额外核验标准",
+      "浪网套餐流量配额、独立出口特性及退款规则待核实跟踪"
+    ]
+  }
+]

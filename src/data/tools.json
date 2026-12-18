@@ -1,0 +1,268 @@
+{
+  "aiDirectory": {
+    "title": "AI 工具大全｜大模型、编程辅助、学术检索与多模态效率工具索引",
+    "description": "全球机场研究所整理的全球主流人工智能与开发者效率工具目录，涵盖对话大模型、AI IDE、文献检索、设计创作及网络出口匹配建议。",
+    "intro": "现代人工智能工具对跨境网络的出口 IP 声誉、地域可用性及 WebSocket/SSE 流式传输稳定性有较高要求。本目录按应用场景分类整理主流工具，并附带线路路由适配建议。",
+    "categories": [
+      {
+        "id": "llm-assistants",
+        "name": "一、通用对话与推理大模型",
+        "items": [
+          { "name": "ChatGPT (OpenAI)", "url": "https://chatgpt.com", "regionNote": "建议美国/日本/新加坡纯净节点，避开香港节点", "summary": "支持多模态推理、代码解释器、深度研究（Deep Research）与实时语音交互。" },
+          { "name": "Claude (Anthropic)", "url": "https://claude.ai", "regionNote": "对住宅/低密度商宽 IP 较敏感，推荐美西/日本/英国干净出口", "summary": "以长上下文理解、高质量代码生成与严谨写作风格著称的研究工作台。" },
+          { "name": "Google Gemini", "url": "https://gemini.google.com", "regionNote": "支持美国/日本/新加坡/台湾等多区域", "summary": "原生集成 Google Workspace 与长视频/百万上下文多模态分析能力。" },
+          { "name": "Perplexity AI", "url": "https://www.perplexity.ai", "regionNote": "常规美日新节点均可稳定访问", "summary": "面向实时联网溯源检索的 AI 搜索引擎，适合快速汇总行业文献与引用来源。" },
+          { "name": "Grok (xAI)", "url": "https://grok.com", "regionNote": "推荐美国/日本稳定出口", "summary": "结合实时公开动态流与深度逻辑推理的交互模型。" }
+        ]
+      },
+      {
+        "id": "ai-coding",
+        "name": "二、AI 编程与工程开发辅助",
+        "items": [
+          { "name": "Cursor", "url": "https://www.cursor.com", "regionNote": "推荐启用 TUN 模式或固定低抖动美日专线", "summary": "基于 VS Code 的 AI 原生编辑器，提供全库索引问答与多文件自动重构。" },
+          { "name": "GitHub Copilot", "url": "https://github.com/features/copilot", "regionNote": "建议保持会话出口 IP 稳定，避免频繁切区", "summary": "深度融入 GitHub 生态的实时代码补全、PR 审查与工作区代理工具。" },
+          { "name": "Windsurf", "url": "https://codeium.com/windsurf", "regionNote": "美西/日新低丢包专线表现更稳", "summary": "注重多步工程上下文协同（Cascade）的 AI 编程工作环境。" },
+          { "name": "v0 by Vercel", "url": "https://v0.dev", "regionNote": "常规美西开发节点", "summary": "快速生成 React / Tailwind / Next.js UI 原型并支持迭代调试。" },
+          { "name": "Hugging Face", "url": "https://huggingface.co", "regionNote": "大权重下载建议配置高带宽专线或按量分流", "summary": "全球开源模型权重、数据集与 Spaces 在线推理核心托管社区。" }
+        ]
+      },
+      {
+        "id": "ai-research",
+        "name": "三、学术研究、文献与知识管理",
+        "items": [
+          { "name": "NotebookLM", "url": "https://notebooklm.google.com", "regionNote": "需支持 Google AI 服务地区（美/日/新/英）", "summary": "基于用户上传 PDF、网页与文档生成可溯源问答与播客摘要的知识笔记本。" },
+          { "name": "Elicit", "url": "https://elicit.com", "regionNote": "常规海外节点即可访问", "summary": "针对科研论文的系统性筛选、实验数据抽取与文献综述工具。" },
+          { "name": "Consensus", "url": "https://consensus.app", "regionNote": "常规海外节点", "summary": "围绕同行评审期刊摘要提取科学共识结论的学术检索平台。" },
+          { "name": "Semantic Scholar", "url": "https://www.semanticscholar.org", "regionNote": "直连或代理均可，高速下载论文 PDF 推荐稳定节点", "summary": "覆盖计算机与跨学科领域的 AI 驱动论文引文图谱库。" }
+        ]
+      },
+      {
+        "id": "ai-media-automation",
+        "name": "四、多模态创作与工作流自动化",
+        "items": [
+          { "name": "Midjourney", "url": "https://www.midjourney.com", "regionNote": "Web 与 Discord 客户端均需稳定节点", "summary": "高质量视觉概念设计与艺术插画生成平台。" },
+          { "name": "Runway", "url": "https://runwayml.com", "regionNote": "大体积视频素材上传推荐高稳专线", "summary": "专业级视频生成、镜头控制与多模态后期编辑套件。" },
+          { "name": "ElevenLabs", "url": "https://elevenlabs.io", "regionNote": "支持全球多语种，建议干净商宽 IP", "summary": "自然语音合成、跨语种配音与实时对话音频模型平台。" },
+          { "name": "n8n / Zapier", "url": "https://n8n.io", "regionNote": "API Webhook 调用需确保出口连通", "summary": "连接 LLM 接口、数据库与日常办公软件的自动化编排平台。" }
+        ]
+      }
+    ]
+  },
+  "networkUtilities": {
+    "title": "网络工具大全｜IP 纯净度检测、DNS 防泄漏、测速与路由诊断工具箱",
+    "description": "全球机场研究所精选的网络诊断、IP 信誉评估、DNS 泄漏验证、订阅规则转换与命令行排障工具清单。",
+    "intro": "准确评估一条跨境线路的实际质量，不能仅凭主观体感，而应依托可验证的 IP 归属、DNS 路径与延迟丢包指标。以下工具与五大站内研究目录配合日常客户端调优使用。",
+    "articleDirectory": [
+      {
+        "id": "dir-ip-reputation",
+        "title": "第一类：IP归属与纯净度分析",
+        "toolCategoryId": "ip-reputation",
+        "summary": "围绕出口公网地址地理坐标、ASN 自治系统上游拓扑、Hosting/ISP 网络性质及历史共享风控评估建立完整校验闭环。",
+        "routes": [
+          "/tools/network/ipinfo",
+          "/tools/network/scamalytics",
+          "/tools/network/bgp-he-net",
+          "/tools/network/ping0",
+          "/research/ai-tool-connection-diagnostics"
+        ]
+      },
+      {
+        "id": "dir-dns-webrtc-ipv6",
+        "title": "第二类：DNS、WebRTC与IPv6泄漏检测",
+        "toolCategoryId": "dns-webrtc",
+        "summary": "验证浏览器递归解析出口、多并发竞速防泄漏、WebRTC STUN/ICE 暴露情况以及原生 IPv6 双栈旁路隐患。",
+        "routes": [
+          "/tools/network/browserleaks",
+          "/tools/network/dnsleaktest",
+          "/tools/network/ipv6-test",
+          "/articles/tech-dns-resolution-principles",
+          "/articles/tech-dns-pollution-troubleshooting",
+          "/articles/tech-ipv6-connection-issues"
+        ]
+      },
+      {
+        "id": "dir-latency-route-speed",
+        "title": "第三类：延迟、路由与网络速度分析",
+        "toolCategoryId": "speed-route",
+        "summary": "结合单线程/多线程吞吐压测、边缘 P90 抖动与丢包统计及本地可视化路由追踪，量化对比专线与中转表现。",
+        "routes": [
+          "/tools/network/speedtest-ookla",
+          "/tools/network/cloudflare-speed-test",
+          "/tools/network/nexttrace",
+          "/research/cross-border-latency-factors",
+          "/articles/tech-network-latency-analysis",
+          "/research/measuring-route-stability-across-networks"
+        ]
+      },
+      {
+        "id": "dir-troubleshooting",
+        "title": "第四类：网络故障诊断与连接排查",
+        "toolCategoryId": "speed-route",
+        "summary": "利用全球多点并发 TCPing 与连续 MTR 定位故障来源，拆分本地设备时钟、境内局部阻断与海外目标服务端异常。",
+        "routes": [
+          "/tools/network/ping-pe",
+          "/research/packet-loss-jitter-disconnect-playbook",
+          "/articles/tech-packet-loss-troubleshooting",
+          "/lab/troubleshooting",
+          "/lab/stability"
+        ]
+      },
+      {
+        "id": "dir-proxy-clients",
+        "title": "第五类：代理环境与客户端网络检测",
+        "toolCategoryId": "config-rules",
+        "summary": "聚焦 Mihomo 与 Sing-box 内核分流规范、TUN 虚拟网卡接管、Sniffer 嗅探与开源 MRS/SRS 规则数据库维护。",
+        "routes": [
+          "/tools/network/mihomo-docs",
+          "/tools/network/sing-box-docs",
+          "/tools/network/meta-rules-dat",
+          "/articles/tech-tun-mode-configuration",
+          "/research/clash-meta-sing-box-v2rayn-selection",
+          "/articles/tech-mihomo-kernel-architecture"
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "id": "ip-reputation",
+        "name": "一、出口 IP 归属与纯净度评估",
+        "techIntro": "境外落地机房的出口 IP 归属、ASN 上游互联及历史共享风评直接决定目标平台区域识别与验证拦截频率。本分类通过结合 RIR 注册数据库、主动延迟定位、BGP 全表路由视图与反欺诈风控信号，帮助用户在接入敏感账号或 AI 服务前掌握出口可信边界。",
+        "scenarios": [
+          "排查 AI 编程编辑器或网页服务突然提示所在地区不支持，核对实际落地城市与标签是否一致",
+          "注册海外邮箱、SaaS 控制台或绑定支付方式前，提前筛除命中公开代理或极高共享风险的出口",
+          "对比两家机场同地区线路背后是否共享同一个底层云厂商 ASN，评估主备线路冗余隔离度"
+        ],
+        "comparisonTable": {
+          "headers": ["工具名称", "核心探测维度", "数据依据与透明度", "最适配排障场景"],
+          "rows": [
+            ["IPinfo.io", "地理定位、ASN 类型（Hosting/ISP）与 Anycast 标记", "RIR WHOIS + 主动三角定位，支持 JSON API", "校对落地地域与命令行终端代理接管状态"],
+            ["Scamalytics", "0–100 欺诈分值与 VPN/Proxy/Tor 特征布尔值", "黑名单碰撞与反欺诈模型（内部权重待核实）", "账号注册及高敏操作前筛查极高风险网段"],
+            ["BGP.HE.NET", "自治系统上游 Transit、IXP 对等中心与 RPKI", "全球 BGP 路由器实时视图与 IRR 档案", "深度辨别冷门落地机房国际互联品质与同源度"],
+            ["Ping0.cc", "中文一站式定位对比、风险条与原生/广播倾向", "多地理库拼接对比（风控公式及口径待核实）", "上新节点后五秒中文快速初筛与多库分歧对比"]
+          ]
+        },
+        "relatedTutorials": [
+          { "label": "AI 工具连接异常诊断与 IP 纯净度排查清单", "to": "/research/ai-tool-connection-diagnostics" },
+          { "label": "打破节点数量迷思：真实物理容量与同源识别", "to": "/research/node-count-myth-vs-real-quality" },
+          { "label": "IEPL 专线技术研究与落地互联分析", "to": "/lab/iepl" },
+          { "label": "VLESS 与 Reality 协议栈实验室", "to": "/lab/vless-reality" }
+        ],
+        "faqLinks": [
+          { "label": "IPinfo.io 常见问题（广播 IP 与 Hosting 标记）", "to": "/tools/network/ipinfo#nt-faq" },
+          { "label": "Scamalytics 常见问题（高分能否使用）", "to": "/tools/network/scamalytics#nt-faq" },
+          { "label": "全站常见技术疑问汇总", "to": "/faq" }
+        ],
+        "items": [
+          { "slug": "ipinfo", "name": "IPinfo.io", "url": "https://ipinfo.io", "usage": "识别当前出口 IP 的 ASN 编号、机房归属与 Anycast 标记", "note": "快速判断节点是普通数据中心（Hosting）还是商业/住宅网络（ISP）" },
+          { "slug": "scamalytics", "name": "Scamalytics", "url": "https://scamalytics.com/ip", "usage": "查询出口 IP 的风险评分与共享滥用历史", "note": "适合在注册海外账户或调用 AI 平台前评估 IP 触发验证码的概率" },
+          { "slug": "bgp-he-net", "name": "BGP.HE.NET", "url": "https://bgp.he.net", "usage": "查询自治系统（AS）互联上游与全球 Peer 拓扑", "note": "技术进阶用户辨别落地机房上游带宽质量的重要参考" },
+          { "slug": "ping0", "name": "Ping0.cc", "url": "https://ping0.cc", "usage": "综合展示 IP 风险值、风控属性与原生/广播判定", "note": "辅助区分原生 IP 与广播 IP 的常用直观工具" }
+        ]
+      },
+      {
+        "id": "dns-webrtc",
+        "name": "二、DNS 泄漏与 WebRTC 检测",
+        "techIntro": "即便 HTTPS 流量已经通过加密代理送往境外，域名解析渗漏至本土运营商或浏览器 WebRTC UDP 旁路仍会破坏区域伪装并造成污染失败，同时在双栈宽带环境下原生 IPv6 更容易跳过仅支持 IPv4 的代理通道。本分类工具从递归解析链路、浏览器 ICE 信令与双栈连接优先级三面协同查漏。",
+        "scenarios": [
+          "修改客户端 Fake-IP、nameserver-policy 或 TUN 模式后，验收零国内运营商解析泄漏",
+          "排查桌面端开启普通系统 HTTP 代理时，浏览器内音视频组件绕行曝光本地公网地址",
+          "解决新装千兆宽带下双栈国外网页白转圈四五秒才出图或莫名显示直连区域报错"
+        ],
+        "comparisonTable": {
+          "headers": ["工具名称", "核心探测维度", "并发/协议深度", "典型排查重点"],
+          "rows": [
+            ["BrowserLeaks (DNS & WebRTC)", "递归 DNS 出口归属与 WebRTC ICE 公私网地址", "单轮并发随机子域 + STUN 信令探测", "浏览器安全 DoH 冲突与 UDP 旁路泄露"],
+            ["DNSLeakTest", "多轮高强度并发域名解析一致性核验", "Extended Test 6 轮共约 36 次独立子域压测", "捕获并发竞速 DNS 抢答与超时回退漏出"],
+            ["IPv6-Test", "IPv4 / IPv6 双栈出站分离与回退优先级", "A/AAAA 分离测试及基础 ICMPv6 核查", "识别本地 240x 原生 IPv6 绕过代理直连"]
+          ]
+        },
+        "relatedTutorials": [
+          { "label": "DNS 解析原理与客户端域名分流机制", "to": "/articles/tech-dns-resolution-principles" },
+          { "label": "DNS 污染与本地解析故障排查实战", "to": "/articles/tech-dns-pollution-troubleshooting" },
+          { "label": "IPv6 双栈连接异常与旁路屏蔽指南", "to": "/articles/tech-ipv6-connection-issues" },
+          { "label": "DNS 与分流技术实验室专题", "to": "/lab/dns-routing" }
+        ],
+        "faqLinks": [
+          { "label": "BrowserLeaks 常见问题（mDNS 与海外解析显示）", "to": "/tools/network/browserleaks#nt-faq" },
+          { "label": "DNSLeakTest 常见问题（Standard 与 Extended 差异）", "to": "/tools/network/dnsleaktest#nt-faq" },
+          { "label": "IPv6-Test 常见问题（为何不支持反而更安全）", "to": "/tools/network/ipv6-test#nt-faq" }
+        ],
+        "items": [
+          { "slug": "browserleaks", "name": "BrowserLeaks (DNS & WebRTC)", "url": "https://browserleaks.com/dns", "usage": "检测浏览器发起的 DNS 服务器归属地与 WebRTC 本机地址暴露", "note": "若结果中仍出现国内本地运营商 DNS，需检查客户端 Fake-IP 或 DoH 配置" },
+          { "slug": "dnsleaktest", "name": "DNSLeakTest", "url": "https://www.dnsleaktest.com", "usage": "执行 Extended Test 验证多并发请求下 DNS 出口是否一致", "note": "排查局部域名解析穿透代理的常用方法" },
+          { "slug": "ipv6-test", "name": "IPv6-Test", "url": "https://ipv6-test.com", "usage": "核查当前设备与代理网关的 IPv4/IPv6 双栈连通优先级", "note": "排除因 IPv6 绕过代理导致分流失效的问题" }
+        ]
+      },
+      {
+        "id": "speed-route",
+        "name": "三、延迟、路由追踪与吞吐测速",
+        "techIntro": "主观体感往往受单次网页缓存误导，量化评估一条跨境隧道的晚高峰韧性必须结合单线程吞吐、边缘 P90 抖动与丢包百分比、三网去程跳点路由及全球多点 TCPing 联合考察。本分类工具帮助研究者把“节点发卡或断流”拆解定位到具体本地家宽、境内入口还是海外服务端环节。",
+        "scenarios": [
+          "用单线程模式与阶梯小包测试对比 8–10 元起步档与 20–30 元档位专线在晚高峰抗压差异",
+          "在本地终端退出代理状态下用可视化 Traceroute 检验电信/联通/移动前往入口是否跨省绕行",
+          "当节点大面积超时失联时，十秒内利用多节点 TCPing 分清本地时钟/故障与服务器全局离线"
+        ],
+        "comparisonTable": {
+          "headers": ["工具名称", "核心探测维度", "流量开销与测试模式", "核心诊断角色"],
+          "rows": [
+            ["Speedtest by Ookla", "Multi 多线程与 Single 单线程上下行吞吐及负载延迟", "千兆可耗百兆以上流量，支持自选地区测速点", "测接口带宽极值与 4K 单连接起播缓冲余量"],
+            ["Cloudflare Speed Test", "空载/满载延迟分布、P90、Jitter 抖动与 Packet Loss", "几十兆轻量化分段测算，无广告极贴近 API 实感", "量化评估晚高峰抖动稳定性与 AI 断流根因"],
+            ["NextTrace (开源 CLI)", "本地物理去程每一跳 IP、ASN（CN2/9929）与城市耗时", "KB 级超低开销，支持 ICMP/TCP/UDP 端口追踪", "鉴定家宽前往境内入口的物理路径是否绕路"],
+            ["Itdog / Ping.pe", "全球多洲探针并发 Ping、IP:Port TCPing 与连续 MTR", "几乎零代理流量消耗，支持任意端口存活探测", "快速进行本地端/跨境阻断/源站宕机四象限定界"]
+          ]
+        },
+        "relatedTutorials": [
+          { "label": "跨境端到端延迟拆解与四重耗时来源分析", "to": "/research/cross-border-latency-factors" },
+          { "label": "五步排查丢包、延迟波动与连接中断故障树", "to": "/research/packet-loss-jitter-disconnect-playbook" },
+          { "label": "跨电信/联通/移动/5G 环境稳定性验收法", "to": "/research/measuring-route-stability-across-networks" },
+          { "label": "IPLC 专线技术解析实验室", "to": "/lab/iplc" }
+        ],
+        "faqLinks": [
+          { "label": "Speedtest 常见问题（多线程快却看片卡的成因）", "to": "/tools/network/speedtest-ookla#nt-faq" },
+          { "label": "Cloudflare Speed Test 常见问题（N/A 丢包与膨胀）", "to": "/tools/network/cloudflare-speed-test#nt-faq" },
+          { "label": "NextTrace 与 Ping.pe 常见问题（禁 Ping 与星号跳）", "to": "/tools/network/ping-pe#nt-faq" }
+        ],
+        "items": [
+          { "slug": "speedtest-ookla", "name": "Speedtest by Ookla", "url": "https://www.speedtest.net", "usage": "测试单线程与多线程下行/上行带宽及抖动", "note": "对比晚高峰与白昼期“单线程测速”更能反映 4K 视频真实缓冲能力" },
+          { "slug": "cloudflare-speed-test", "name": "Cloudflare Speed Test", "url": "https://speed.cloudflare.com", "usage": "精准展示延迟分布、P90 抖动与丢包率", "note": "无广告、指标偏工程化，适合横向对比专线与中转差异" },
+          { "slug": "nexttrace", "name": "NextTrace (开源 CLI)", "url": "https://github.com/nxtrace/NTrace-core", "usage": "本地命令行可视化路由追踪（Traceroute）", "note": "快速辨别境内宽带是否走了 CN2 GIA / 9929 或绕行境外" },
+          { "slug": "ping-pe", "name": "Itdog / Ping.pe", "url": "https://ping.pe", "usage": "多节点 TCPing 与全球丢包探测", "note": "排查故障时用于区分“本地网络问题”还是“目标服务端异常”" }
+        ]
+      },
+      {
+        "id": "config-rules",
+        "name": "四、规则集与客户端内核工具",
+        "techIntro": "稳定的代理体验离不开客户端内核的规范配置与持续同步的精确分流字典。本分类汇集主流跨平台内核 Mihomo 与新一代 Sing-box 官方权威手册，以及每日自动构建多格式二进制规则集的开源社区仓库，指导用户消除老旧过期参数报错、实现极低内存占用的高效分流。",
+        "scenarios": [
+          "针对桌面软件（Clash Verge Rev / GUI.for.SingBox）撰写十余行本地扩展覆写片段精细固定 AI 地区",
+          "在内存受限的手机后台（iOS SFI / Android CMFA）与软路由选用 .mrs 或 .srs 轻量二进制规则防闪退",
+          "运行内核自带 `mihomo -t` 与 `sing-box check` 命令行自检消除规则优先序倒挂与语法隐患"
+        ],
+        "comparisonTable": {
+          "headers": ["工具/文档名称", "在分流体系角色", "核心格式与检错工具", "重点解决的工程难题"],
+          "rows": [
+            ["Mihomo (MetaCubeX) 文档", "Clash 系生态官方内核语法与 DNS 矩阵权威规范", "YAML 配置 / `.mrs` 规则集 / `mihomo -t` 校验", "修复过时 Clash 模板报错与并发 DNS 死循环"],
+            ["Sing-box 官方文档", "全协议通用新一代跨平台内核官方参考手册", "纯 JSON Schema / `.srs` 规则 / `sing-box check`", "跨 Windows/Mac/iOS 统一配置与迁移废弃字段"],
+            ["Loyalsoldier / meta-rules-dat", "每日自动化编译 GeoIP 与 GeoSite 开源分流词典仓", "同步输出 `.mrs`、`.srs`、`.dat` 与 `.db`", "保证国内直连低延迟与新 AI 域名精准及时归类"]
+          ]
+        },
+        "relatedTutorials": [
+          { "label": "Mihomo 内核架构与现代调度机制详解", "to": "/articles/tech-mihomo-kernel-architecture" },
+          { "label": "三大开源客户端（Clash Meta、sing-box 与 v2rayN）选型", "to": "/research/clash-meta-sing-box-v2rayn-selection" },
+          { "label": "TUN 虚拟网卡模式完整配置教程", "to": "/articles/tech-tun-mode-configuration" },
+          { "label": "Windows 与 macOS 客户端分流教程入口", "to": "/guides/windows" }
+        ],
+        "faqLinks": [
+          { "label": "Mihomo 常见问题（Fake-IP 下内网访问故障）", "to": "/tools/network/mihomo-docs#nt-faq" },
+          { "label": "Sing-box 常见问题（SFI 后台闪退与版本升级）", "to": "/tools/network/sing-box-docs#nt-faq" },
+          { "label": "meta-rules-dat 常见问题（后缀选型与更新防卡死）", "to": "/tools/network/meta-rules-dat#nt-faq" }
+        ],
+        "items": [
+          { "slug": "mihomo-docs", "name": "Mihomo (MetaCubeX) 文档", "url": "https://wiki.metacubex.one", "usage": "查阅 YAML 规则语法、DNS 分流字段与 MRS 规则集规范", "note": "Clash Verge Rev / CMFA 底层内核官方参考文档" },
+          { "slug": "sing-box-docs", "name": "Sing-box 官方文档", "url": "https://sing-box.sagernet.org", "usage": "查阅现代多协议统一配置结构与 SRS 规则编译方式", "note": "面向 2027 年新一代客户端生态的核心技术手册" },
+          { "slug": "meta-rules-dat", "name": "Loyalsoldier / meta-rules-dat", "url": "https://github.com/MetaCubeX/meta-rules-dat", "usage": "开源高频维护的 GeoIP 与 GeoSite 分流数据库", "note": "保持直连、AI 与流媒体规则精准分类的基础数据源" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="全球机场研究所 跨境线路与档案观测主视觉">
+  <defs>
+    <linearGradient id="kv-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#082426" />
+      <stop offset="52%" stop-color="#0D3538" />
+      <stop offset="100%" stop-color="#14171A" />
+    </linearGradient>
+    <pattern id="kv-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#283037" stroke-width="0.8" />
+    </pattern>
+  </defs>
+  <rect width="640" height="360" rx="12" fill="url(#kv-bg)" />
+  <rect width="640" height="360" rx="12" fill="url(#kv-grid)" opacity="0.65" />
+  <!-- Archival Concentric Telemetry Rings -->
+  <circle cx="380" cy="180" r="132" fill="none" stroke="#1E4D51" stroke-width="1.2" stroke-dasharray="4 4" />
+  <circle cx="380" cy="180" r="96" fill="none" stroke="#C8AE7D" stroke-width="1" stroke-opacity="0.45" />
+  <circle cx="380" cy="180" r="56" fill="none" stroke="#B8C7D1" stroke-width="1" stroke-opacity="0.35" />
+  <ellipse cx="380" cy="180" rx="52" ry="132" fill="none" stroke="#C8AE7D" stroke-width="0.9" stroke-opacity="0.3" />
+  <line x1="210" y1="180" x2="560" y2="180" stroke="#B8C7D1" stroke-width="0.8" stroke-opacity="0.3" />
+  <line x1="380" y1="24" x2="380" y2="336" stroke="#B8C7D1" stroke-width="0.8" stroke-opacity="0.3" />
+
+  <!-- Cross-Border Routing Paths -->
+  <path d="M110 246 C195 190, 270 112, 380 120 C445 125, 488 92, 540 110" fill="none" stroke="#D97724" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M110 246 C200 242, 290 212, 380 180 C455 152, 502 182, 548 202" fill="none" stroke="#C8AE7D" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M110 246 C188 282, 292 276, 380 244 C446 220, 496 266, 540 278" fill="none" stroke="#6FA3A7" stroke-width="1.6" />
+
+  <!-- Telemetry Nodes -->
+  <g>
+    <circle cx="110" cy="246" r="8" fill="#14171A" stroke="#EEF2F5" stroke-width="2" />
+    <circle cx="110" cy="246" r="3.5" fill="#D97724" />
+    <rect x="64" y="264" width="92" height="22" rx="4" fill="#14171A" stroke="#283037" />
+    <text x="110" y="279" text-anchor="middle" fill="#EEF2F5" font-family="monospace" font-size="10">CN ENTRY POP</text>
+  </g>
+  <g>
+    <circle cx="380" cy="120" r="7" fill="#0D3538" stroke="#D97724" stroke-width="2" />
+    <rect x="334" y="88" width="92" height="22" rx="4" fill="#14171A" stroke="#C8AE7D" stroke-opacity="0.6" />
+    <text x="380" y="103" text-anchor="middle" fill="#E2CEAA" font-family="monospace" font-size="10">IEPL / IPLC</text>
+  </g>
+  <g>
+    <circle cx="540" cy="110" r="7" fill="#D97724" stroke="#EEF2F5" stroke-width="2" />
+    <text x="540" y="96" text-anchor="middle" fill="#EEF2F5" font-family="monospace" font-size="10">HK / JP / SG</text>
+  </g>
+  <g>
+    <circle cx="548" cy="202" r="5.5" fill="#C8AE7D" stroke="#14171A" stroke-width="1.5" />
+    <text x="548" y="224" text-anchor="middle" fill="#B8C7D1" font-family="monospace" font-size="10">US / EU EDGE</text>
+  </g>
+  <g>
+    <circle cx="540" cy="278" r="5.5" fill="#6FA3A7" stroke="#14171A" stroke-width="1.5" />
+    <text x="540" y="298" text-anchor="middle" fill="#B8C7D1" font-family="monospace" font-size="10">REALITY / HY2</text>
+  </g>
+
+  <!-- Left Dossier Metadata Block -->
+  <rect x="28" y="28" width="184" height="114" rx="8" fill="#14171A" fill-opacity="0.88" stroke="#283037" />
+  <text x="42" y="52" fill="#C8AE7D" font-family="monospace" font-size="10.5" letter-spacing="1.2">GAI TELEMETRY SPEC</text>
+  <text x="42" y="76" fill="#EEF2F5" font-family="sans-serif" font-size="15" font-weight="700">23 品牌实证档案库</text>
+  <text x="42" y="98" fill="#B8C7D1" font-family="monospace" font-size="11">PROTO: VLESS / TROJAN / HY2</text>
+  <text x="42" y="116" fill="#B8C7D1" font-family="monospace" font-size="11">ARCH:  IEPL / IPLC / BGP</text>
+  <circle cx="46" cy="130" r="3" fill="#D97724" />
+  <text x="56" y="133" fill="#E2CEAA" font-family="monospace" font-size="10">ARCHIVE ACTIVE · 2026-Q4</text>
+</svg>

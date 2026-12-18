@@ -1,0 +1,328 @@
+{
+  "groups": [
+    {
+      "id": "institute-home",
+      "title": "研究所首页",
+      "code": "SEC-01",
+      "icon": "compass",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "研究所首页",
+          "path": "/",
+          "icon": "home",
+          "description": "全球机场研究所总览、本期观测摘要与三栏研究索引"
+        },
+        {
+          "label": "本期机场观察",
+          "path": "/issue-observation",
+          "icon": "radar",
+          "description": "周期性跨境线路变动、协议演进与套餐结构观察简报"
+        },
+        {
+          "label": "品牌推荐档案",
+          "path": "/recommended-archives",
+          "icon": "bookmark",
+          "description": "按实际使用场景分层的机场推荐档案库"
+        },
+        {
+          "label": "机场服务数据库",
+          "path": "/database",
+          "icon": "database",
+          "description": "可检索、可筛选、可横向对比的 23 家服务参数库"
+        },
+        {
+          "label": "选购决策中心",
+          "path": "/decision-center",
+          "icon": "sliders",
+          "description": "按预算、线路架构与设备需求匹配参考方案"
+        }
+      ]
+    },
+    {
+      "id": "brand-market",
+      "title": "品牌与市场研究",
+      "code": "SEC-02",
+      "icon": "layers",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "23家品牌档案",
+          "path": "/brands",
+          "icon": "archive",
+          "description": "23 家建档品牌独立档案卡与详细参数入口"
+        },
+        {
+          "label": "品牌独立评测",
+          "path": "/reviews",
+          "icon": "clipboard",
+          "description": "覆盖稳定性、线路质量、性价比与兼容性的实测记录"
+        },
+        {
+          "label": "线路架构比较",
+          "path": "/routing-comparison",
+          "icon": "git-branch",
+          "description": "IEPL、IPLC、BGP 中转与直连架构的结构性对比"
+        },
+        {
+          "label": "套餐价格观察",
+          "path": "/price-watch",
+          "icon": "bar-chart",
+          "description": "月付、季付、年付及不限时流量包价格梯度分析"
+        },
+        {
+          "label": "优惠信息档案",
+          "path": "/deals-archive",
+          "icon": "tag",
+          "description": "已核验的优惠码、邀请参数与新用户试用机制记录"
+        },
+        {
+          "label": "品牌使用指南",
+          "path": "/usage-guides",
+          "icon": "book-open",
+          "description": "从订阅获取到分流策略落地的标准化操作手册"
+        }
+      ]
+    },
+    {
+      "id": "routing-lab",
+      "title": "线路技术实验室",
+      "code": "SEC-03",
+      "icon": "cpu",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "IEPL线路研究",
+          "path": "/lab/iepl",
+          "icon": "activity",
+          "description": "国际以太网专线原理、SLA 保障与跨境抖动控制"
+        },
+        {
+          "label": "IPLC线路研究",
+          "path": "/lab/iplc",
+          "icon": "server",
+          "description": "国际私有租用线路特性、端口映射与适用场景"
+        },
+        {
+          "label": "VLESS与Reality",
+          "path": "/lab/vless-reality",
+          "icon": "shield",
+          "description": "无证书 TLS 伪装与 XTLS-Vision 传输机制解析"
+        },
+        {
+          "label": "专线与中转技术",
+          "path": "/lab/dedicated-relay",
+          "icon": "share-2",
+          "description": "BGP 入口调度、隧道中继与公网转发稳定性分析"
+        },
+        {
+          "label": "网络延迟分析",
+          "path": "/lab/latency-analysis",
+          "icon": "clock",
+          "description": "RTT、TCP 握手耗时、首包延迟与晚高峰路由抖动"
+        },
+        {
+          "label": "网络稳定性",
+          "path": "/lab/stability",
+          "icon": "pulse",
+          "description": "7×24 丢包率采样、跨运营商互联与冗余切换机制"
+        },
+        {
+          "label": "DNS与分流技术",
+          "path": "/lab/dns-routing",
+          "icon": "globe",
+          "description": "Fake-IP、Redir-Host、GeoSite 分流与 DNS 防泄漏"
+        },
+        {
+          "label": "网络故障排查",
+          "path": "/lab/troubleshooting",
+          "icon": "wrench",
+          "description": "订阅拉取失败、系统时间偏差与本地代理冲突定位"
+        }
+      ]
+    },
+    {
+      "id": "market-topics",
+      "title": "市场专题",
+      "code": "SEC-04",
+      "icon": "trending",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "机场推荐专题",
+          "path": "/topics/recommendations",
+          "icon": "award",
+          "description": "按场景客观分组的服务筛选指南与合规披露"
+        },
+        {
+          "label": "机场排行榜",
+          "path": "/topics/rankings",
+          "icon": "list-ordered",
+          "description": "基于公开权重维度与采样时间线的独立量化排行"
+        },
+        {
+          "label": "便宜机场专题",
+          "path": "/topics/budget",
+          "icon": "coins",
+          "description": "月费 10–20 元区间高性价比服务架构与取舍分析"
+        },
+        {
+          "label": "一元机场专题",
+          "path": "/topics/one-yuan",
+          "icon": "circle-dollar",
+          "description": "一元门槛体验与轻量备用节点的适用边界核查"
+        },
+        {
+          "label": "一分机场专题",
+          "path": "/topics/one-cent",
+          "icon": "zap",
+          "description": "一分钱低门槛体验与短周期测试号风险识别"
+        },
+        {
+          "label": "免费机场专题",
+          "path": "/topics/free",
+          "icon": "gift",
+          "description": "公开试用额度、安全隐私提醒与稳定性风险评估"
+        },
+        {
+          "label": "2027机场观察",
+          "path": "/topics/2027-outlook",
+          "icon": "calendar",
+          "description": "面向 2027 年的协议迭代、QUIC 与专线成本趋势"
+        },
+        {
+          "label": "机场套餐比较",
+          "path": "/topics/plan-comparison",
+          "icon": "columns",
+          "description": "主流流量包、设备数限制与折合单价横向对比"
+        }
+      ]
+    },
+    {
+      "id": "clients-tools",
+      "title": "客户端与数字工具",
+      "code": "SEC-05",
+      "icon": "terminal",
+      "defaultOpen": true,
+      "items": [
+        {
+          "label": "Windows教程",
+          "path": "/guides/windows",
+          "icon": "monitor",
+          "description": "Clash Verge Rev / v2rayN 安装、TUN 模式与分流配置"
+        },
+        {
+          "label": "macOS教程",
+          "path": "/guides/macos",
+          "icon": "laptop",
+          "description": "Clash Verge Rev / Surge / Stash 苹果桌面配置手册"
+        },
+        {
+          "label": "Linux教程",
+          "path": "/guides/linux",
+          "icon": "terminal",
+          "description": "mihomo 内核 systemd 服务化部署与桌面客户端教程"
+        },
+        {
+          "label": "iOS教程",
+          "path": "/guides/ios",
+          "icon": "smartphone",
+          "description": "Shadowrocket / Stash / Quantumult X 规则与外区下载指引"
+        },
+        {
+          "label": "Android教程",
+          "path": "/guides/android",
+          "icon": "tablet",
+          "description": "Clash Meta for Android / v2rayNG 分应用代理教程"
+        },
+        {
+          "label": "iPadOS教程",
+          "path": "/guides/ipados",
+          "icon": "ipad",
+          "description": "iPadOS 多任务分屏、流媒体分流与按需连接设置"
+        },
+        {
+          "label": "AI工具大全",
+          "path": "/tools/ai-directory",
+          "icon": "sparkles",
+          "description": "大语言模型、代码辅助、学术检索与多模态效率工具目录"
+        },
+        {
+          "label": "网络工具大全",
+          "path": "/tools/network-utilities",
+          "icon": "tool",
+          "description": "IP 纯净度检测、DNS 泄漏测试、路由追踪与订阅转换工具"
+        }
+      ]
+    },
+    {
+      "id": "research-docs",
+      "title": "研究资料",
+      "code": "SEC-06",
+      "icon": "folder",
+      "defaultOpen": false,
+      "items": [
+        {
+          "label": "最新研究文章",
+          "path": "/articles",
+          "icon": "file-text",
+          "description": "深度技术长文、周期复核报告与实操研究笔记"
+        },
+        {
+          "label": "热门搜索",
+          "path": "/hot-searches",
+          "icon": "search",
+          "description": "读者高频检索词条与对应研究档案直达索引"
+        },
+        {
+          "label": "常见问题",
+          "path": "/faq",
+          "icon": "help-circle",
+          "description": "关于订阅格式、协议选择、流媒体解锁与计费的解答"
+        },
+        {
+          "label": "技术文档",
+          "path": "/docs/network-knowledge",
+          "icon": "book",
+          "description": "网络协议基础、传输层原理与跨境通信词典"
+        },
+        {
+          "label": "关于研究所",
+          "path": "/about",
+          "icon": "info",
+          "description": "全球机场研究所定位、档案编目体例与研究方法论"
+        },
+        {
+          "label": "评测标准",
+          "path": "/standards",
+          "icon": "check-square",
+          "description": "量化评测五维权重、测试采样窗口与复核周期规范"
+        },
+        {
+          "label": "商业合作声明",
+          "path": "/disclosure",
+          "icon": "file-check",
+          "description": "推广披露机制、客观展示原则与商业独立性说明"
+        },
+        {
+          "label": "隐私政策",
+          "path": "/privacy",
+          "icon": "lock",
+          "description": "站点访问数据最小化原则与外部跳转隐私说明"
+        },
+        {
+          "label": "免责声明",
+          "path": "/disclaimer",
+          "icon": "alert-triangle",
+          "description": "信息时效性声明、合规使用提示与第三方服务边界"
+        },
+        {
+          "label": "联系方式",
+          "path": "/contact",
+          "icon": "mail",
+          "description": "档案勘误反馈、技术交流与机构联系渠道"
+        }
+      ]
+    }
+  ]
+}

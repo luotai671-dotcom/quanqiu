@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<users>
+	<!-- Fill via npm run setup:webmaster -- --bing-meta YOUR_BING_TOKEN or src/data/site.json -->
+</users>

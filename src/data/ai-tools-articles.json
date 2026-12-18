@@ -1,0 +1,1453 @@
+[
+  {
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "category": "通用对话与推理大模型",
+    "officialUrl": "https://chatgpt.com",
+    "title": "ChatGPT 使用指南与跨境网络适配：功能特性、地区限制与稳定性排障",
+    "metaDescription": "全面介绍 ChatGPT 的核心推理与多模态功能、适用场景、支持地区与出口 IP 纯净度要求、使用限制及常见问题解答。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "ChatGPT 是目前综合能力最均衡的通用对话与多模态 AI 工作台，涵盖深度推理、代码解释器、文件解析与语音对话。使用时需注意 OpenAI 尚未向香港地区开放直连接入，客户端策略组应固定在支持区域（如美国、日本、新加坡或欧洲），并尽量避免低信誉共享免费出口以减少频繁验证或报错。",
+    "background": [
+      "对于日常研究、文稿起草与代码辅助，ChatGPT 常作为第一工作台入口。但因为网页版深度依赖长连接流式输出（SSE）与风控校验，对跨境线路稳定性要求明显高于常规静态新闻站点。",
+      "从网络通信特征来看，ChatGPT 网页端与官方移动端（iOS/Android App）高度依赖长期维持的加密长连接、Cloudflare Turnstile 动态人机校验以及客户端与网关之间的 WebSocket / SSE 流式响应通道。与传统单次请求即断的静态新闻网站相比，ChatGPT 在同一对话窗口连续推理十几轮时，对本地出口 IP 地址连续性与节点丢包控制有着严苛要求。",
+      "此外，OpenAI 官方在地区准入清单及高危代理数据中心黑名单校验方面执行了极其敏捷的风控更新机制：即便是平时访问 YouTube 流畅无比的廉价高并发落地 IP，只要短期内承载了太多第三方爬虫或共享滥用账户，打开对话框时便极易连续触发人机验证甚至报 `Access Denied`。"
+    ],
+    "analysis": [
+      "核心功能覆盖深度研究（Deep Research）、上传大型表格与 PDF 总结、生成可运行脚本以及跨端语音交互。使用平台要求包括现代桌面浏览器或官方 iOS/Android 客户端；在网络层面上，香港节点及高度滥用的公共代理出口最容易触发“Access Denied”或“Something went wrong”报错。",
+      "治理 ChatGPT 频繁“报网络错（Something went wrong / Network error）”的第一处关键动作是「为 OpenAI 相关域建立固定独立路由，严禁使用自动测速池」。例如在 Mihomo 或 Shadowrocket 里，把 `chatgpt.com`、`openai.com`、`oaistatic.com` 与 `oaiusercontent.com` 统一归入单独的 `AI-Select` 手动选择策略组，并优先勾选支持香港以外合规地区（如日本、新加坡、台湾或北美）且支持现代 VLESS/Trojan 的低负载节点，确保一整天工作周期内不产生无谓的 IP 跳变。",
+      "第二处要点在于解决「浏览器正常而独立 macOS/Windows 桌面端或 iOS 客户端无法登录」现象：移动端 App 与桌面端常常校验系统原生网络栈和内置 DoH 查询一致性，若电脑只开了系统代理或 iPhone 未正确把苹果内部推送域与 OpenAI 认证域名（`auth0.openai.com`）一并放进代理规则里，就会在跳转登录页回跳卡死。桌面端遇到桌面应用异常时建议启用 TUN 模式，移动端确保使用标准规则分流即可平滑通行。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "适配维度",
+        "推荐配置",
+        "常见避坑项"
+      ],
+      "rows": [
+        [
+          "建议出口地区",
+          "美国、日本、新加坡、英国",
+          "避免香港地区节点"
+        ],
+        [
+          "客户端模式",
+          "Rule 分流，AI 策略组手动固定地区",
+          "勿用频繁自动切换节点组"
+        ],
+        [
+          "协议基础",
+          "VLESS / IEPL 或 IPLC 专线",
+          "避免万人共享免费节点池"
+        ]
+      ]
+    },
+    "useCases": [
+      "跨语种资料翻译与长文本结构化摘要",
+      "数据分析脚本验证与原型辅助编写",
+      "日常学习答疑与思维导图大纲整理"
+    ],
+    "pros": [
+      "功能生态最全，桌面网页与移动客户端体验统一",
+      "多模态文件处理与深度检索整合度高"
+    ],
+    "cons": [
+      "对香港 IP 与高频并发脏 IP 封锁较严",
+      "免费版在高峰期存在模型调用次数与上下文长度限制"
+    ],
+    "cautions": [
+      "避免在同一会话过程中频繁跨国切换代理节点，以免触发风控安全挑战。",
+      "切勿把含个人敏感隐私或商业机密源码直接无脱敏粘贴到默认开启训练记忆的对话中。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/openai-api",
+      "/articles/ai-workflow-clean-ip-and-routing-rules",
+      "/services/shandianshu/"
+    ],
+    "faqs": [
+      {
+        "q": "为什么打开 ChatGPT 提示当前地区不可用（Unsupported country）？",
+        "a": "大概率是您的客户端规则将流量导出了香港节点或未支持区域，请在策略组中切换至美国、日本或新加坡节点后清理网页缓存重进。"
+      },
+      {
+        "q": "ChatGPT 网页端经常发消息到一半卡住不动，是什么原因？",
+        "a": "流式输出依赖稳定的 SSE 长连接，当所选节点晚高峰丢包高或客户端频繁跳区时会话会被强制中断，换用 IEPL/IPLC 专线并固定单节点可显著缓解。"
+      },
+      {
+        "q": "iOS 端如何下载正版 ChatGPT App？",
+        "a": "需使用对应开放区域的个人 Apple ID 在 App Store 下载安装，注意核对开发者为 OpenAI，防止误下高价内购仿冒套壳软件。"
+      },
+      {
+        "q": "为什么登录 ChatGPT 网页时没问题，但上传大尺寸 PDF、代码文件或用实时语音对话总是中途失败？",
+        "a": "文档上传与实时语音模式不仅要访问主对话域名，还涉及文件对象存储域（`oaiusercontent.com`）以及基于 WebRTC / WebSocket 的低抖动双向媒体端口。如果当前规则分流只放行了主域名却把文件 CDN 或 UDP 语音通道漏给了直连直出，就会导致上传超时报错；把完整 `geosite:openai` 域名集合与对应节点 UDP 转发打开，并优选 IEPL/IPLC 等低丢包架构即可显著改善。"
+      }
+    ],
+    "conclusion": "确保地区合规、固定单一干净出口并维持低丢包线路，是发挥 ChatGPT 稳定生产力的核心前提。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "OpenAI Platform 区域支持说明",
+      "Cloudflare Turnstile & WebSocket 连接技术参考"
+    ]
+  },
+  {
+    "slug": "openai-api",
+    "name": "OpenAI API",
+    "category": "开发者大模型接口",
+    "officialUrl": "https://platform.openai.com",
+    "title": "OpenAI API 接入与工程调用指南：计费限制、终端代理与 403/超时排查",
+    "metaDescription": "详解 OpenAI API 的应用集成场景、开发平台要求、预付费额度限制、TUN/环境变量代理配置及常见错误排查。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "OpenAI API 面向开发者与自动化系统提供底层模型推理、结构化 JSON 输出、Embedding 向量检索与 Batch 批处理接口。本地开发环境调试 API 时，除了出口地区必须避开未开放地区（如香港）外，由于 Python/Node/Go SDK 默认未必读取浏览器代理，往往需要开启客户端 TUN 模式或在终端显式设置 `HTTPS_PROXY`。",
+    "background": [
+      "与网页版 ChatGPT 不同，OpenAI API 按 Token 消耗独立预付费计费，不会与 Plus 网页会员额度互通，且在自动化并发调用时对网络连通率更敏感。",
+      "对于工程开发者、高校实验团队与自动化 Agent 建设者而言，调用 `api.openai.com` 与在网页端跟聊天框对话的底层网络边界存在明显差异。在 Python (`openai` SDK)、Node.js (`fetch`/`undici`)、Go 或 LangChain/Dify 编排框架中，接口调用不仅全部运行于无系统浏览器的命令行和守护容器进程内，更常并发伴随数十秒不间断的 SSE（Server-Sent Events）逐字流式吐出与大体积 JSON Schema 返回。",
+      "如果本地研发工作站未全局启用 TUN 模式或容器未独立指定环境变量，代码会直接跳过浏览器层面挂着的 HTTP 系统代理撞向国内直连网络报错；而即使连上低端高抖动节点，只要传输窗口内产生连续丢包导致 TCP RST 或 `ReadTimeout`，长推理代码生成任务就会中途失败浪费 Token 配额。"
+    ],
+    "analysis": [
+      "在工程实践中，开发者最常遇到两类非代码本身的问题：第一类是“网页端能聊天，脚本请求报 ConnectionTimeout”，根因在于仅开启了浏览器系统代理而终端未走代理；第二类是“返回 403 unsupported_country_territory”，说明当前出口节点 IP 归属被识别为受限地区。",
+      "要保证本地开发调试与批量文档处理脚本调用 OpenAI API 稳如本地内网，工程端须做好两层设计：第一层在工具链本身明确声明 `HTTPS_PROXY` 环境变量或向底层 `httpx.Client` / `ProxyAgent` 传递 `http://127.0.0.1:<port>`，切忌一边依赖桌面系统代理、一边在不同 IDE 插件之间猜哪一个读取了代理配置；对于 Ubuntu/Debian Docker 容器内跑的开源工作流（如 Dify/FastGPT/n8n），需同时配置宿主机允许 Docker 网桥接入核心 `mixed-port`（或绑定至 docker0 网桥接口）加上防火墙放行。",
+      "第二层则要关注 API 账户区域计费风控红线：虽然 API 接口调用不像网页版那样频繁弹出图像点选 CAPTCHA，但若频繁把出口国家从美国跳至欧洲高税区再切往高风控香港入口（OpenAI 已停止对香港地区提供官方 API 接入），账号同样面临直接吊销 Key 或封号清算的风险。建议专门在客户端配置一条固定日本/新加坡/美西节点供 `api.openai.com` 专属路由。"
+    ],
+    "steps": [
+      {
+        "step": "1. 在支持地区完成后台密钥生成与额度预充",
+        "detail": "登录 Platform 后台生成独立 Project API Key 并设置月度消费硬上限（Hard Limit），防止密钥泄露产生天价账单。"
+      },
+      {
+        "step": "2. 本地开发机配置 TUN 或终端代理",
+        "detail": "Windows/macOS 建议开启 Clash Verge Rev TUN 模式，或在终端导出 `HTTPS_PROXY=http://127.0.0.1:7897`。"
+      },
+      {
+        "step": "3. 为 API 域名锁定美/日/新干净出口",
+        "detail": "在客户端规则将 `api.openai.com` 固定到单一低延迟美西或日本专线节点。"
+      },
+      {
+        "step": "4. 代码层添加超时重试与指数退避",
+        "detail": "面对偶发网络抖动，在 SDK 初始化配置合理的 Timeout 与 MaxRetries 参数。"
+      }
+    ],
+    "useCases": [
+      "自建 RAG 知识库与企业内部文档检索",
+      "自动化工作流（如 n8n/Python 脚本）批量文本处理",
+      "IDE 编程扩展与本地 Agent 开发"
+    ],
+    "pros": [
+      "生态 SDK 工具链完善，响应格式标准化程度高",
+      "按实际 Token 用量结算，无需承担多余固定月租"
+    ],
+    "cons": [
+      "严格地区限制（禁止香港 IP 调用）且预充值额度设有过期条款",
+      "高并发请求需要较高账号 Tier 等级解锁速率上限（RPM/TPM）"
+    ],
+    "cautions": [
+      "绝对不要将 API Key 硬编码提交到公开 GitHub 仓库。",
+      "切勿把业务服务器生产接口直接通过不可靠的共享代理转发，生产部署应在合规海外云节点直连或使用合规企业网关。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/chatgpt",
+      "/articles/tech-tun-mode-configuration",
+      "/guides/linux"
+    ],
+    "faqs": [
+      {
+        "q": "开了 ChatGPT Plus 会员，是不是就能免费用 OpenAI API？",
+        "a": "不能。OpenAI 网页端订阅与 API 开发者平台属于完全独立的两套计费体系，调用 API 需在 Platform 后台单独绑定并预存余额。"
+      },
+      {
+        "q": "Python 脚本报错 `APIConnectionError` 怎么排查？",
+        "a": "先在同一个终端窗口运行 `curl -I https://api.openai.com`，若超时说明终端未走代理，开启代理软件 TUN 模式或导出 `HTTPS_PROXY` 环境变量即可解决。"
+      },
+      {
+        "q": "API 请求返回 403 Country not supported 怎么办？",
+        "a": "检查 `api.openai.com` 命中的代理策略组，将其从香港或其他受限地区切换到美国或日本节点后重试。"
+      },
+      {
+        "q": "用 Python `openai` 库流式输出超长代码时常在半分钟左右报 `APIConnectionError` 或 `IncompleteRead` 怎么回事？",
+        "a": "这通常对应两种隐患：一是所选节点在晚高峰公网拥堵期间产生高丢包断流或 NAT 网关单条 TCP 空闲/长连接超时裁剪；二是本地代理与 SDK 之间的 HTTP/1.1 Keep-Alive 复用碰上了服务端网关刷新。建议一是在 SDK 初始化配置合理的 `timeout` 与 `max_retries`，二是改用丢包率和抖动极低、支持 VLESS 现代流控的专线节点并锁定固定单一落点区域。"
+      }
+    ],
+    "conclusion": "规范托管 API 密钥、启用终端级 TUN 分流并固定合规海外出口，是保障本地调试与自动化脚本稳定调用 OpenAI API 的基础。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "OpenAI API Supported Countries & Regions 清单",
+      "Python & Node.js HTTP Proxy 工程配置规范"
+    ]
+  },
+  {
+    "slug": "claude",
+    "name": "Claude",
+    "category": "通用对话与推理大模型",
+    "officialUrl": "https://claude.ai",
+    "title": "Claude 使用指南与风控规避：长文本编程优势、出口 IP 纯净度与封号预防",
+    "metaDescription": "深入介绍 Anthropic Claude 的长上下文与编程优势、极严格的账号风控特征、建议线路地区及常见问题解答。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "Claude（Anthropic）以卓越的长文本理解、严谨自然的中文表达与高可用代码生成（Artifacts / Claude Code）著称；但它在全行业以极严格的地区与 IP 纯净度风控闻名——频繁跨国切节点或使用被多人滥用的廉价共享 IP 极易触发手机号二次验证甚至账号封禁，因此务必固定单一干净的美国、英国或日本商业专线出口。",
+    "background": [
+      "在研发与长篇文稿领域，许多用户把 Claude 视作核心主力。然而如何保住账号不被误判风控，往往比模型本身更受关注。",
+      "Anthropic 旗下的 Claude 系列模型（Claude 3.5 / 3.7 / 4 家族与 Claude Code 命令行助手）在长文本理解、工程代码质量及复杂系统重构方面口碑极佳，但同时也是主流 AI 平台中对网络 IP 纯净度、出口地域稳定性与设备浏览器指纹审查最为严苛的服务之一。",
+      "诸多新用户在没有做好分流隔离前提下，刚用日常逛网页的机场节点注册好账号没几天就遇到突如其来的“Account Disabled（账号封禁）”弹窗；绝大多数时候并非提问触发内容违规，而是因为在几天内用香港 IP、日本 IP 与几百人挤爆的共享 IDC IP 反复切换登录踩中了 Anthropic 的反批量黑产自动化风控模型。"
+    ],
+    "analysis": [
+      "Anthropic 对访问流量的来源地区与 ASN 声誉极为敏感，不仅明确限制未开放地区（如香港），还会追踪账号历史登录 IP 的剧烈漂移。如果在一次使用中把策略组设为“每分钟自动测速切区”，前一秒在日本、后一秒跳到新加坡或美国，系统安全策略很可能立即冻结会话。使用高质量 IEPL/IPLC 专线固定一个美西、日本或英国节点，并保持浏览器指纹一致，是稳定使用 Claude 的关键。",
+      "配置高安全系数 Claude 访问环境的铁律有三条：第一，“地域绝对合规隔离”——香港、澳门及中国内地均在 Anthropic 封锁名单内，绝对不能误让任何包含香港的节点访问 `claude.ai` 与 `api.anthropic.com`；目前体验与长期留存较稳的地区主要集中在官方支持的美国、英国、日本（需留意纯净度）、新加坡及加拿大等合规区落地。",
+      "第二，“单一静态地域死锁策略”——切不可允许客户端自动切换组在日、英、美三地之间来回横跳！一旦定好使用某条纯净的美国原生/商宽节点，就长期用这一个城市出口登录同一账号；第三则是注意全栈连带域名规则覆盖，除主站 `claude.ai` 外，`anthropic.com`、`claudeusercontent.com` 以及登录认证关联域均应包含在同一规则集内，防止页面加载到半途资源走回直连而报错崩溃。对于终端运行 Claude Code CLI 的工程师，同样需确保开启客户端 TUN 模式或在当前终端显式导出一致地区代理的环境变量。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "风控与适配项",
+        "推荐做法",
+        "高危触发行为"
+      ],
+      "rows": [
+        [
+          "节点地区策略",
+          "长期固定单一开放国家（如美/日/英）",
+          "频繁跨国切换或使用香港节点"
+        ],
+        [
+          "出口 IP 选择",
+          "低密度专线或干净商宽节点",
+          "使用万人共享免费池或极低价公网机"
+        ],
+        [
+          "浏览器环境",
+          "固定常用浏览器正常持久化 Cookie",
+          "频繁用无痕模式切换不同节点反复登录"
+        ]
+      ]
+    },
+    "useCases": [
+      "大型代码库重构与前端交互原型实时预览",
+      "长篇技术报告、学术论文审阅与严谨中文撰写",
+      "配合 Claude Code / IDE 辅助工程开发"
+    ],
+    "pros": [
+      "代码结构化能力与复杂指令遵循度行业领先",
+      "长上下文检索准确且行文少有机械套话"
+    ],
+    "cons": [
+      "对出口 IP 声誉与地区漂移极其敏感，封号申诉通过率偏低",
+      "高强度使用在免费版与基础订阅版均存在动态会话消息数配额上限"
+    ],
+    "cautions": [
+      "避免使用虚拟接码平台一次性号码反复注册账号。",
+      "对账号稳定性要求极高时，建议搭配稳定的 IEPL/IPLC 线路并固定 `claude.ai` 分流节点。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/cursor",
+      "/articles/ai-workflow-clean-ip-and-routing-rules",
+      "/services/yunjiexian/"
+    ],
+    "faqs": [
+      {
+        "q": "为什么刚注册登录 Claude 没说几句话账号就被 Disabled 了？",
+        "a": "最常见原因有三点：1）使用了高风险被大量注册滥用的共享代理 IP；2）接码手机号信誉分过低；3）登录期间节点 IP 跨国家跳变。建议在固定干净节点后谨慎注册并避免高频切区。"
+      },
+      {
+        "q": "Claude Pro 订阅每天有消息次数限制吗？",
+        "a": "是的，Anthropic 采用基于上下文窗口大小的动态窗口配额（通常每 5 小时重置一次）。当单轮对话附带超长文档或大代码文件时，每次提问消耗的配额会显著增加，建议适时新开会话控制上下文长度。"
+      },
+      {
+        "q": "通过 API 调用 Claude 和用网页版相比，哪个风控少一点？",
+        "a": "通常合规渠道获取的 API 接口调用在正常使用下比网页端新号频繁登录更稳定，且可结合 Cursor 等 IDE 直接集成。"
+      },
+      {
+        "q": "如果某个常用廉价节点已经被别人滥用到无法登录 Claude，怎么快速测试哪个落地节点较纯净？",
+        "a": "在购买之前各建档品牌具体的 AI 解锁实况与出口 IP 声誉均标为「待核实」。拿到账号后可在浏览器开启全新无痕（隐私）窗口、确定分流已切断香港节点并绑定单一美国或日本节点后打开官网登录页：若能够顺利加载登录框、收发邮件验证码且无需不断循环死卡人机核验，说明该条落地段当前风控评分较低；反之如果直接报错 Unavailable 建议立即换另一步冷门地区落地节点重测。"
+      }
+    ],
+    "conclusion": "“低密度干净专线 + 固定单一开放地区 + 减少频繁无痕重登”，是长期稳健使用 Claude 服务的三条核心护城河。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Anthropic Supported Countries 页面文档",
+      "Claude Code CLI 官方环境配置说明"
+    ]
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "category": "通用对话与推理大模型",
+    "officialUrl": "https://gemini.google.com",
+    "title": "Google Gemini 使用指南：百万上下文、Workspace 协同与地区兼容配置",
+    "metaDescription": "介绍 Google Gemini 的超长上下文分析、多模态音视频理解、Google 生态整合及代理分流配置注意事项。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "Google Gemini 依托超长上下文窗口（百万级 Token）、原生的图片/音频/长视频直接解析能力以及与 Gmail、Docs、Drive 的无缝联动，在跨模态资料处理方面具有独特优势。相比其他模型，Gemini 对常用日本、新加坡、台湾及美国节点的包容度较高，但同样不支持香港节点及需注意避免触发 Google 账户异常登录验证。",
+    "background": [
+      "随着 Google 将 Gemini 深度嵌入搜索与 Workspace 办公套件，越来越多用户开始借助其直接总结长达数小时的视频或整本 PDF 专著。",
+      "Google Gemini（含网页端与集成至 Google Workspace 的办公协作生态）背靠 Google 自有全球骨干网络，在多模态长上下文、图片视频理解及检索协同领域占据重要位置。由于其整体托管架构直接深度耦合 Google 全球账户体系，许多原本日常看 YouTube 极快、打开 Google 搜索秒开的用户很容易以为 Gemini 也能闭眼直通，结果刚点开页面就被提示“Gemini 目前在此地区不可用”。",
+      "这正是因为 Google 对旗下通用视频流媒体服务与生成式 AI 产品实行着完全两套不同的合规地域白名单：YouTube 在香港通常能畅通使用甚至延迟极低，但 Gemini 网页版与移动客户端明确不支持香港地区 IP，一旦订阅默认策略把所有 Google 服务打包一起指向香港机场节点，必然当场吃闭门羹。"
+    ],
+    "analysis": [
+      "在网络适配上，只要您的代理规则将 Google AI 相关域名路由至美国、日本、新加坡或台湾等已开放区域即可顺畅开启服务。如果同一账号还关联了重要的 Gmail 与云端硬盘资料，更应避免使用安全性未知的免费节点，保持账户登录地区相对稳定，防止 Google 安全中心弹出手机验证。",
+      "在客户端内实现“YouTube 依然享受到低延迟港线、而 Gemini 自动改走日本/新加坡/台湾/美国节点”的最佳工程方案是 **规则域名粒度前置拆解**。具体操作是在 Clash Verge Rev（Mihomo）或 Shadowrocket 规则列表中，将 `gemini.google.com`、`bard.google.com`、`aistudio.google.com`、`generativelanguage.googleapis.com` 与 `alkalimakersuite-pa.clients6.google.com` 等特定 AI 业务域名单独前置，置于大范围 `geosite:google` 规则之前！",
+      "同时把这些明确抽离出来的 AI 域名全数路由指向你手动配置的非港（日/新/美/台）独立策略组。如此配置完毕之后，你的大包视频依然能享受到港线的低 RTT 高带宽体验，而唤醒 Gemini 网页版或调用手机 Gemini App 时则会无感、静默且精准地走合规区落点直出，彻底免除每次发问题前还要先全机切一趟节点的繁琐动作。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "评估维度",
+        "Google Gemini 特点",
+        "配置建议"
+      ],
+      "rows": [
+        [
+          "开放地区适配",
+          "支持美、日、新、台、英等多地",
+          "避开香港及极少数未开放地区"
+        ],
+        [
+          "账号绑定要求",
+          "需常规 Google 账号且受地区设置影响",
+          "保持常用节点与账号稳定性"
+        ],
+        [
+          "特色能力",
+          "直接读取 Drive 文档与长音视频",
+          "适合大文件资料综合研究"
+        ]
+      ]
+    },
+    "useCases": [
+      "长视频、会议录音与多份 PDF 文献交叉提问",
+      "与 Google Docs / Gmail 联动的办公草稿协作",
+      "实时检索联网信息与多语言翻译"
+    ],
+    "pros": [
+      "原生百万上下文处理长文档与多媒体文件表现突出",
+      "亚太区如台湾、日本、新加坡节点通常延迟低且接入友好"
+    ],
+    "cons": [
+      "若谷歌账号自身地区被锁定在受限区或受 Workspace 管理员策略限制，仅换节点可能仍提示无权访问"
+    ],
+    "cautions": [
+      "若发现换到美国节点依然提示地区不支持，可检查 Google 账号关联的地区归属政策页面。",
+      "重要谷歌主号切忌在来历不明的共享代理池频繁登录切换。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/google-ai-studio",
+      "/services/jilianyun/"
+    ],
+    "faqs": [
+      {
+        "q": "为什么切换了日本或美国节点，打开 Gemini 还是提示账号所在国家不支持？",
+        "a": "除了出口 IP 归属外，Google 账号本身的关联地区或未成年年龄验证也会影响资格。此外需确保所有 Google 关联域名（如 `gemini.google.com` 与 `aistudio.google.com`）在同一条规则下走同一出口地区。"
+      },
+      {
+        "q": "Gemini 网页版和 Google AI Studio 有什么区别？",
+        "a": "Gemini 网页版面向日常消费用户，内置联网搜索与 Workspace 联动；Google AI Studio 则是面向开发者与调参测试的控制台，支持精细调节系统提示词、安全阈值与申请 API Key。"
+      },
+      {
+        "q": "台区、日区与美区节点使用 Gemini 功能有区别吗？",
+        "a": "部分最前沿的实验性实验室功能有时会优先在美国地区率先灰度推送，但日常核心对话与文件分析在日、新、台等开放区均表现良好。"
+      },
+      {
+        "q": "为什么规则列表已切至日本或美国落地，浏览器打开 Gemini 页面依然显示不支持的地区？",
+        "a": "通常有三个漏查环节：一是之前用香港或中国 IP 失败访问过一次后，Google 账号风控或浏览器 Cookie Cache 短时间记住了异常位置，建议清缓存或切至无痕窗口测试；二是终端存在“IPv6 旁路裸奔”漏出了国内本地运营商 IP（Google 全系站点支持双栈 IPv6 极快！）；三是你的 Google 账号注册归属地区设定本身（Payments/Account Country）若被系统长期标记在非支持地区，需耐心核验账号与干净环境状态。"
+      }
+    ],
+    "conclusion": "结合 Google 生态长上下文优势并匹配稳定的亚太（日/新/台）或美西专线节点，Gemini 能高效胜任多模态长资料分析任务。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Google Gemini Apps 开放区域官方支持列表",
+      "Mihomo Rule Ordering 与域名精准前置分流实践"
+    ]
+  },
+  {
+    "slug": "google-ai-studio",
+    "name": "Google AI Studio",
+    "category": "开发者大模型接口",
+    "officialUrl": "https://aistudio.google.com",
+    "title": "Google AI Studio 使用指南：提示词工程、免费开发者额度与 API 接入要点",
+    "metaDescription": "详解 Google AI Studio 的功能定位、System Instructions 调试、API 密钥管理、区域可用限制及安全注意事项。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "Google AI Studio 是面向开发者与研究者的 Gemini 模型实验及 API 调试工作台，提供高透明度的系统提示词（System Instructions）、Temperature 参数控制、结构化 Schema 输出与直接导出 Python/JS 代码功能。使用时需将 `aistudio.google.com` 与 `generativelanguage.googleapis.com` 统一分流至美、日、新等开放区域节点。",
+    "background": [
+      "对于想低成本验证大模型提示词效果或直接获取 Gemini API 接入能力的用户，AI Studio 是不可多得的高效入口。",
+      "Google AI Studio 是 Google 面向开发者及研究人员推出的零门槛/低成本大模型实验沙盒与 Gemini API 密钥分发核心后台，支持高达百万级上下文（1M–2M Context）一次性投喂数百页 PDF 论文、长篇代码库乃至整段视频直接分析调试，并免费提供一定额度的 Developer API 配额。",
+      "正由于 AI Studio 在单次表单提交与交互调试时经常上传高达数兆至数十兆的文件上下文载荷、同时后端通过 gRPC-Web / HTTP/2 长流式接口向终端实时返回巨量分析结论，其网络环境对“稳定性与地域规则完整覆盖”比一般轻问答要求高出一大截。"
+    ],
+    "analysis": [
+      "相比普通聊天界面，AI Studio 允许直接上传整套代码文件、音视频素材并精确设置 JSON Schema 返回结构，同时提供了免费的速率受限测试层（Free Tier，注意数据安全政策差异）与绑定 Cloud 账单的付费层级（Pay-as-you-go）。网络层面最容易踩的坑是网页端通畅，而本地运行导出的 SDK 脚本时忘记把 `generativelanguage.googleapis.com` 加入终端代理或 TUN 规则。",
+      "实际使用 AI Studio 最容易踩入的两个坑分别出在「连带 RPC 域名漏放」与「大上下文上传半路中断」。用户在配置自定规则时如果只手写了一条 `aistudio.google.com` 走日美，往往会遗漏其在后台真正承担数据鉴权与推理推送的核心网关域名（例如 `generativelanguage.googleapis.com`、`alkalimakersuite-pa.clients6.google.com` 与 `apis.google.com`）。漏掉任何一条都会致使主界面能刷出来、但右侧点击 Run 按钮永远灰死或报错 `Permission Denied`。",
+      "另一方面，当在终端 SDK 通过 Google Gemini API 处理长上下文时，同样需要严格保证终端进程已透传至日/新/美节点，同时优先选用具有较好跨境上行带宽冗余、采用现代 VLESS 或 Trojan 加密内核的 IEPL 专线型节点，防止几十兆的上下文上传卡在普通低配公网中转的晚高峰拥堵队列中超时重传。"
+    ],
+    "steps": [
+      {
+        "step": "1. 选择合规地区节点登录控制台",
+        "detail": "确认客户端规则将 `aistudio.google.com` 导往美国、日本或新加坡等受支持地区。"
+      },
+      {
+        "step": "2. 调试提示词与模型参数",
+        "detail": "配置 System Instructions、Temperature 与输出格式，点击右侧 Get code 一键生成调用示例。"
+      },
+      {
+        "step": "3. 申请并保管 Gemini API Key",
+        "detail": "在 API Keys 页面创建密钥，按需区分测试项目与商业账单项目。"
+      },
+      {
+        "step": "4. 终端开启 TUN 验证脚本连通性",
+        "detail": "确保本地调用 `generativelanguage.googleapis.com` 走同一合规节点出站。"
+      }
+    ],
+    "useCases": [
+      "原型阶段快速测试长文本结构化抽取",
+      "获取标准代码片段集成至个人自动化项目",
+      "比对不同温度参数下的模型输出稳定性"
+    ],
+    "pros": [
+      "直观可调底层推理参数，具备极具吸引力的免费开发测试层级",
+      "直接支持长视频与海量代码文件上传调试"
+    ],
+    "cons": [
+      "免费层级输入内容在政策条款上可能被用于产品改进，严禁输入涉密数据",
+      "同样存在区域限制与请求频率上限（RPM）"
+    ],
+    "cautions": [
+      "若处理商业敏感数据，请务必升级至启用付费计费的项目以适用企业级隐私条款。",
+      "不要在前端公开网页代码中直接写入 AI Studio API Key。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/gemini",
+      "/guides/windows",
+      "/guides/linux"
+    ],
+    "faqs": [
+      {
+        "q": "Google AI Studio 免费版可以一直白嫖用作线上商业服务吗？",
+        "a": "不可以。免费层级设有严格的每分钟与每日请求次数上限，且数据使用条款不同于付费 API，仅适合个人学习与原型实验。"
+      },
+      {
+        "q": "本地跑 Gemini Python SDK 报错超时怎么排查？",
+        "a": "常见原因有两种：一是命令行未经过代理（需开启 TUN 或设置 `HTTPS_PROXY`）；二是代理策略组漏配了 `generativelanguage.googleapis.com` 域名走受支持地区。"
+      },
+      {
+        "q": "AI Studio 界面支持直接下载保存我的调试记录吗？",
+        "a": "支持，所有 Prompt 工程记录默认保存在对应 Google Drive 文件夹中，也可直接导出为代码或分享（注意脱敏）。"
+      },
+      {
+        "q": "网页版 AI Studio 能正常发提示词对话，为什么拿生成的 API Key 在本地脚本调用时老是报 400 User location is not supported？",
+        "a": "这说明你本地运行代码或脚本的环境（Python / Node / curl 等）没有和浏览器走同一套美国/日本落地网络！最常见是因为浏览器开了系统代理走美国，而终端脚本没开代理（直接直连国内发出去撞到境内阻断，或者被全局软件里某条没配细的规则把 `generativelanguage.googleapis.com` 送去了香港节点）。开启终端代理环境变量或在客户端为全量 AI 域名打开 TUN 模式锁定美国落地即可修复。"
+      }
+    ],
+    "conclusion": "把 AI Studio 作为模型参数调优与结构化输出实验台，同时严格做好本地终端代理路由与敏感数据隔离，可大幅提升研发效率。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Google AI for Developers: Available Regions for Google AI Studio & Gemini API",
+      "Google API Client Libraries Proxy Settings"
+    ]
+  },
+  {
+    "slug": "cursor",
+    "name": "Cursor",
+    "category": "AI 编程与开发辅助",
+    "officialUrl": "https://www.cursor.com",
+    "title": "Cursor AI 编辑器使用与网络指南：Codebase 索引、MCP 协同及 TUN 代理必知",
+    "metaDescription": "深入介绍 AI 原生代码编辑器 Cursor 的 Tab 补全、Agent 多文件重构、网络连通要求（TUN模式/低抖动专线）及常见报错处理。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "Cursor 是基于 VS Code 深度重构的 AI 原生开发环境，核心价值在于全库代码向量索引（Codebase Indexing）与多文件联动重构（Composer/Agent）。由于其底层 Electron 网络进程、扩展插件与部分后端模型路由并不完全遵循普通浏览器系统代理，桌面端务必开启客户端「TUN 模式」并搭配低抖动 IEPL/IPLC 专线（推荐固定美西或日本出口）以保障流式补全不卡顿。",
+    "background": [
+      "对于前后端开发者而言，Cursor 已从单纯的“代码提示器”演变为能够直接读取工程目录、跑终端测试并自动改错的研发助手。",
+      "Cursor 作为深度集成 AI 能力的新一代智能编程 IDE，已经超越了早期简单插件的边界，在编辑代码过程中会同时发生多维度高速网络交互：代码补全模型（Copilot++ / Tab 自动预测）需要极低 RTT 的短连接高频并发探测、对话侧边栏（Chat & Composer）依赖长达半分钟以上的 SSE/HTTP2 双向流式数据通道、而本地代码库构建向量索引（Codebase Indexing）则需要稳健吞吐大量暗号分片上行上传。",
+      "由于 Cursor 本身是基于 VS Code 底座重构的桌面 Electron 应用，它在联网细节上有极多令初学者费解的玄学问题——比如网页端代理丝滑无比，但打开 Cursor 后右下角却反复转圈提示 `Connection failed`，或者 Tab 自动预测补全反应慢半拍严重拖累编码流畅度。"
+    ],
+    "analysis": [
+      "在网络架构上，Cursor 的请求链路包含本地代码切片上传索引、高并发大模型推理流以及终端集成命令执行。如果网络延迟方差过大或丢包严重，最直观的感受就是“Tab 灰字补全半天出不来”或“Agent 修改文件写到一半突然中断报 Connection failed”。此外，在部分使用 HTTP/2 严格的代理环境下，还可以在 Cursor 设置内切换禁用 HTTP/2 回退 HTTP/1.1 来提升代理兼容性。",
+      "解决 Cursor 稳定性与速度困境必须从「HTTP/2 兼容控制」与「跨进程代理穿透」两大环节同时着手。首先由于 Cursor 客户端默认强依赖 HTTP/2 长流式连接特性与云端网关维持交互，而国内部分老旧公网中转机房路由或经过中间多次 TLS 解包重封包网关时很容易出现 HTTP/2 帧协议丢帧或静默断开；在 Cursor 官方 `Settings` 设置里直接搜索并勾选 **`cursor.general.disableHttp2`**（强制退回极其稳健的 HTTP/1.1 传输）往往能在瞬间治愈一大批莫名其妙的断连假死！",
+      "其次则是代理接管范围与路由区域对齐。在 Windows 与 macOS 上开发，强烈建议打开 Clash Verge Rev 的 TUN 虚拟网卡模式（或者必须在 Cursor 的 `http.proxy` 设置栏里明确写死本地代理地址 `http://127.0.0.1:7897` 并取消验证本地自签拦截）；同时由于 Cursor 后端会桥接调用 Claude 3.7/4 与 OpenAI 模型，务必将 `cursor.sh`、`cursor.com` 以及关联模型 API 端点的落地地区同步避开香港、锁定日本/新加坡/美西高稳定性低抖动节点。"
+    ],
+    "steps": [
+      {
+        "step": "1. 开启代理客户端 TUN 模式",
+        "detail": "在 Windows/macOS 客户端开启 TUN 虚拟网卡，确保 Cursor 主进程与内置终端网络均完整走分流。"
+      },
+      {
+        "step": "2. 锁定稳定低抖动专线节点",
+        "detail": "推荐固定在美国西海岸或日本专线节点，避免使用高丢包免费节点。"
+      },
+      {
+        "step": "3. 排查代理 HTTP/2 兼容性报错",
+        "detail": "若出现频繁连接报错，打开 Cursor Settings 搜索 `HTTP/2`，勾选 `Disable HTTP/2` 后重启编辑器测试。"
+      },
+      {
+        "step": "4. 善用 `.cursorignore` 控制隐私与索引体积",
+        "detail": "在工程根目录排除构建产物与 `.env` 密钥文件，既加速全库索引又防止敏感信息上传。"
+      }
+    ],
+    "useCases": [
+      "多文件项目功能开发与架构重构",
+      "快速接手陌生开源代码库与定位 Bug",
+      "搭配个人 API Key 或内置高速额度提升编码节奏"
+    ],
+    "pros": [
+      "无缝继承 VS Code 插件生态与快捷键习惯",
+      "上下文感知与跨文件修改能力非常突出"
+    ],
+    "cons": [
+      "重度依赖云端模型连接，网络波动时补全体验明显下降",
+      "Pro 套餐快速请求额度在高频 Agent 模式下消耗较快"
+    ],
+    "cautions": [
+      "务必利用 `.cursorignore` 与 Privacy Mode 保护公司闭源项目与数据库凭据。",
+      "切勿开启全局模式导致本地数据库或内网 Git 仓库拉取走代理绕远路。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/github-copilot",
+      "/tools/ai/ai-coding-tools",
+      "/articles/tech-tun-mode-configuration"
+    ],
+    "faqs": [
+      {
+        "q": "Cursor 提示 `Connection failed. If the problem persists, please check your internet connection or VPN` 怎么处理？",
+        "a": "最有效的三步排查：1）确保代理软件已开启 TUN 模式而不只是系统代理；2）在 Cursor 设置中勾选 `Disable HTTP/2`；3）切换一条非香港且低丢包的专线节点。"
+      },
+      {
+        "q": "开启 Cursor 的 Privacy Mode（隐私模式）有什么作用？",
+        "a": "开启隐私模式后，Cursor 及其上游合作模型服务商承诺不会留存或使用您的代码片段用于模型训练，建议所有涉及商业工程的用户均开启该项。"
+      },
+      {
+        "q": "为什么有时候国内镜像拉依赖包变慢了？",
+        "a": "如果在开启 TUN 的状态下把整个编辑器和终端送进了代理，可在规则分流中保持 Rule 模式，让国内 npm/PyPI 镜像直连走本地宽带。"
+      },
+      {
+        "q": "在 Cursor 设置开启了 HTTP/1.1 降级之后会对生成回答速度有负面影响吗？",
+        "a": "几乎感受不到负面降速影响。降级关闭 HTTP/2 多路复用仅是让客户端与网关通过标准的独立 HTTP/1.1 TLS 短链或长链交换请求，不仅单字流式输出一样快，而且大幅提升了抗长连接静默超时断开（Connection Reset）和穿透严苛复杂网关的能力，这也是 Cursor 官方团队长期公开推荐的排障常用设置。"
+      }
+    ],
+    "conclusion": "“开启 TUN 虚拟网卡 + 禁用 HTTP/2 冲突 + 固定美日专线出口”，是让 Cursor 发挥丝滑代码补全与 Agent 重构威力的最佳网络配置组合。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Cursor Official Documentation: Troubleshooting Network & Proxy Issues",
+      "VS Code Network Connections & Proxy Support 文档"
+    ]
+  },
+  {
+    "slug": "github-copilot",
+    "name": "GitHub Copilot",
+    "category": "AI 编程与开发辅助",
+    "officialUrl": "https://github.com/features/copilot",
+    "title": "GitHub Copilot 使用指南：多 IDE 集成、企业合规特性与代理配置细节",
+    "metaDescription": "介绍 GitHub Copilot 在 VS Code、JetBrains 全家桶中的代码补全与 PR 审查能力、平台代理设置技巧及常见验证报错排查。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "GitHub Copilot 深度融入 GitHub 账号与主流 IDE（VS Code、JetBrains、Neovim），提供低侵入式的实时代码补全、Chat 问答与多模型切换支持。在跨境使用环境中，务必保证登录的 GitHub 账户本身处于稳定常规节点下，并确保 IDE 内的代理设置或系统 TUN 模式下 `*.github.com` 与 `*.githubcopilot.com` 保持低抖动连通。",
+    "background": [
+      "相比独立更换编辑器，许多已经深度定制 JetBrains（IntelliJ IDEA / PyCharm / GoLand）或 VS Code 的工程师更倾向于直接安装 GitHub Copilot 插件。",
+      "GitHub Copilot 是全球范围内研发集成度最高的代码助手之一，深度运行在 VS Code、JetBrains 全家桶（IntelliJ IDEA、PyCharm、WebStorm）、Visual Studio 及终端 CLI 等多款独立重型集成开发环境之中。与普通纯网页 AI 工具截然不同，Copilot 的工作流高度考验“软件内建 JVM/Electron 代理读取合规性”与“企业自签证书环境变量碰撞排查”。",
+      "尤其在日常编码期间，程序员每敲下一行回车键或停顿半秒，编辑器后端就会悄然向 `copilot-proxy.githubusercontent.com` 及 `api.github.com` 发起极高频率的代码上下文碎片预测请求。一旦网络存在几百毫秒抖动或偶尔发生 TLS 握手超时丢包，自动补全就会失灵卡顿。"
+    ],
+    "analysis": [
+      "Copilot 在运行过程中会频繁与 `api.githubcopilot.com` 保持短脉冲交互。在 JetBrains 系列 IDE 中，软件有时会忽略操作系统全局代理或使用独立 JVM HTTP 代理设置；因此除了在客户端开启 TUN 模式外，也可在 IDE Settings 的 HTTP Proxy 面板中手动填写本地客户端混合端口（如 `127.0.0.1:7897`）或设为自动检测。",
+      "排障不同 IDE 下 Copilot 代理失效的核心在于认清底层各自不同的网络栈行为：VS Code 本身读取图形客户端配置（Settings 中的 `http.proxy` 与 `http.proxySupport`），而在 JetBrains 系列重型软件里，由于底层是独立运行的 Java 虚拟机（JVM），它并不一定总是主动追随系统代理，有时还必须进入 `Appearance & Behavior -> System Settings -> HTTP Proxy` 勾选 `Auto-detect` 或显式填写本机监听的 SOCKS/HTTP 端口才会生效。",
+      "若公司研发网络本身架设了代理审查或者终端同时连着代理工具，最常引发的报错是 `unable to verify the first certificate` 或 `SELF_SIGNED_CERT_IN_CHAIN`。对此第一原则是不在客户端乱开毫无必要的全网 HTTPS 解密（MitM）；第二原则是在遇到非全局覆盖时启用客户端 TUN 模式一键接管全盘 IDE 进程，把 GitHub 与 Copilot 核心域归入日本或新加坡节点分组，从而大幅减短频繁补全请求往返的 RTT。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "IDE / 环境",
+        "代理兼容建议",
+        "常见问题"
+      ],
+      "rows": [
+        [
+          "VS Code",
+          "开启 TUN 或在 `http.proxy` 填入本地端口",
+          "首次登录 OAuth 回调端口超时"
+        ],
+        [
+          "JetBrains (IDEA/PyCharm)",
+          "建议在 IDE Proxy 设置设为 Auto-detect 或开 TUN",
+          "证书或代理超时导致补全灰字闪烁"
+        ],
+        [
+          "CLI / Terminal",
+          "开启 TUN 接管或设置环境变量",
+          "无法拉取建议命令"
+        ]
+      ]
+    },
+    "useCases": [
+      "企业级 JetBrains 与 VS Code 日常标准开发工作流",
+      "Pull Request 摘要生成与多模型切换对比",
+      "开源贡献者快速补全测试与样板代码"
+    ],
+    "pros": [
+      "几乎支持所有主流专业开发 IDE，无需迁移编辑器习惯",
+      "支持在插件内按需切换多种前沿底层代码模型"
+    ],
+    "cons": [
+      "全库深度多文件 Agent 重构生态目前略逊于纯 AI 原生编辑器",
+      "依赖 GitHub OAuth 授权环境稳定"
+    ],
+    "cautions": [
+      "企业项目使用需注意遵守团队是否采购 Copilot Business 隐私隔离授权的规定。",
+      "避免频繁在极高风险 IP 节点下反复重新绑定 GitHub 令牌。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/cursor",
+      "/tools/ai/ai-coding-tools",
+      "/guides/windows"
+    ],
+    "faqs": [
+      {
+        "q": "JetBrains IDEA 里装了 Copilot 插件，提示网络错误连不上怎么办？",
+        "a": "JetBrains 基于 Java 运行环境，常不自动读取部分系统代理。打开 `Settings -> Appearance & Behavior -> System Settings -> HTTP Proxy`，选 `Manual proxy configuration` 填入本地代理 HTTP 端口或直接开启客户端 TUN 模式。"
+      },
+      {
+        "q": "Copilot 激活登录时浏览器跳回 IDE 卡住无响应怎么处理？",
+        "a": "确认本地防火墙未拦截 IDE 监听的回调端口，或使用设备码方式复制 8 位授权码在浏览器粘贴完成验证。"
+      },
+      {
+        "q": "个人免费版（Copilot Free）和 Pro 版有什么核心区别？",
+        "a": "免费版存在每月代码补全次数与对话消息数额度限制；高频日常编码建议订阅 Pro 或结合学生认证包获得充足额度。"
+      },
+      {
+        "q": "用 JetBrains IDEA 插件提示登录 GitHub 授权一直转圈或报 SSL Handshake Error 怎么办？",
+        "a": "请分两步核查：第一确保你同时在插件设置里填好了与当前机场客户端完全一致的代理端口（注意分辨 HTTP 端口还是 SOCKS 端口切勿混填）；第二检查本地是否运行了任何开启 HTTPS 扫描拦截的杀毒安全软件（如某些企业终端防御卫士或安全管家会注入私有根证书破坏验证）。如果支持，开启桌面客户端的 TUN 模式并暂时排除安全扫描拦截往往立竿见影。"
+      }
+    ],
+    "conclusion": "配合 TUN 模式或 IDE 内置代理设置保证 GitHub 相关域名顺畅直达，GitHub Copilot 即可在任意专业开发环境中稳定提供辅助。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "GitHub Docs: Troubleshooting network errors for GitHub Copilot",
+      "JetBrains IDE HTTP Proxy Settings Guide"
+    ]
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "category": "AI 联网检索与研究",
+    "officialUrl": "https://www.perplexity.ai",
+    "title": "Perplexity AI 使用指南：可溯源联网检索、学术模式与跨境线路要求",
+    "metaDescription": "全面介绍 Perplexity AI 实时联网搜索、学术论文聚焦（Academic）模式、多模型切换及日常访问时的网络注意事项。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "directAnswer": "Perplexity 定位为结合实时网页抓取与大模型总结的“AI 答案引擎”，每一句结论均附带可点击核查的原始网页或论文出处链接。相比传统对话模型，它大幅减少了无依据幻觉并节省逐个点开网页筛选的时间；在网络层面上对美/日/新/欧等主流地区节点非常友好，通常仅需注意避开极易触发 Cloudflare 人机挑战的高滥用廉价 IP。",
+    "background": [
+      "在开展市场调研、行业动态追踪或查阅英文学术背景时，把关键词丢进搜索引擎再翻十页链接往往效率低下，这正是 Perplexity 切入的核心场景。",
+      "Perplexity（PPLX）代表了“实时互联网搜索引擎 + 大语言模型推理引擎”深度结合的新一代检索知识平台。不同于单纯依赖静态预训练库生成回答的工具，每次向 Perplexity 发送一个复杂研究提问时，平台不仅会调动云端大模型进行推理与实时搜索，网页前端还要并行高并发拉取数十个实时参考网页来源卡片、学术 PDF 摘要链接及内嵌图片组件。",
+      "正因具备强实时并发响应特征，Perplexity 在接入层大规模部署了极度敏锐的 Cloudflare WAF 防护盾；国内用户体验 Perplexity 时遭遇率最高的噩梦既不是地域完全禁止访问，而是“不断弹出无线循环点击转圈的人机校验（Verify you are human）”或者点击搜索瞬间卡死在 Waiting 页面迟迟无法出字。"
+    ],
+    "analysis": [
+      "Perplexity Pro 允许用户在单次检索中切换多种底层推理模型，并可开启“Focus -> Academic”专门检索同行评审学术数据库。由于平台前端接入了严格的 Cloudflare 防护，如果出口 IP 被大量爬虫或低质量节点共享污染，刷新页面时就会频繁停留在“正在验证您是否为真人”转圈界面。",
+      "彻底破解 Perplexity 反复弹窗人机验证死循环的两项核心举措是「屏蔽被批量刷烂的高风险机房 IP」与「杜绝浏览器与核心通道的归属地不一致」。如果购买的某些低价机场节点将成百上千用户的流量全挤在同一个被全网搜索引擎与爬取脚本反复滥用的低信誉 IDC 公网 IP 段上，Cloudflare 的评分引擎会直接把该出口视为高危机器人来源，每次触发新查询都强制拦截挑战。切换至负载相对较轻的中端节点、商业冷门节点或商宽/家宽落地段后，人机提示率会断崖式降回零星触发状态。",
+      "另外务必排查“请求头和浏览器安全特征泄漏”：在使用 Perplexity Pro 调用内部切换的 Claude / GPT 底层推理通道时，同样要求分流出口避开香港等敏感高风险节点并关闭 Chrome 独立隐私安全 DNS（DoH），避免本地网络特征与所宣称代理出口位置之间出现割裂痕迹招致额外怀疑。"
+    ],
+    "useCases": [
+      "快速梳理陌生领域知识框架并核对原始参考链接",
+      "文献综述阶段辅助筛选与对比学术观点",
+      "日常跨语言实时新闻与技术文档查阅"
+    ],
+    "pros": [
+      "每条回答严格标注引文角标，便于二次核实真伪",
+      "界面清爽无竞价广告干扰，支持创建长期研究主题合集（Spaces）"
+    ],
+    "cons": [
+      "引用来源的质量取决于抓取到的网页质量，核心数据仍需点开原文交叉确认",
+      "复杂深度工程代码编写能力不如专业 AI IDE"
+    ],
+    "cautions": [
+      "不要直接无核验转引 Perplexity 摘要中的二手数字，应点击引用编号核对原文献原文。",
+      "遇到不断循环弹出 Cloudflare 人机验证时，更换一条低并发的专线节点即可。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/chatgpt",
+      "/tools/ai/ai-writing-tools",
+      "/services/shandianshu/"
+    ],
+    "faqs": [
+      {
+        "q": "为什么我明明开着很稳定的专线节点，上 Perplexity 搜索有时还是会被迫点两次人机框确认？",
+        "a": "因为决定“是否通过网页浏览流畅与否”的是境内是否采用稳定的 IEPL/IPLC 专线（控制低延迟与低丢包）；但决定“会不会被 Cloudflare 弹出人机挑战”的关键因素是“境外最后一步出口服务器 IP 有没有被海量脚本滥用过”。如果一个多人共用机场某几个热门出口节点被大量用户拿来做并发爬虫，即便国内段用着专线一样容易触发挑战，解决法是切换至相对冷门的同品牌其他落地区域节点。"
+      },
+      {
+        "q": "使用 Perplexity 需要像 Claude 那样严格避开香港节点吗？",
+        "a": "非常建议避开。香港节点虽然物理距离中国大陆极近，但由于在不少大型 AI 模型底座接口与 Cloudflare 严苛地区规则下属于高风险审查边界区域，部分服务及并发特征极其敏感，长期使用往往导致更频繁的安全认证或突发拒绝访问。绑定日本、新加坡或北美节点使用 Perplexity 会省心稳定得多。"
+      },
+      {
+        "q": "开启 Chrome 无痕模式反倒能顺利打开 Perplexity，正常浏览器却老卡白屏是什么原因？",
+        "a": "大概率是你正常主浏览器里安装的某个去广告插件（如激进过滤脚本扩展）、Cookie 损坏或者开启了某个冲突的第三方代理插件影响了 Perplexity 的 Cloudflare 校验 JS 挑战脚本正常执行。清除 Perplexity 站点全部本地 Cookie 与缓存并临时禁用冲突扩展后再刷新通常立即见效。"
+      },
+      {
+        "q": "用 Perplexity Mac/iOS 原生官方 App 时为什么偶尔比网页端更容易提示网络超时？",
+        "a": "移动和桌面原生客户端不遵循浏览器插件代理规则，要求严格通过操作系统层级或开启客户端 TUN 虚拟网卡完整接管所有域名及 HTTPS 握手。在手机端请确认处于“规则分流/配置模式”而非缺失某些新扩展域名的极老旧规则表下；桌面端开启服务模式 TUN 即可完全同步。"
+      }
+    ],
+    "conclusion": "借助可溯源引用机制与干净稳定的出口节点，Perplexity 能成为研究与文献初筛阶段极为称手的检索助手。",
+    "comparisonTable": {
+      "headers": [
+        "故障现象",
+        "高频背后成因",
+        "推荐工程处理方式",
+        "对应线路/节点要求"
+      ],
+      "rows": [
+        [
+          "连续死循环弹窗 Cloudflare Turnstile 人机校验",
+          "当前落地机房 IP ASN 声誉评分过差或多人并发滥用",
+          "切出低价万人挤机房节点，筛选高信誉日/新/美节点",
+          "需纯净度较优的落地 IP（具体需实际试用核实）"
+        ],
+        [
+          "提问刚出两行突然中断或提示 Network Error",
+          "WebSocket/SSE 长流传输遇到晚高峰公网抖动丢包",
+          "关闭高频 auto-switch 自动切换，切入人工稳定专线组",
+          "适合低抖动低丢包的 IEPL / IPLC 架构通道"
+        ],
+        [
+          "参考来源附件打不开但主界面正常出字",
+          "外部来源域名未放进 Proxy 分流规则且被国内污染",
+          "开启现代客户端 Rule-Set 全量规则集并禁用本地 DNS 抢跑",
+          "需客户端正确启用 Fake-IP 或加密远程 DNS"
+        ]
+      ]
+    },
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Perplexity AI Help Center",
+      "Cloudflare Bot Management & Turnstile 验证机制说明"
+    ]
+  },
+  {
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "category": "多模态创意与图像生成",
+    "officialUrl": "https://www.midjourney.com",
+    "title": "Midjourney 使用指南：Web 工作台与 Discord 访问、风格参考与网络稳定性要点",
+    "metaDescription": "介绍 Midjourney 独立网页版与 Discord 双入口、核心出图功能（Sref/Cref）、版权与会员限制及大图加载线路建议。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "directAnswer": "Midjourney 是目前视觉审美表现力与光影质感突出的 AI 图像生成平台，现已全面支持独立的 Web 网页创作工作台并保留 Discord 机器人交互。使用过程中需要稳定的代理隧道以支撑 Discord WebSocket 实时推流以及高分辨率样图、放大图（Upscale）的快速预览下载，常规美/日/新专线均可顺畅使用。",
+    "background": [
+      "随着 Midjourney 开放流畅的网页版工作台，设计师不再必须全程依赖 Discord 命令行参数即可可视化调节风格权重、局部重绘与图生图参数。",
+      "Midjourney 在早年长期强绑定 Discord 频道交互，而目前已经同时全面演化出功能完整的 Web 端创意工作台（midjourney.com），支持浏览器直接出图、高清升采样、局部重绘与图生图参考库管理。这背后是一套混合了“高并发 WebSocket 消息推送（Discord/Web 网关）+ 大规模高清 PNG/WebP 媒体流高频并行下载（Discord CDN & Cloud Storage）”的双向大带宽负载模式。",
+      "普通纯文字 AI 每轮只消费几十 KB 数据，而一次 Midjourney 四宫格生成加高清单张导出往往就是几 MB 甚至数十 MB 图片流量瞬间拉取；此外，Discord 语音频道及图片 CDN 经常触发敏感网络丢包，如果只用了普通单线弱网通道，极其容易发生提示词刚发出去半天卡死在 `Waiting to start`，或者生成完却看到全屏灰色占位图刷不出来。"
+    ],
+    "analysis": [
+      "如果仍习惯使用 Discord 渠道生图，注意确保客户端（如 Windows/macOS 客户端）在 TUN 模式下运行，否则 Discord 桌面端可能无法读取浏览器系统代理导致一直在加载更新循环；网页版则对节点所在国家限制相对宽松，重点看重单线程图片资源下载速度和画廊流加载稳定性。",
+      "解决 Midjourney 与 Discord 图像加载慢、卡图片缩略图的三大实战调整是：第一，将完整核心关联域集合一次性打包分流——绝对不要仅仅分流 `discord.com` 或 `midjourney.com` 主域，还必须确保 `cdn.discordapp.com`、`media.discordapp.net`、`discordapp.net` 与静态图片托管网关域名统统命中代理策略组；漏放 CDN 域名是导致聊天窗口文字全通、却一张图片都点不开的头号原因。",
+      "第二，在桌面客户端优先启用 TUN 模式（或确保 Discord 桌面客户端没有绕过系统 HTTP 代理）并保持低丢包的 TCP/QUIC 稳定传输；第三，由于高清画集素材体积可观，如果每天频繁大批次 Batch 出图并下载高清原图，务必留意自身套餐总流量额度与节点是否采取 1x 倍率，防止不小心挂着高倍率节点几天刷爆月度额度。"
+    ],
+    "useCases": [
+      "视觉概念设计、品牌灵感探索与插画草图绘制",
+      "电商产品场景氛围图与自媒体文章封面构图"
+    ],
+    "pros": [
+      "画面构图美感与光影纹理表现稳定，出片率高",
+      "网页版与 Style Reference (--sref) 大幅降低控图学习曲线"
+    ],
+    "cons": [
+      "取消了长期免费试用，需按月订阅起步方可使用",
+      "精准控制复杂中文文字排版与严格工业级三视图仍有局限"
+    ],
+    "cautions": [
+      "商用场景请核对个人或企业订阅等级对应的版权与隐私模式（Stealth Mode）权限——基础档生成的图片默认可在社区画廊被他人检索。",
+      "使用 Discord 客户端桌面版记得开启客户端 TUN 模式。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/ai-image-tools",
+      "/tools/ai/runway",
+      "/articles/tech-tun-mode-configuration"
+    ],
+    "faqs": [
+      {
+        "q": "用浏览器能打开 Discord 网页版，为什么安装在桌面上的 Discord 软件每次打开一直卡在 Update Checking 旋转界面？",
+        "a": "因为独立的桌面 Electron 版 Discord（以及更新器组件）通常不会读取系统默认浏览器挂载的普通代理参数，在未启用全系统接管的 TUN 虚拟网卡模式下，它一启动就会直接裸连国内阻断网络去拉更新包导致卡死。开启桌面端客户端的 TUN 模式后重启 Discord 即可秒过更新校验进入频道。"
+      },
+      {
+        "q": "Midjourney Web 网页版对香港地区有限制吗？和 Claude 相比风控宽松一些吗？",
+        "a": "相比 Anthropic Claude 极其严格的区域准入和封锁逻辑，Midjourney 与 Discord 目前日常对区域限制略宽松，但其登录校验与网页防爬依然挂在 Cloudflare 体系之下。如果多人共享的低价落地 IP 遭到过大量自动脚本滥用，依然会在登录工作台时频繁遭遇循环人机验证；使用日本、新加坡或美国优质节点可明显减轻验证烦扰。"
+      },
+      {
+        "q": "高频使用 Midjourney 刷图一个月大概会消耗多少机场流量？应该选多大的套餐？",
+        "a": "如果是轻度体验每天生成二三十张四宫格图且开启了规则分流不浪费在国产软件上，一个月通常耗费 5GB–15GB 流量左右；但若是电商/平面工作室重度每天跑几百张并频繁放大重绘导出高清原图，每月需要准备至少 60GB–150GB 以上且明确为 1x 透明倍率的月付稳定套餐。"
+      },
+      {
+        "q": "手机端用 Discord / Midjourney 网页查看高清图极其慢，开启 QUIC/Hysteria2 会更快吗？",
+        "a": "在 4G/5G 蜂窝弱网移动出行场景下，如果当前所在地不限速高端口 UDP，切换至基于 QUIC 的 Hysteria2 节点在拉取图片并发包时会减少一些弱网重传停滞；但在室内连着稳定 Wi-Fi 时，高质量 IEPL/IPLC 专线跑 VLESS-Reality 同样非常干脆且极少触发移动流控。"
+      }
+    ],
+    "conclusion": "利用 Web 工作台配合 TUN 接管 Discord 桌面端，再依托稳态专线支撑高清画廊加载，就能流畅驾驭 Midjourney 的图像创作流程。",
+    "steps": [
+      {
+        "step": "步骤 1：打通网页工作台与 Discord 桌面端双重代理通道",
+        "detail": "如主要使用浏览器访问 Midjourney Web 工作台（midjourney.com），系统代理或规则分流模式即可；若坚持使用独立安装的 Discord 桌面端软件，建议在 Windows/macOS 客户端直接启用 TUN 虚拟网卡模式保证网关 WebSocket 不断连。"
+      },
+      {
+        "step": "步骤 2：核验 CDN 静态资源与图片存储域名分流覆盖",
+        "detail": "检查客户端分流 Rule-Set 是否同时涵盖 `midjourney.com`、`discord.com`、`discordapp.com`、`cdn.discordapp.com` 及相关图片存储 CDN，防止文字与图床分属不同路径导致“字通图裂”。"
+      },
+      {
+        "step": "步骤 3：选择高带宽冗余低丢包且支持 1x 计费透明的线路",
+        "detail": "批图加载高清缩略图对吞吐量与连续包确认极敏感，优先采用具备多入口冗余且晚高峰不容易产生队列重传拥堵的 IEPL 或优质 BGP 中转，配合透明倍率核算降低素材拉取成本。"
+      }
+    ],
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Midjourney Web Platform Documentation",
+      "Discord Client Network Connection & Gateway Requirements"
+    ]
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "category": "多模态创意与视频生成",
+    "officialUrl": "https://runwayml.com",
+    "title": "Runway AI 视频平台使用指南：Gen-3/Gen-4 视频生成、素材上传与带宽要求",
+    "metaDescription": "全面解析 Runway AI 视频生成与后期工具的核心能力、创作者工作流、大体积素材上传对跨境上行带宽的要求及常见问题。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "directAnswer": "Runway 是面向影视预览、创意短片与动态视觉的专业级 AI 视频生成与后期套件，覆盖文生视频、图生视频、精准运镜控制以及智能抠像擦除等功能。与其他轻量文本工具不同，使用 Runway 需要频繁上传高分辨率参考底图/视频并下载成片，因此对跨境线路的上行稳定度与月度套餐总流量配额均有更高要求。",
+    "background": [
+      "视频生成模型对运动一致性与物理光影细节的计算要求极高，Runway 凭借精细的镜头控制和生态工具链成为不少内容团队的常用选择。",
+      "Runway（Gen-3 Alpha / Gen-4 及全套网页视频工作台）是专业AI视频生成与在线影视后期修图领域的高标杆生产平台。与前文提到的文本或单帧静态图片工具相比，视频模型的在线工作流具有非常独特的「重度双向大文件吞吐」特征：既要把用户本地剪辑好的高码率参考视频、高清首尾帧图像一次性稳定上传至平台云端对象存储（AWS S3 等），又要在几十秒生成完成后直接通过浏览器高流畅度流式预览回放成品并全速下载到本地。",
+      "如果在视频参考素材上传中途由于代理链路发生短暂断流、或者 DNS 在上传中途被切换成另一条节点出口 IP，网页往往会毫无征兆地报错 `Upload failed / Network Error` 甚至导致已扣减积分的重算队列陷入未知异常。"
+    ],
+    "analysis": [
+      "在实际工作流中，创作者往往需要反复微调提示词、预览生成片段并导出 MP4 素材。每次生成与预览都会持续消耗下行与上行流量。如果您使用的是基础小流量月付机场（例如仅几十 GB），高频视频创作可能会很快耗尽配额，建议结合充足流量的主流套餐或大流量包，并选择上行不频繁丢包的专线节点以免上传参考视频中途报错中断。",
+      "针对 Runway 在视频创作中暴露的“素材上传进度条卡在 99%”、“云端预览播两秒卡五秒”与“支付结算页加载失败”三类常见痛点，网络工程上应当重点打通以下环节：首先，保证 **高速单线程上行吞吐及极低连续丢包率**。大多数家用宽带虽然宣称千兆下行，实际物理上行（Upload）本身往往只有 30Mbps–50Mbps，如果代理节点本身再在晚高峰存在公网丢包重传，上传几十兆视频参考素材简直堪称煎熬；此时采用专线底座（如 IEPL/IPLC）能有效保护本来就紧张的上行数据帧不被半路丢弃。",
+      "其次，在分流规则上切记覆盖所有周边关联服务（除主站 `runwayml.com` 外，务必让 `cloudfront.net` / `amazonaws.com` 对应媒体加速域以及 Stripe 支付关联网关同走一致低延迟稳态节点），坚决不要一边让网页走新加坡、一边让后台视频大文件切片流落回到直连或其它不连贯节点上，以免破坏媒体上传校验令牌一致性。"
+    ],
+    "useCases": [
+      "商业概念短片分镜动态预览",
+      "静态摄影图转动态背景与广告视觉特效",
+      "短视频快速智能绿幕抠像与物体擦除"
+    ],
+    "pros": [
+      "运镜控制、动作自然度与内置后期剪辑工具融合度高",
+      "纯网页浏览器即可运行，无需本地配备昂贵高端显卡"
+    ],
+    "cons": [
+      "积分消耗速度较快，复杂长镜头反复抽卡成本不低",
+      "大素材上传与导出对网络上行带宽稳定性较为敏感"
+    ],
+    "cautions": [
+      "创作期间建议确认客户端处于 Rule 规则模式，避免国内素材云盘误走代理浪费流量。",
+      "注意检查节点倍率与月度套餐剩余额度。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/ai-video-tools",
+      "/tools/ai/midjourney",
+      "/price-watch"
+    ],
+    "faqs": [
+      {
+        "q": "为什么在 Runway 上传一段 20MB 的参考视频总是在进度条到 80% 左右断开失败？",
+        "a": "这种长耗时大包上传失败通常归因于两点：一是你选中的节点当前所在时段公网丢包率较高，触发了浏览器分段上传超时；二是客户端策略组启用了 `url-test` 自动切换，刚好在上传那十来秒中间后台悄悄给你把出口切换到了另一个 IP，导致云端分片签名验证不匹配直接拒收。改用手动 select 固定的专线节点即可稳步传完。"
+      },
+      {
+        "q": "生成完视频点击网页在线预览黑屏转圈，是不是必须要先全部下载回电脑本地？",
+        "a": "不一定，预览黑屏通常是你的代理规则没有包含 Runway 后端分发视频流的第三方 CDN/S3 对象存储域名，导致网页框架能开但视频字节流直连撞墙。检查客户端控制台连接日志（Connections）查看视频请求落到了哪条域名并确保其命中代理组即可直接线上预览。"
+      },
+      {
+        "q": "Runway 订阅扣费页面与登录页打不开或者转圈校验过不去怎么处理？",
+        "a": "海外视频 SaaS 平台大多挂载了 Stripe / Google reCAPTCHA 及严格的反风控人机系统。请确保浏览器关闭独立第三方冲突隐私阻断插件、禁用内置浏览器 DoH 改走客户端标准远程 DNS 解析，并使用非高频爬虫滥用的新加坡/美西纯净节点以一次性通过认证跳转。"
+      },
+      {
+        "q": "做 AI 视频剪辑每月流量开销是不是比写代码用的机场套餐高得多？",
+        "a": "是的，视频生成工作室或全职创作者每月高码率参考素材双向往返传输加上多版成品下载对比，单月代理流量极容易达到 100GB–300GB 量级。挑选方案时除了稳定带宽之外，切忌误踩隐藏 3x/5x 高倍率的大坑，选透明 1x 计费的可靠专线或大流量中转才是高性价比正解。"
+      }
+    ],
+    "conclusion": "使用 Runway 开展视频创作，重点在于保障上行上传不断流与评估充足的月度流量配额。",
+    "steps": [
+      {
+        "step": "步骤 1：上传大型参考视频前先检测本地上行空闲带宽",
+        "detail": "关闭家里的百度网盘备份同步或后台云盘推送任务，防止本地宽带上行队列饱和引发 Bufferbloat 胀包丢弃，保护 Runway 上传连接不被自家路由器先卡死。"
+      },
+      {
+        "step": "步骤 2：选用专线或大带宽稳态节点并锁定 `select` 固定线路",
+        "detail": "将 Runway 及云存储相关域名绑定至手动选定的新加坡或美国高带宽节点（避免使用频繁切 IP 的自动测速分组），确保上传会话密钥与云端拉流全过程 IP 一致。"
+      },
+      {
+        "step": "步骤 3：确认大流量配额与透明倍率核算避免中途耗尽余额",
+        "detail": "视频生成成品连续多版本预览极其耗费流量（单个高质量演示预览频繁重放就能耗费数十上百 MB），工作前务必核查自身月包流量剩余额度及节点计费倍率。"
+      }
+    ],
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Runway Help Center & Supported Media Specs",
+      "CloudFront & AWS S3 Multipart Upload Proxy Best Practices"
+    ]
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "多模态创意与音频合成",
+    "officialUrl": "https://elevenlabs.io",
+    "title": "ElevenLabs 语音合成指南：跨语种配音、声音克隆风控限制与线路适配",
+    "metaDescription": "介绍 ElevenLabs 高拟真语音合成（TTS）、跨语种视频配音（Dubbing）、账号防风控要求及稳定接入指南。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "directAnswer": "ElevenLabs 是当前语音自然度与情感表现力领先的 AI 音频平台，支持多语种文本转语音、视频一键配音与高保真声音克隆。该平台对免费试用账户和同一出口 IP 的并发注册设有较为严格的反滥用检测（经常对低信誉共享代理 IP 弹出 Unusual activity detected 提示），建议选用干净稳定的专线出口配合合规付费账户使用。",
+    "background": [
+      "在出海短视频、跨境电商产品解说及播客制作中，自然流畅的配音极大影响完播率。ElevenLabs 在多语种韵律与停顿呼吸感处理上尤为出色。",
+      "ElevenLabs 是目前国际上拟真度与多语种情感表达最为顶尖的 AI 语音合成、声音克隆与实时低延迟语音交互（Conversational AI）平台，广泛被有声读物制作者、跨境自媒体配音团队以及集成语音客服的智能 Agent 开发者所采用。",
+      "与单向吐文本的模型不同，ElevenLabs 不仅要求 Websocket 流式语音帧（Streaming Audio Chunks）以及实时语音对话双向 WebRTC 通道拥有较低的传输抖动，还在声音样本高保真上传与无损 MP3/WAV 成片拉取、以及防止并发刷额度盗号的账号级风控防御上极其敏感。"
+    ],
+    "analysis": [
+      "平台提供了 Web Studio 长文配音台与低延迟 API 接口。不过许多初次试用的用户在打开免费账户点击生成时，会遇到“Unusual activity detected. Free Tier usage disabled”提示——这并非账号密码错误，而是 ElevenLabs 检测到当前代理出口 IP 曾有大量免费号聚集滥用所致。切换到纯净度较高的商业专线出口，或者升级为正规付费订阅用户后，这类拦截通常会大幅减少。",
+      "在实际部署 ElevenLabs 工作台和接入其 API 时，技术难点主要落在「防止免费/低阶账号陷入反滥用 IP 连坐拦截」与「确保流式音频实时合成不卡顿断字」两方面。ElevenLabs 对来自同一个高共享数据中心出口 IP 下的大量新账号注册和重复试听调用极为敏锐，往往会直接在前端返回 `Unusual activity detected` 限制生成权限。因此创作者在挑选落点节点时应当避免全网热捧的少数拥堵低价共享池，改用负载更分散的节点组且保持固定区域登录。",
+      "对于在 Python / Node.js 中调用 ElevenLabs Streaming API（通过 WebSockets 进行低延迟逐字转语音边生成边播）的开发者，网络通道必须全面开启底层 TUN 或明确为 WebSocket 客户端库配置正确的代理连接器（`websockets` + HTTP CONNECT Proxy），并优先连接靠近美东/欧洲数据中心的低丢包高质量节点以平滑减少音频流微卡顿。"
+    ],
+    "useCases": [
+      "跨境电商品牌视频英文/多语种本地化配音",
+      "有声书、科普长视频与教学课件自动旁白生成",
+      "实时语音对话应用集成低延迟 TTS API"
+    ],
+    "pros": [
+      "语调、停顿与情绪拟真度极高，跨语种配音能较好保留原声色",
+      "提供精细的语速、稳定性与相似度参数调节"
+    ],
+    "cons": [
+      "对免费账户所在代理 IP 风控相当敏感，共享廉价 IP 容易被拦",
+      "长篇有声内容按字符数计费，高用量订阅价格不菲"
+    ],
+    "cautions": [
+      "严禁未经授权克隆他人真实声音用于欺诈或侵权用途，务必遵守平台声音验证与合规声明。",
+      "遇到免费层级提示 IP 异常时，更换干净节点或转为付费档即可恢复。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/ai-video-tools",
+      "/articles/ai-workflow-clean-ip-and-routing-rules"
+    ],
+    "faqs": [
+      {
+        "q": "为什么在 ElevenLabs 网页版刚注册不久点生成声音就报错 `Unusual activity detected. Free Tier usage disabled`？",
+        "a": "这是 ElevenLabs 最经典的防白嫖集群反滥用拦截机制！绝大多数时候并不是你的操作违规，而是你当前连接的这一个免费或廉价共享机场出口 IP 上短期内已有太多其他人反复注册并刷光了免费试用额度，系统直接把这整段出口 IP 列入了高风控列表。解决之道在于换用相对小众冷门地区的高质量低共享落地节点（如北美商宽或其他稳定节点），或升级使用合规认证账号配独立干净出口。"
+      },
+      {
+        "q": "点击生成配音完成进度条满格后，网页小播放器点播放却怎么也放不出声音是怎么回事？",
+        "a": "通常是代理规则只放行了网页主接口，却把 ElevenLabs 存储生成音频文件的后端对象存储域（`storage.googleapis.com` 等）分流走错了直连或者遭遇了本地浏览器扩展拦截。检查客户端规则开启通用代理集合并确认浏览器未被广告插件错误屏蔽音频媒体流即可修复。"
+      },
+      {
+        "q": "使用 ElevenLabs 语音流 WebSocket 接口必须选择支持 UDP 转发的机场吗？",
+        "a": "如果只是标准 WebSocket 音频合成（`wss://` 运行于 TCP+TLS 之上），任何正常的现代代理节点都能承载；只有当你要在后台运行其低延迟 WebRTC 对话组件或通过游戏引擎实时语音联动时，才高度依赖节点底层稳妥开通 Full-Cone / 标准 UDP 转发。"
+      },
+      {
+        "q": "多语种长配音文件导出如果中途断开会导致字数额度白扣吗？",
+        "a": "一旦云端完成音频渲染生成动作，对应字符数额度在 ElevenLabs 服务端即已经记录扣除；不过生成的作品通常会保留在后台的 History 历史记录页里！只要重新切稳一条不丢包的专线节点打开 History 列表，就能直接再次完整把刚才那份音频下载回本地而无需重复消费字符扣费。"
+      }
+    ],
+    "conclusion": "使用 ElevenLabs 时重视出口 IP 纯净度并遵守声音版权合规规范，就能充分发挥其在多语种音频制作中的高水准优势。",
+    "comparisonTable": {
+      "headers": [
+        "使用模式",
+        "主要网络协议依赖",
+        "常见卡点与异常提示",
+        "优化配置建议"
+      ],
+      "rows": [
+        [
+          "网页端声音克隆与长配音工作台",
+          "HTTPS + 大文件 WAV 上传 + 音频 CDN 下行",
+          "提示 Unusual activity detected 或合成后无法播放下载",
+          "换用低共享率纯净节点（美/日/欧），避免多人挤爆同一公网 IP"
+        ],
+        [
+          "Conversational AI 实时语音对话",
+          "WebSocket / WebRTC (UDP) 实时双向语音流",
+          "说话停顿明显延迟或中途中断识别失效",
+          "保证节点启用完整 UDP 转发并优先使用低抖动 IEPL/IPLC 专线"
+        ],
+        [
+          "开发者后端 SDK Streaming API",
+          "wss://api.elevenlabs.io 长连接流式帧推送",
+          "本地开发运行脚本报错连接超时（WebSocket 跳过系统代理）",
+          "启用桌面 TUN 模式或显式在代码传入代理连接句柄"
+        ]
+      ]
+    },
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "ElevenLabs Official Documentation: WebSockets & Streaming",
+      "WebRTC & Cloudflare Security Filtering Practices"
+    ]
+  },
+  {
+    "slug": "ai-coding-tools",
+    "name": "AI编程工具大全",
+    "category": "AI 类别专题指南",
+    "officialUrl": "https://www.cursor.com",
+    "title": "AI 编程工具选型全景指南：Cursor、GitHub Copilot、Windsurf 与终端 Agent 对比",
+    "metaDescription": "横向对比主流 AI 编程工具（Cursor、Copilot、Windsurf、v0）的工程能力、适用场景、网络 TUN 模式要求与团队隐私考量。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "现代 AI 编程工具已分化为“全库重构型 AI IDE”（如 Cursor、Windsurf）、“经典 IDE 插件型”（如 GitHub Copilot）与“快速 UI 原型型”（如 v0）三大流派。无论选择哪种工具，研发工作流都高度依赖实时代码切片传输与命令行协同，因此稳定低抖动的 IEPL/IPLC 专线结合桌面客户端「TUN 模式」是保障高效开发的统一底座。",
+    "background": [
+      "AI 辅助研发已从早期的单行代码自动补全，演进到跨十几个文件自动修改、编写单元测试并执行终端报错自愈的新阶段。",
+      "AI 编程工具生态目前已形成从桌面智能 IDE（Cursor、Windsurf、GitHub Copilot）、终端独立自主代理（Claude Code、Aider、Codex CLI）、到云端即时运行沙盒（v0、Bolt.new、Replit）的全方位矩阵。尽管界面形式各异，它们在网络基础设施上的诉求却高度一致——全部脱离了简单单网页架构，要求终端内建的多语言运行库与编辑器主进程协同跑在同一条稳定且干净的出境管道上。",
+      "普通写作者只需要浏览器顺畅即可满足使用，但工程师在本地工作站里跑 AI Coding 时，只要一遇到系统代理与 TUN 未协调好、npm/pip 环境变量遗漏或者 HTTP/2 长流式代码生成断流，就会立刻出现“能登官网看文档，回到代码编辑框就死活提示连接超时的尴尬”。"
+    ],
+    "analysis": [
+      "选型时应围绕团队现有工具链来定：如果日常以 TypeScript、Python、Go 为主且愿意迁移至 VS Code 生态，Cursor 与 Windsurf 能提供最激进的多文件协同效率；如果项目重度依赖 JetBrains IDEA/PyCharm 的重构与调试器，GitHub Copilot 插件仍是迁移阻力最低的选择；若希望快速把文字需求变成可运行的 React 页面骨架，v0 则具备极快的原型迭代速度。",
+      "建立全天候顺畅的研发级 AI Coding 网络架构，必须按照工具所在位置做好三层穿透配置。第一层覆盖 IDE 客户端与语言引擎：Electron 与 JetBrains 底座的编辑器要么靠完整开启客户端（如 Clash Verge Rev）的服务模式 **TUN 虚拟网卡** 一网打尽全机底层请求，要么在 IDE 设置中心明确写死 `http.proxy` 地址与降级关闭易触发丢帧断连的强制 HTTP/2。",
+      "第二层覆盖纯命令行自主 Coding Agent（如在 Windows PowerShell、macOS zsh 或 WSL2 Ubuntu 中直接执行的终端 CLI）。未启用全局 TUN 时，终端脚本默认压根无视桌面浏览器设置的普通代理端口！务必养成在开发外壳预设 `export HTTPS_PROXY=...` 以及为底层模型选好与主体一致的区域固定策略组的习惯；尤其当编程底层桥接的是 Anthropic Claude 或 Google Gemini 接口时，必须确保全局分流早已把香港节点严格划出，锁定使用日、新或美国优质稳态低丢包节点才能实现零中断代码自动重构。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "工具类型与代表",
+        "核心长处",
+        "网络与客户端配合重点"
+      ],
+      "rows": [
+        [
+          "AI 原生 IDE（Cursor / Windsurf）",
+          "全库索引、多文件 Agent 自动重构",
+          "需开启桌面 TUN 模式并注意 HTTP/2 兼容性"
+        ],
+        [
+          "专业 IDE 插件（GitHub Copilot）",
+          "无缝融入 JetBrains 与 VS Code",
+          "注意在 JetBrains 内核配置 Proxy 或开 TUN"
+        ],
+        [
+          "UI 原型生成（v0 by Vercel）",
+          "快速生成可预览交互前端界面",
+          "常规美西/日新稳定节点浏览器直用"
+        ]
+      ]
+    },
+    "useCases": [
+      "个人全栈快速构建 MVP 产品",
+      "工程团队加速单元测试覆盖与老旧代码重构",
+      "前后端接口联调与报错堆栈快速定位"
+    ],
+    "pros": [
+      "显著缩短样板代码、正则编写与陌生框架上手时间",
+      "多种工具可按研发环节互补组合"
+    ],
+    "cons": [
+      "过度依赖自动生成容易遗漏边界安全漏洞，仍需人工 Code Review",
+      "多数主力工具对网络连续性要求高于常规网页应用"
+    ],
+    "cautions": [
+      "所有闭源或商业工程务必配置好 `.cursorignore` 等忽略规则并启用隐私保护开关。",
+      "不要直接无审校把 AI 生成的数据库迁移或权限控制代码推向生产环境。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/cursor",
+      "/tools/ai/github-copilot",
+      "/guides/windows",
+      "/guides/macos"
+    ],
+    "faqs": [
+      {
+        "q": "初学者学编程一开始就重度依赖 AI 编程工具好吗？",
+        "a": "建议把 AI 当作“实时解释原理的导师”而不是纯粹的黑盒代写机器：让它生成后多追问“为什么这样写”和“边界条件是什么”，有助于同时提升自身工程理解能力。"
+      },
+      {
+        "q": "为什么开发机开了浏览器系统代理，但编辑器和终端里 AI 工具依然连不上？",
+        "a": "绝大多数 IDE 底层网络进程和 Terminal 终端不读取系统代理注册表，开启 Clash Verge Rev 等客户端的 TUN 虚拟网卡模式即可一次性解决。"
+      },
+      {
+        "q": "用自备 API Key 和直接买官方 Pro 会员哪个更划算？",
+        "a": "如果每天高频编写并频繁使用全库上下文检索，官方 Pro 包月通常比按官方原生 Token 单价零售便宜得多；低频偶尔调用才适合走按量 API。"
+      },
+      {
+        "q": "在 WSL2（Windows 子系统 Linux）里面安装终端 AI 编程工具（如 Claude Code / Aider），怎样无缝借用宿主机 Windows 跑着的代理节点？",
+        "a": "在现代 Windows 11 环境里有两个简洁办法：一是在 Clash Verge Rev 等客户端中直接打开「TUN 模式」，并确保未把 WSL2 虚拟子网掩码段误排除，许多新版镜像开启 `networkingMode=mirrored` 后可直通 TUN；二是在 Clash/v2rayN 图形面板里勾选允许「局域网连接（Allow LAN）」，然后在 WSL2 内部通过读取宿主机网关 IP 并给 Shell 设置对应端口的 `HTTPS_PROXY` 即可快速打通终端发包。"
+      }
+    ],
+    "conclusion": "结合自身常用 IDE 选定主力编程工具，做好 TUN 级网络分流与代码隐私隔离，即可将研发协作效率推向新台阶。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Cursor / GitHub Copilot / Claude Code CLI 网络代理配置参考文档",
+      "Microsoft WSL2 Mirrored Networking 架构文档"
+    ]
+  },
+  {
+    "slug": "ai-writing-tools",
+    "name": "AI写作工具大全",
+    "category": "AI 类别专题指南",
+    "officialUrl": "https://claude.ai",
+    "title": "AI 写作与研究辅助工具指南：长文构思、学术润色与事实核查协同工作流",
+    "metaDescription": "对比面向深度写作、文献检索与多语言润色的 AI 工具组合（Claude、ChatGPT、Perplexity、NotebookLM），提供真实可核验写作流程。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "高质量的 AI 写作绝不是“给一个关键词直接一键生成全文”，而是拆分为“Perplexity/NotebookLM 溯源检索收集一手资料 → 人工确定结构大纲 → Claude/ChatGPT 分段起草与语体校对 → 人工核对所有数据与引用出处”的协同流程。搭配稳定的美/日/新出口线路与固定策略组，可确保长会话打磨不断流。",
+    "background": [
+      "随着内容平台与搜索引擎对同质化低质 AI 水文的识别和降权越来越严格，单纯靠模板指令生成的套话文章已毫无价值，建立基于真实资料与人类主导的辅助写作流才是正解。",
+      "AI 写作与学术研究辅助工具涵盖了以深度对话长文本整理为核心的 Claude / ChatGPT、侧重论文文献实证引用的 Perplexity / Consensus / Elicit，以及内置于文档知识库的 Notion AI 等多样化产品。这类场景的核心特征并非超大带宽吞吐，而是 **长达数十分钟甚至数小时连续构思对话过程中的账户稳定性、会话零断线与地区一致性**。",
+      "许多内容创作者或论文研究生最痛苦的体验在于：好不容易贴进了几万字参考资料并铺垫了七八轮精细要求，模型正准备一口气写出几千字终稿，结果在末尾因为后台自动测速切换了一个机场节点 IP，浏览器页面突然弹出一条红色的对话过期报错或重连刷新，甚至引发风控重置登录态。"
+    ],
+    "analysis": [
+      "不同模型与工具在写作链条上各有所长：NotebookLM 极度擅长严格基于您上传的几十份 PDF 报告与原始文档总结观点，几乎不瞎编外部未提及的数据；Perplexity 适合在撰写前快速定位最新公开网页文献；Claude 在长文章结构连贯性、减少生硬翻译腔方面表现出色；ChatGPT 则在复杂表格整理和跨语种重写上非常稳健。",
+      "针对深度写作者与科研团队的网络治理准则强调「稳、静、专」三大原则。首先是 **稳重于快（低方差优选大于极限带宽峰值）**：写两万字长文总共耗费的文本字符数据传输量连几 MB 都不到，根本不需要去追逐每秒上百兆的理论极限下载速度；反而更需要挑选如 IEPL 或 IPLC 专线这类晚高峰重传率极低、能够维持长达数十分钟空闲与低速 SSE 字符推送不断流的稳健底座。",
+      "其次是 **静态区域锁死（禁止高频自动切节点）**：务必在客户端把写作、学术引用以及关联知识库软件全部放进单独定义的 `AI-Writing` 固定规则组，并锁定单一的 `select` 节点（比如固定用日本节点或固定用美国节点）；另外如果是通过团队协同访问 Notion / Google Docs，注意核对好协作文档和所挂载 AI 引擎（例如避开受限的香港节点，同时避免浏览器扩展私自开启独立加密 DNS 泄漏真实地址）即可安心专注长篇创作。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "写作环节",
+        "推荐搭配工具",
+        "核心价值"
+      ],
+      "rows": [
+        [
+          "资料检索与综述",
+          "Perplexity / Consensus / Elicit",
+          "带原始文献出处，方便回源核验"
+        ],
+        [
+          "私有文档精读归纳",
+          "NotebookLM / Gemini",
+          "百万上下文严格锚定上传素材本身"
+        ],
+        [
+          "长文起草与语言润色",
+          "Claude / ChatGPT",
+          "优化逻辑衔接、梳理提纲与降重表达"
+        ]
+      ]
+    },
+    "useCases": [
+      "行业研究报告与深度技术博客编写",
+      "英文学术论文语体润色与审稿意见回复",
+      "跨国商业方案与多语言本地化文案起草"
+    ],
+    "pros": [
+      "人机协同大幅压缩前期检索整理和机械校对耗时",
+      "依托溯源工具减少幻觉编造风险"
+    ],
+    "cons": [
+      "任何大模型直接生成的年份、统计数据与法规条文均可能存在幻觉误差，必须人工核实"
+    ],
+    "cautions": [
+      "永远不要让 AI 在没有原始数据源的情况下直接编造“实测数字”或“机构引用”。",
+      "在 Claude 与 ChatGPT 长对话写作时固定使用同一开放区域干净节点，防止会话中途掉线。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/claude",
+      "/tools/ai/perplexity",
+      "/tools/ai/gemini"
+    ],
+    "faqs": [
+      {
+        "q": "怎么让 AI 写出来的中文没有那种很明显的“总而言之/不仅如此”机器腔？",
+        "a": "在提示词里明确给出具体的目标读者、行文语气规范、禁用词汇清单，并提供一段您自己写的真实样文作为风格参考（Few-shot），同时采用分章节逐步讨论而非一次性要求生成几千字。"
+      },
+      {
+        "q": "用 AI 润色学术论文会被判定学术不端吗？",
+        "a": "各大国际期刊目前大多允许在披露前提下使用工具进行单纯的语法纠错与可读性润色，但严禁伪造实验数据、代写核心研究结论，投稿前务必逐一查阅目标期刊的最新 AI 使用披露政策。"
+      },
+      {
+        "q": "如何避免上传几十页文档总结时网页掉线白费流量？",
+        "a": "保持客户端为规则分流模式并选中延迟波动较小的 IEPL/IPLC 专线节点，尽量选用稳定支持长上下文的桌面浏览器版本操作。"
+      },
+      {
+        "q": "长文档写作和学术文献检索一个月大概需要多少机场流量？选 8 元起步的入门专线套餐够用吗？",
+        "a": "纯文本与文献 PDF 检索写作对流量的绝对消耗非常小——哪怕每天连续工作 8 小时，一个月的纯交互流量通常也仅在 5GB–25GB 之间（除非频繁同时在线预览大量高清音视频素材）。因此对于纯写作、代码研发和文献查阅者而言，重点考察的不是买多大流量的低价大盘，而是挑一家采用低丢包 IEPL/IPLC 架构、价格在 8–20 元区间且能稳定不频繁跳 IP 触发风控的月付套餐。"
+      }
+    ],
+    "conclusion": "将检索溯源、私有文档归纳与文字润色拆交给最擅长的工具，由人类把握事实底线与观点深度，才是真正高效的 AI 写作方式。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Notion AI / Consensus / Perplexity 网络访问与安全区兼容性参考",
+      "长连接 SSE 流式生成断流常见原因排查报告"
+    ]
+  },
+  {
+    "slug": "ai-image-tools",
+    "name": "AI图片工具大全",
+    "category": "AI 类别专题指南",
+    "officialUrl": "https://www.midjourney.com",
+    "title": "AI 图片生成与设计工具指南：Midjourney、Flux、Ideogram 及工作流选择",
+    "metaDescription": "梳理主流 AI 图像生成工具在审美表现、文字渲染准确率、局部修图与网络图床加载方面的各自特点与适用场景。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "directAnswer": "目前主流 AI 图像工具按特长可分为三大方向：追求整体摄影质感与艺术构图首选 Midjourney；需要精准在海报或 Logo 中渲染英文文字与版式可选 Ideogram 或内置图像能力的 GPT/Gemini；追求完全可私有化控制人物姿势（ControlNet）与商业局部精修则适合基于开源 Flux 模型的工作流。在线云端工具使用重点在于保障高清预览图加载带宽。",
+    "background": [
+      "设计师、自媒体与跨境电商运营在挑选视觉工具时，常因选错工具方向而在提示词上反复浪费大量时间。",
+      "AI 图像生成与视觉设计阵营目前形成了由 Midjourney（工作台与 Discord 生态）、OpenAI DALL-E / GPT-4o 图像接口、Adobe Firefly、Flux 在线托管平台（Replicate / Fal / Hugging Face Spaces）以及云端开源工作流 ComfyUI 托管节点构成的立体网络矩阵。",
+      "相比于全文字对话，图像类 AI 工具的典型特征是“频繁切换多子域、高并发前端缩略图网格加载、以及大型底图参考上传与无损大图拉回”。如果分流规则书写粗糙或某处静态图床域名漏掉，用户经常面临控制台网页框架打开得飞快、右侧图片预览框却全是一片破碎图标的尴尬。"
+    ],
+    "analysis": [
+      "在线服务省去了本地购置高显存显卡的硬件门槛：Midjourney 网页版适合快速产出高质量风格一致的氛围插画；Ideogram 显著改善了过去生图模型字母拼写乱码的顽疾；而如果工作涉及严格的品牌 VI 配色与产品主体替换，可借助支持局部重绘（Inpainting）或结合开源生态节点搭建固定流，配合充足流量的专线保持高清成片高速回传。",
+      "配置高可用 AI 视觉设计网络环境的核心动作是「补全生态全量 CDN 规则并适当关注套餐单位流量单价」。在开源模型云端运行平台（如 Hugging Face、Civitai、Replicate、Fal.ai）进行抽卡或下载几个 GB 的大模型 LoRA/Checkpoint 权重文件时，流量不仅从主站走，还会被重定向至亚马逊 S3、Cloudflare R2 或各类高速对象存储桶，此时若规则里缺少完善覆盖且没有分辨清楚节点的流量计费倍率，不仅容易下载速度骤降，更可能在几个小时内悄无声息把百兆流量包烧空。",
+      "对于设计工作室和独立插画师，日常推荐采用「常规高纯净 AI 策略组（如日/新/美稳定节点处理提示词交互与平台登录）+ 透明 1x 倍率大带宽节点承载大模型与海量高清图片素材下载」的组合思路；这样既能在工作台稳稳出图不触发风控，又能大大摊薄高频传输视觉工程文件的综合月费成本。"
+    ],
+    "useCases": [
+      "文章配图、概念海报与品牌视觉灵感初稿",
+      "跨境电商商品背景替换与生活场景合成",
+      "游戏美术与 UI 界面图标概念探索"
+    ],
+    "pros": [
+      "极大降低早期创意草图沟通成本",
+      "网页端云渲染免除本地高昂 GPU 硬件投资"
+    ],
+    "cons": [
+      "云端在线平台通常采用订阅或按点数计费，海量抽卡成本需控制",
+      "商业版权归属与特定人物肖像权在不同平台条款各异"
+    ],
+    "cautions": [
+      "商用交付前务必核查所用平台对应付费层级的使用许可协议。",
+      "高频预览大量无压缩大图时注意监控自身机场套餐流量剩余情况。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/midjourney",
+      "/tools/ai/ai-video-tools",
+      "/price-watch"
+    ],
+    "faqs": [
+      {
+        "q": "浏览 Hugging Face 或 Civitai 下载模型权重时为什么速度特别慢，有时甚至连网页上的图片缩略图也出不来？",
+        "a": "因为模型库平台把静态大权重文件和海量样例图片全部托管在独立的 LFS（大文件存储）CDN 子域或 R2 对象存储上（例如 `cdn-lfs.huggingface.co` 等）。如果旧版规则清单未能覆盖这批下载专线域名，就会导致主页通畅但一下载大文件就滑回国内直连极度卡顿甚至断连。更新最新完整 Rule-Set 规则或暂时对需要下载的任务切至全代理配合 1x 低倍率节点测试即可满速拉取。"
+      },
+      {
+        "q": "使用 ChatGPT 内部图像生成功能时为什么有时候聊天字正常出、生成的图却只显示一个报错占位符？",
+        "a": "这是因为生成图像后的展示地址往往指向 `oaiusercontent.com` 或 `files.oaiusercontent.com` 等独立媒体文件托管子域。检查客户端的策略规则确保 `geosite:openai` 为最新完整版，把这批图片静态存储域名全部收束到同主站一致的落地节点出口即可顺利加载并导出高清成图。"
+      },
+      {
+        "q": "视觉设计师日常频繁使用在线出图与大素材下载，怎么挑选既不超预算又够稳的机场？",
+        "a": "切忌被某些“超低价 1TB 但主力节点实为 3x–5x 倍率”的套餐文字游戏迷惑。设计师人群更应当在预算 10–25 元月付带挑选清晰标注 1x 透明倍率的 IEPL 或高冗余 BGP 机场（如先从 8–15 元月付验证当地实际带宽与夜晚缓冲表现起步），同时利用本地规则把国内电商图库直接走直连节省境外配额。"
+      },
+      {
+        "q": "Adobe 系列海外软件内置 AI 填充（Generative Fill）功能提示未获得许可或连不上服务器怎么查？",
+        "a": "除了账号订阅区本身的支持边界外，Adobe 桌面组件非常看重底层全局出口与本土区域校验是否匹配。在未开 TUN 仅挂普通浏览器代理时，Photoshop 独立进程不会理会浏览器代理规则直接暴露本地 IP 被当场拦截；必须先确定合规区域（非受限地区）并将电脑代理切换为 TUN 全局规则接管模式后重新启动软件验证。"
+      }
+    ],
+    "conclusion": "按“氛围审美、文字排版、可控精修”三大核心诉求精准选择图像工具，并配合稳定高速的网络传输通道，就能大幅提升视觉产出效率。",
+    "comparisonTable": {
+      "headers": [
+        "AI 图像生态平台",
+        "主力网络传输特征",
+        "容易遗漏的关联域名/端口",
+        "推荐机场与配置策略"
+      ],
+      "rows": [
+        [
+          "Midjourney Web / Discord",
+          "WebSocket 消息流 + 图片 CDN 并发拉取",
+          "cdn.discordapp.com / media.discordapp.net",
+          "启用完整 Rule-Set 规则或开 TUN；注意月度大图配额"
+        ],
+        [
+          "Flux / Hugging Face / Replicate",
+          "大容量权重传输与高频云容器 WebSockets",
+          "cdn-lfs.huggingface.co / replicate.delivery",
+          "优先选用严格 1x 计费透明节点进行大图与权重拉取"
+        ],
+        [
+          "Adobe Firefly / Canva AI",
+          "区域账户版权校验 + 高清素材库交互",
+          "adobe.io / typekit.net 与第三方认证域",
+          "保持地区落地节点与账号注册属地尽量一致，禁用 DNS 泄漏"
+        ]
+      ]
+    },
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Hugging Face Hub & LFS CDN Architecture Notes",
+      "Cloudflare R2 & Midjourney CDN 分流实践参考"
+    ]
+  },
+  {
+    "slug": "ai-video-tools",
+    "name": "AI视频工具大全",
+    "category": "AI 类别专题指南",
+    "officialUrl": "https://runwayml.com",
+    "title": "AI 视频生成与配音工作流指南：Runway、Sora/Veo 与 ElevenLabs 协同实践",
+    "metaDescription": "汇总当前主流 AI 视频生成、分镜动效控制与多语种配音工具，解析创作者面临的算力积分成本与大流量上传网络要求。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "成熟的 AI 短片与产品演示制作通常由三步串联完成：先用图像工具锁定高质量首帧定妆底图，再交由 Runway 等专业视频生成平台执行运镜动效，最后通过 ElevenLabs 合成自然旁白并做剪辑合成。全流程需要重点关注两个现实限制：一是视频平台较高的积分消费成本，二是大体积音视频上传下载对上行带宽及套餐月流量的消耗。",
+    "background": [
+      "随着图生视频物理规律模拟能力大幅进步，越来越多创意团队开始用 AI 视频承担早期动态分镜、概念广告片与社媒短素材制作。",
+      "AI 视频制作浪潮正在推动 Runway、OpenAI Sora、Pika、Luma Dream Machine 与 Kling 海外版本成为影视预演、广告分镜和短视频自媒体团队的新引擎。在所有类型生成式 AI 中，AI 视频对网络通信基础设施构成的挑战最为立体：从本地高码率参考底片和音频的长时间稳定上行，到排队渲染期间维持 Web 状态同步，再到多版本高清 MP4 成片下载及跨端分享回看，每一步都直接考验通道总吞吐量和连续不丢包能力。",
+      "一旦节点线路质量不过关，视频工作流中的失败代价远高于纯文本重试——耗时十几分钟上传完参考剪辑素材后中途连接重置、或者多段分镜回放缓冲卡顿严重拖慢创作节奏，往往会让创作者产生极大的工具焦虑。"
+    ],
+    "analysis": [
+      "直接纯靠文字“盲抽”长视频往往可控性差且极度浪费积分；行业公认更省钱的做法是“图生视频（Image-to-Video）”——先花极低成本把构图、光影和人物外观在图片阶段固定下来，再导入 Runway 或类似视频引擎赋予精确的推拉摇移运镜。在网络层，上传多组高清素材及同步下载成片对上行丢包率十分敏感，建议优先在稳定的 IEPL/IPLC 专线下开展素材传输。",
+      "为 AI 视频创作配齐达标网络环境的核心在于「上行链路保障 + 高容量透明 1x 套餐匹配 + 稳定不变更节点的全周期会话」。由于国内家庭宽带上下行严重不对称（上行通道本就狭窄），哪怕只跑视频素材上传，只要中间链路在晚高峰混用拥堵民用公网产生了高重传和缓冲膨胀，上传进度就会跌停报错；因此对于有稳定视频制作需求的创作者，非常推荐投资具备良好跨境上行韧性的 IEPL/IPLC 专线服务，同时配合关闭家里其它终端的网盘后台推送以保护局域网出网队列。",
+      "成本计算层面同样值得仔细精算：单是反复观看和下载几百条 1080p 生成样本视频，每个月的总数据吞吐量便动辄以百 GB 计算。选择方案时一定要对照 「套餐价格对比」 与高倍率风险排查准则，确认自己使用的美西/新加坡高速大带宽节点遵循合理透明的倍率规范后再配置长期主力订阅，以免算力积分还没花完，流量月包却提前告罄。"
+    ],
+    "comparisonTable": {
+      "headers": [
+        "制作环节",
+        "核心建议方案",
+        "成本与网络关注点"
+      ],
+      "rows": [
+        [
+          "首帧视觉定型",
+          "Midjourney 等文生图固定角色与色调",
+          "避免在视频阶段盲目文生抽卡浪费点数"
+        ],
+        [
+          "镜头动态生成",
+          "Runway 图生视频与运镜参数控制",
+          "上行带宽稳定，注意月套餐流量余额"
+        ],
+        [
+          "多语种配音与口型",
+          "ElevenLabs 等语音合成工具",
+          "需要干净的专线出口 IP 防免费风控"
+        ]
+      ]
+    },
+    "useCases": [
+      "独立创意短片、音乐 MV 概念画面制作",
+      "跨境电商品牌动态产品展示短视频",
+      "科普讲解类视频快速制作配音与过渡动画"
+    ],
+    "pros": [
+      "无需实拍场地、灯光与剧组即可实现高视觉冲击动态分镜",
+      "大幅缩短概念短片前期打样时间"
+    ],
+    "cons": [
+      "长镜头连续物理交互和极细微手指/文字变化依然偶有穿帮",
+      "订阅与积分成本及流量消耗均显著高于纯文字/图片工具"
+    ],
+    "cautions": [
+      "若机场月度基础套餐流量较小（如百 GB 以内），批量下载原片时请留意后台余量避免月初断流。",
+      "务必确认所生成音视频素材的商业使用授权范围及声音肖像合规。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/runway",
+      "/tools/ai/elevenlabs",
+      "/tools/ai/midjourney"
+    ],
+    "faqs": [
+      {
+        "q": "为什么直接用文生视频经常出现画面变形，换图生视频就好很多？",
+        "a": "文生视频同时要猜测构图、主体造型和运动轨迹三个变量，不确定性极高；而图生视频把静态视觉特征先锁定住了，模型只需专注计算合理帧间运动，成功率显著提升。"
+      },
+      {
+        "q": "生成 AI 视频最费钱还是最费流量？",
+        "a": "通常平台自身的渲染积分订阅费用占比最高，但高频上传高清参考工程与导出无损成片单月也可能消耗几十 GB 跨境流量，两者都需要提前规划。"
+      },
+      {
+        "q": "客户端分流模式下，使用国内剪映等本地剪辑软件会受影响吗？",
+        "a": "只要客户端保持 Rule 规则模式，国内剪辑软件素材库与本地云端全部直连走本地宽带，完全不受海外代理影响。"
+      },
+      {
+        "q": "用浏览器同时跑多个 AI 视频生成标签页导出成片时，为什么后面几个下载会频繁中断报 Failed - Network error？",
+        "a": "多路高清大文件并发下载加上高重传如果超出了本地网卡单连接上限或机场网关单用户并发风控阈值，网关可能会触发限速甚至强行重置后续连接。建议视频成片不要一口气开五六个标签同点全速下载，排队依次顺序下载，并首选支持大包传输稳妥、不严苛限制并发线程的专线与现代 VLESS 协议节点。"
+      }
+    ],
+    "conclusion": "坚持“以图控帧 + 专业视频引擎运镜 + AI 配音合流”的工业化步骤，并匹配高上行稳定度的专线环境，能够有效降低视频生成的试错成本。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "Sora / Runway / Luma 官方帮助文档网络要求汇总",
+      "大文件视频流传输带宽与丢包影响工程分析"
+    ]
+  },
+  {
+    "slug": "ai-automation-tools",
+    "name": "AI自动化工具大全",
+    "category": "AI 类别专题指南",
+    "officialUrl": "https://n8n.io",
+    "title": "AI 自动化工作流工具指南：n8n、Zapier 与 Webhook 集成的网络架构注意",
+    "metaDescription": "介绍将大模型 API、邮件、表格与开发仓库串联的自动化编排工具（n8n / Zapier），详解自托管环境代理配置与密钥安全原则。",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 5,
+    "directAnswer": "AI 自动化工具（以开源可自托管的 n8n 与云端 SaaS 平台 Zapier/Make 为代表）能够把大模型 API、RSS 订阅、Notion、Slack 与邮箱无代码串联起来，实现定时信息汇总、工单自动分类与数据同步。使用中若涉及本地/内网服务器自托管 n8n 并对外请求海外模型 API，需要为 Docker 容器或宿主机合理配置代理环境变量与超时重试机制。",
+    "background": [
+      "单次在网页里手动复制粘贴提问只是“点状提效”；把触发器、模型提取结构化 JSON 与后续自动入库串联起来，才能真正释放 7×24 小时自动运行生产力。",
+      "AI 自动化工作流引擎（如 n8n、Dify、Zapier、Make.com 以及各种本地运行的开源 Multi-Agent 自动化框架）与交互式问答有着本质区别——它们本质上是“无人工实时值守、全天候 7×24 小时在桌面/Docker 容器/本地服务器后台定时触发执行的自动化任务管线”。例如每天清晨自动抓取海外 RSS 论文汇总、调用 Claude/OpenAI 接口做结构化归档、再推送进 Notion 数据库与通讯软件。",
+      "如果普通人工交互碰到节点偶尔断线十秒只需自己点一下刷新重新发问即可；但在没人盯着看的深夜后台运行定时自动化管道时，哪怕一次长达三秒的连接复位或者某个容器环境忘配 `HTTPS_PROXY` 导致 API 超时，一整条流水线作业就会静默报错挂掉。"
+    ],
+    "analysis": [
+      "选型上，Zapier 与 Make 完全托管在海外云端，上手极快且无需操心 Webhook 外部公网可达性，适合轻量非涉密日常办公；而 n8n 支持开源自托管（Self-hosted）且原生内置完备的 AI Agent 节点与自定义 JavaScript/Python 代码块，非常受工程师与重视数据主权的团队欢迎。若将 n8n 部署在境内或内网工作站上调用 OpenAI/Anthropic API，需参照本所 Linux/Docker 指南为容器注入 `HTTP_PROXY`/`HTTPS_PROXY`。",
+      "搭建长期稳健不趴窝的自动化网络底座必须抓好「守护进程级代理注入」与「多节点冗余容灾回退」两点。如果是本机运行 Docker 版 Dify / n8n，最规范的做法绝不是靠人工每隔两小时手动换节点，而是把轻量级核心（如 Mihomo 或 sing-box）交由操作系统的 `systemd` 服务稳稳挂在后台，设置好 `Mixed Port` 并直接通过宿主机网络或容器环境变量让工作流容器直接连通稳定端口，并严格排查 `NO_PROXY` 白名单，防止工作流内部容器之间互通检查请求也绕了外网一圈陷入死锁。",
+      "而在策略组配置上，针对 `AI-Automation` 组与普通人工交互稍微有所区别：如果你对 IP 变化引发的 API key 风控非常敏感（如直接连 Claude/OpenAI 计费接口），依然应当锁定单一稳态固定区域的主力专线；但若工作流主要是拉取多种开放海外新闻接口和公共 Webhook 数据，不妨利用 Mihomo 的 `fallback`（故障自动转移）策略组配置同国家的两到三条高可用备用节点，做到一旦主力节点遇维护停摆即可在设定健康检测阈值后无缝切往同区备胎继续跑通任务。"
+    ],
+    "steps": [
+      {
+        "step": "1. 明确数据流边界选择托管或自部署",
+        "detail": "轻度跨 SaaS 联动选 Zapier/Make；涉及内网数据库或希望控成本高并发运行选 n8n 自托管。"
+      },
+      {
+        "step": "2. 配置自动化节点的大模型凭据",
+        "detail": "在凭据中心妥善存入独立限额 API Key，配合 Structured Output Parser 规范大模型输出。"
+      },
+      {
+        "step": "3. 为本地部署容器打通稳定模型出口",
+        "detail": "如部署在本地开发机，按 Linux 教程配置 Docker 代理环境变量或接入宿主机稳定专线出口。"
+      },
+      {
+        "step": "4. 设置 Error Workflow 异常处理",
+        "detail": "为关键自动化链路配置失败告警与指数重试，避免外部 API 偶发波动导致任务静默丢失。"
+      }
+    ],
+    "useCases": [
+      "每日行业资讯与 RSS 自动抓取、摘要翻译并推送至办公群",
+      "客服表单内容自动提取结构化字段并写入数据库",
+      "定时巡检监控日志由大模型初步归因分析"
+    ],
+    "pros": [
+      "把重复的跨系统复制粘贴操作彻底自动化",
+      "n8n 可视化画布与代码节点结合，兼具灵活度与可维护性"
+    ],
+    "cons": [
+      "外部接口变更、Webhook 签名失效或 API 限流时需要有人维护监控",
+      "自动化循环死锁如无消费限制可能快速耗光 API 余额"
+    ],
+    "cautions": [
+      "所有自动化工作流上线前务必设置执行次数上限与单月 API 预算上限，严防逻辑死循环刷爆账单。",
+      "切勿把未加密的内网 Webhook 暴露在无鉴权公网上。"
+    ],
+    "relatedRoutes": [
+      "/tools/ai-directory",
+      "/tools/ai/openai-api",
+      "/articles/guide-linux-routing-dns-troubleshooting"
+    ],
+    "faqs": [
+      {
+        "q": "不会写代码的普通人，先学 Zapier 还是先学 n8n？",
+        "a": "如果不希望接触服务器安装与 Docker 网络配置，先从云端托管的 Zapier 或 Make 上手最快；如果您具备基础命令行经验且希望长期免去按执行步骤高额付费，n8n 性价比和自由度高得多。"
+      },
+      {
+        "q": "本地 Docker 跑的 n8n 为什么调不到外部 OpenAI 接口，即使宿主机开了代理？",
+        "a": "容器默认有自己的网络命名空间，不会继承宿主机桌面软件的系统代理。需要按本所 Linux 教程在容器环境变量中指向宿主机网关或开启宿主机 TUN 路由。"
+      },
+      {
+        "q": "在工作流里直接把大模型输出写入生产数据库安全吗？",
+        "a": "不建议直接执行无校验的写操作。应当先通过严格的 Schema 类型校验与人工审批节点（Human-in-the-loop）把关关键写入动作。"
+      },
+      {
+        "q": "用 Docker 部署本地 n8n 或 Dify 调用海外模型 API 时，在容器里填 127.0.0.1:7890 为什么永远报 Connection Refused？",
+        "a": "这是容器网络隔离新手的高频经典误区！在默认桥接（bridge）容器内部，`127.0.0.1` 指的是“容器它自己”，而不是宿主机上正在监听 7890 端口的 Clash/Mihomo 代理进程！正确做法是先在宿主机代理配置里开启「允许局域网接入（Allow LAN）」，随后在 Docker Compose 环境变量里把代理目标地址写成宿主机的网桥网关 IP（Linux 常见为 `http://172.17.0.1:7890` 或使用 `host.docker.internal:7890` 配合 `extra_hosts` 映射）。"
+      }
+    ],
+    "conclusion": "结合工作流编排工具与稳定的模型接口路由，个人与小团队也能构建起全天候自动运转的数字助理管线。",
+    "updatedAt": "2026-12-18",
+    "author": "全球机场研究所 · AI 网络应用组",
+    "sources": [
+      "n8n & Dify Official Self-Hosting Proxy & Docker Network Docs",
+      "Mihomo Mixed Port & Allow LAN 安全防火墙配置参考"
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "tier1Core": [
+    { "keyword": "机场推荐", "targetUrl": "/topics/recommendations", "intent": "综合场景机场推荐总览" },
+    { "keyword": "机场排行", "targetUrl": "/topics/rankings", "intent": "公开维度量化对比排行" },
+    { "keyword": "机场排名", "targetUrl": "/topics/rankings", "intent": "量化比较排序矩阵" },
+    { "keyword": "机场排行榜", "targetUrl": "/topics/rankings", "intent": "年度独立比较榜单" },
+    { "keyword": "机场评测", "targetUrl": "/reviews", "intent": "23家服务独立建档评测汇总" },
+    { "keyword": "机场导航", "targetUrl": "/database", "intent": "23家品牌档案与数据库导航" },
+    { "keyword": "机场代理", "targetUrl": "/docs/network-knowledge", "intent": "代理原理与基础网络知识文档" },
+    { "keyword": "机场指南", "targetUrl": "/usage-guides", "intent": "订阅获取到分流落地标准指南" },
+    { "keyword": "机场大全", "targetUrl": "/brands", "intent": "23家品牌档案大全" },
+    { "keyword": "稳定机场", "targetUrl": "/lab/stability", "intent": "晚高峰稳定性与丢包分析" },
+    { "keyword": "靠谱机场", "targetUrl": "/decision-center", "intent": "按核验边界与需求匹配方案" },
+    { "keyword": "好用的机场", "targetUrl": "/recommended-archives", "intent": "分场景好用档案索引" },
+    { "keyword": "性价比机场", "targetUrl": "/topics/budget", "intent": "8-20元高性价比机场专题" },
+    { "keyword": "机场价格", "targetUrl": "/price-watch", "intent": "23家起步价格与周期梯度观察" },
+    { "keyword": "梯子推荐", "targetUrl": "/topics/recommendations", "intent": "按设备与场景选择跨境服务" },
+    { "keyword": "科学上网", "targetUrl": "/guides/windows", "intent": "合规网络访问与客户端配置教程" }
+  ],
+  "tier2Commercial": [
+    { "keyword": "便宜机场", "targetUrl": "/topics/budget", "intent": "8-20元主流便宜机场分析" },
+    { "keyword": "一元机场", "targetUrl": "/topics/one-yuan", "intent": "一元机场成本结构与适用边界" },
+    { "keyword": "一分机场", "targetUrl": "/topics/one-cent", "intent": "一分钱试用机制与风险识别" },
+    { "keyword": "低价机场", "targetUrl": "/articles/budget-airport-8-to-20-cny-buying-guide", "intent": "低价与入门区间选购策略" },
+    { "keyword": "老牌机场", "targetUrl": "/brands", "intent": "长期建档观察品牌档案库" },
+    { "keyword": "高速机场", "targetUrl": "/lab/latency-analysis", "intent": "RTT与首包延迟技术实测方法" },
+    { "keyword": "专线机场", "targetUrl": "/lab/iepl", "intent": "IEPL与IPLC专线架构技术解析" },
+    { "keyword": "低延迟机场", "targetUrl": "/lab/latency-analysis", "intent": "物理延迟构成与低抖动原理" },
+    { "keyword": "大流量机场", "targetUrl": "/articles/how-to-avoid-fake-1x-and-multiplier-traps", "intent": "流量倍率与虚标识别" },
+    { "keyword": "月付机场", "targetUrl": "/price-watch", "intent": "按月付起步低试错价格对比" },
+    { "keyword": "季付机场", "targetUrl": "/topics/plan-comparison", "intent": "季度周期套餐与折扣对比" },
+    { "keyword": "年付机场", "targetUrl": "/topics/plan-comparison", "intent": "长周期套餐风险评估与比较" },
+    { "keyword": "不限时机场", "targetUrl": "/articles/2027-budget-proxy-plan-comparison-and-multipliers", "intent": "按量不清零计费机制解析" },
+    { "keyword": "永久流量套餐", "targetUrl": "/articles/2027-cross-border-proxy-architecture-outlook", "intent": "按量弹性套餐演进观察" },
+    { "keyword": "备用机场", "targetUrl": "/articles/one-yuan-vs-eight-yuan-iepl-practical-comparison", "intent": "备用节点稳定性与成本平衡" },
+    { "keyword": "免费机场", "targetUrl": "/topics/free", "intent": "免费节点来源核实与隐私风险" },
+    { "keyword": "免费梯子", "targetUrl": "/articles/how-to-verify-legitimate-free-trial-vs-public-nodes", "intent": "正规试用与公开节点风险辨别" },
+    { "keyword": "机场优惠码", "targetUrl": "/deals-archive", "intent": "23家已核验参考优惠码档案" },
+    { "keyword": "机场套餐推荐", "targetUrl": "/decision-center", "intent": "按月预算与线路匹配套餐" },
+    { "keyword": "机场价格对比", "targetUrl": "/price-watch", "intent": "全站23家价格梯度横向矩阵" },
+    { "keyword": "机场性价比排行", "targetUrl": "/topics/rankings", "intent": "多维权重独立对比排行" }
+  ],
+  "tier3BrandSuffixes": [
+    "机场评测", "官网", "官网入口", "购买入口", "套餐价格", "优惠码", "折扣活动",
+    "线路类型", "节点分布", "测速报告", "客户端", "Clash兼容性", "AI支持",
+    "流媒体解锁", "优缺点", "使用体验", "退款政策", "运营状态", "风险提示",
+    "同类品牌对比", "替代方案"
+  ],
+  "annual2027": [
+    { "keyword": "2027机场推荐", "targetUrl": "/topics/2027-outlook", "intent": "2027年度机场观察与推荐趋势" },
+    { "keyword": "2027机场排行", "targetUrl": "/topics/rankings", "intent": "面向2027观测周期的对比榜单" },
+    { "keyword": "2027机场排名", "targetUrl": "/topics/rankings", "intent": "跨年度参数对比矩阵" },
+    { "keyword": "2027机场评测", "targetUrl": "/reviews", "intent": "23家品牌跨年度档案核验" },
+    { "keyword": "2027便宜机场", "targetUrl": "/articles/2027-budget-proxy-plan-comparison-and-multipliers", "intent": "2027低价与高性价比套餐分析" },
+    { "keyword": "2027专线机场", "targetUrl": "/articles/tech-iepl-vs-iplc-differences", "intent": "2027专线技术演进与对比" },
+    { "keyword": "2027机场套餐对比", "targetUrl": "/topics/plan-comparison", "intent": "2027周期套餐对比表" },
+    { "keyword": "2027机场选购指南", "targetUrl": "/articles/2027-cross-border-proxy-architecture-outlook", "intent": "2027协议收敛与选购决策指南" }
+  ],
+  "networkToolsCluster": {
+    "tier1": [
+      { "keyword": "IP纯净度检测", "targetUrl": "/tools/network/scamalytics", "intent": "出口IP风控与共享滥用检测" },
+      { "keyword": "IP归属查询", "targetUrl": "/tools/network/ipinfo", "intent": "出口IP地理位置与ASN网络性质识别" },
+      { "keyword": "DNS泄漏检测", "targetUrl": "/tools/network/browserleaks", "intent": "验证浏览器DNS解析与WebRTC隔离状态" },
+      { "keyword": "网络测速", "targetUrl": "/tools/network/speedtest-ookla", "intent": "多线程与单线程跨境带宽吞吐测试" },
+      { "keyword": "网络诊断", "targetUrl": "/tools/network-utilities", "intent": "跨境线路延迟、路由与分流全链路诊断" },
+      { "keyword": "网络工具大全", "targetUrl": "/tools/network-utilities", "intent": "14款网络排查工具与内核规则参考索引" }
+    ],
+    "tier2": [
+      { "keyword": "IP地址查询", "targetUrl": "/tools/network/ipinfo", "intent": "核对出口IPv4/IPv6地址与机房所在城市" },
+      { "keyword": "ASN查询", "targetUrl": "/tools/network/bgp-he-net", "intent": "分析自治系统上游运营商与IX交换中心" },
+      { "keyword": "IP风险评分", "targetUrl": "/tools/network/scamalytics", "intent": "评估0-100欺诈风险分值及高危触发概率" },
+      { "keyword": "DNS解析检测", "targetUrl": "/tools/network/dnsleaktest", "intent": "通过6轮并发探测识别竞速DNS泄漏" },
+      { "keyword": "WebRTC泄漏检测", "targetUrl": "/tools/network/browserleaks", "intent": "检查STUN/ICE候选地址是否暴露本地公网IP" },
+      { "keyword": "IPv6检测", "targetUrl": "/tools/network/ipv6-test", "intent": "验证IPv4/IPv6双栈优先级与旁路绕行隐患" },
+      { "keyword": "网络延迟测试", "targetUrl": "/tools/network/ping-pe", "intent": "多节点TCPing与跨区RTT往返延时测定" },
+      { "keyword": "路由追踪", "targetUrl": "/tools/network/nexttrace", "intent": "CLI可视化定位CN2 GIA、9929与绕行跳点" },
+      { "keyword": "丢包率测试", "targetUrl": "/tools/network/cloudflare-speed-test", "intent": "测量边缘P90抖动、负载延迟与丢包百分比" },
+      { "keyword": "网络吞吐量测试", "targetUrl": "/tools/network/speedtest-ookla", "intent": "测量单连接与并发TCP下行上行真实吞吐" }
+    ],
+    "tier3Suffixes": ["使用教程", "检测方法", "结果怎么看", "异常排查", "适用场景"],
+    "articleMappings": [
+      { "slug": "ipinfo", "url": "/tools/network/ipinfo", "primaryKeyword": "IP归属查询", "secondaryKeywords": ["IP地址查询", "ASN查询", "IPinfo.io使用教程", "IPinfo.io结果怎么看"], "searchIntent": "查询代理出口IP地理位置、ASN编号与Hosting/ISP网络属性" },
+      { "slug": "scamalytics", "url": "/tools/network/scamalytics", "primaryKeyword": "IP纯净度检测", "secondaryKeywords": ["IP风险评分", "Scamalytics使用教程", "Scamalytics结果怎么看", "Scamalytics异常排查"], "searchIntent": "评估出口IP欺诈风险分值、匿名特征及账号风控预检边界" },
+      { "slug": "bgp-he-net", "url": "/tools/network/bgp-he-net", "primaryKeyword": "ASN查询", "secondaryKeywords": ["BGP.HE.NET使用教程", "BGP.HE.NET检测方法", "BGP.HE.NET适用场景", "自治系统路由排查"], "searchIntent": "溯源落地机房自治系统上游Transit、IX互联与前缀通告关系" },
+      { "slug": "ping0", "url": "/tools/network/ping0", "primaryKeyword": "Ping0.cc使用教程", "secondaryKeywords": ["IP纯净度检测", "Ping0.cc结果怎么看", "Ping0.cc异常排查", "原生IP与广播IP区分"], "searchIntent": "利用中文聚合面板初步区分原生/广播倾向与机房风控等级" },
+      { "slug": "browserleaks", "url": "/tools/network/browserleaks", "primaryKeyword": "DNS泄漏检测", "secondaryKeywords": ["WebRTC泄漏检测", "BrowserLeaks使用教程", "BrowserLeaks异常排查", "浏览器防泄漏检测方法"], "searchIntent": "同步检测浏览器DNS递归出口与WebRTC真实IP地址暴露" },
+      { "slug": "dnsleaktest", "url": "/tools/network/dnsleaktest", "primaryKeyword": "DNS解析检测", "secondaryKeywords": ["DNS泄漏检测", "DNSLeakTest使用教程", "DNSLeakTest检测方法", "DNSLeakTest结果怎么看"], "searchIntent": "执行Extended Test多轮并发捕获间隙性DNS竞速回退泄漏" },
+      { "slug": "ipv6-test", "url": "/tools/network/ipv6-test", "primaryKeyword": "IPv6检测", "secondaryKeywords": ["IPv6-Test使用教程", "IPv6-Test异常排查", "IPv6-Test适用场景", "双栈连通优先级检测"], "searchIntent": "核查IPv4/IPv6双栈连通优先级及原生IPv6旁路直连风险" },
+      { "slug": "speedtest-ookla", "url": "/tools/network/speedtest-ookla", "primaryKeyword": "网络吞吐量测试", "secondaryKeywords": ["网络测速", "Speedtest by Ookla使用教程", "Speedtest检测方法", "Speedtest结果怎么看"], "searchIntent": "对比Single单线程与Multi多线程吞吐以评估4K缓冲与下载余量" },
+      { "slug": "cloudflare-speed-test", "url": "/tools/network/cloudflare-speed-test", "primaryKeyword": "丢包率测试", "secondaryKeywords": ["网络延迟测试", "Cloudflare Speed Test使用教程", "Cloudflare Speed Test结果怎么看", "网络抖动排查"], "searchIntent": "监测边缘Jitter抖动、P90延迟与双向丢包率评估线路稳定性" },
+      { "slug": "nexttrace", "url": "/tools/network/nexttrace", "primaryKeyword": "路由追踪", "secondaryKeywords": ["网络诊断", "NextTrace使用教程", "NextTrace检测方法", "NextTrace异常排查"], "searchIntent": "在本地终端可视化追踪三网去程跳点ASN与跨省绕路位置" },
+      { "slug": "ping-pe", "url": "/tools/network/ping-pe", "primaryKeyword": "网络延迟测试", "secondaryKeywords": ["网络诊断", "Ping.pe使用教程", "Ping.pe异常排查", "Ping.pe适用场景"], "searchIntent": "通过全球多点TCPing与MTR区分本地网络、跨境阻断或源站故障" },
+      { "slug": "mihomo-docs", "url": "/tools/network/mihomo-docs", "primaryKeyword": "Mihomo文档使用教程", "secondaryKeywords": ["网络工具大全", "Mihomo异常排查", "Mihomo适用场景", "MRS规则集检测方法"], "searchIntent": "查阅Mihomo内核YAML结构、DNS矩阵、Sniffer及MRS二进制规范" },
+      { "slug": "sing-box-docs", "url": "/tools/network/sing-box-docs", "primaryKeyword": "Sing-box官方文档使用教程", "secondaryKeywords": ["Sing-box检测方法", "Sing-box异常排查", "Sing-box适用场景", "SRS二进制规则配置"], "searchIntent": "查阅Sing-box统一JSON路由管道、Migration变更与SRS二进制配置" },
+      { "slug": "meta-rules-dat", "url": "/tools/network/meta-rules-dat", "primaryKeyword": "meta-rules-dat使用教程", "secondaryKeywords": ["meta-rules-dat检测方法", "meta-rules-dat异常排查", "meta-rules-dat适用场景", "GeoIP与GeoSite分流维护"], "searchIntent": "选型与引用每日自动构建的GeoIP/GeoSite及MRS/SRS开源规则库" }
+    ]
+  }
+}

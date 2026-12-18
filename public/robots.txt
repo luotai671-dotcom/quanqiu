@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /research/
+Allow: /articles/
+Allow: /services/
+Allow: /tools/
+Disallow: /go/
+
+Sitemap: https://quanqiujichang.mom/sitemap.xml

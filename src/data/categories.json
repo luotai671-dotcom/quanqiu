@@ -1,0 +1,21 @@
+{
+  "routeCategories": [
+    { "id": "all", "label": "全部线路架构" },
+    { "id": "IEPL", "label": "IEPL / 内网专线" },
+    { "id": "IPLC", "label": "IPLC 专线" },
+    { "id": "待核实", "label": "未提供 / 待核实" }
+  ],
+  "priceTiers": [
+    { "id": "all", "label": "全部价格带" },
+    { "id": "entry", "label": "低门槛起步（≤10元/月）" },
+    { "id": "mainstream", "label": "主流均衡（15–22元/月）" },
+    { "id": "premium", "label": "中高端档（24–30元/月）" }
+  ],
+  "rankingDimensions": [
+    { "key": "route", "label": "线路架构透明度", "weight": "30%", "note": "IEPL / 内网专线 / IPLC 架构登记明确度" },
+    { "key": "price", "label": "月付起步门槛", "weight": "25%", "note": "已核验最低月付单价（8元–30元/月梯度）" },
+    { "key": "protocol", "label": "现代协议适配", "weight": "20%", "note": "对 VLESS 及现代客户端内核的兼容性" },
+    { "key": "coupon", "label": "公开优惠信息", "weight": "15%", "note": "是否提供可核验参考优惠码与适用提示" },
+    { "key": "disclosure", "label": "档案核验与披露", "weight": "10%", "note": "未核实项是否如实标记、推广关系是否透明" }
+  ]
+}

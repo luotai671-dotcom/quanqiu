@@ -1,0 +1,31 @@
+{
+  "name": "global-airport-institute",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "全球机场研究所 (GLOBAL AIRPORT INSTITUTE) - 机场服务档案、线路技术解析、套餐价格观察与网络知识平台",
+  "scripts": {
+    "dev": "vite",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "generate:favicons": "node scripts/generate-favicons.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "verify": "node scripts/verify-build.mjs",
+    "audit:302": "node scripts/audit-302.mjs",
+    "audit:seo": "node scripts/audit-seo-20.mjs",
+    "audit:links": "node scripts/audit-links-resources.mjs",
+    "audit:all": "npm run verify && npm run audit:links && npm run audit:seo && npm run audit:302",
+    "setup:webmaster": "node scripts/configure-webmaster.mjs",
+    "build": "npm run generate:favicons && npm run build:client && npm run build:ssr && npm run prerender",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
