@@ -581,6 +581,7 @@ for (const htmlFile of [rootIndexPath, ...walkFiles(DIST_DIR, ['.html'])]) {
 for (const serverFile of [
   path.resolve('api/go/[id].js'),
   path.resolve('functions/go/[id].js'),
+  path.resolve('worker/index.js'),
   path.resolve('vite.config.js'),
   path.resolve('vercel.json'),
   path.resolve('netlify.toml')
@@ -590,6 +591,19 @@ for (const serverFile of [
     if (!srcText.includes(requiredToken)) {
       errors.push(`Redirect target ${serverFile} missing required setting/header: ${requiredToken}`);
     }
+  }
+}
+
+const wranglerJsoncPath = path.resolve('wrangler.jsonc');
+if (!fs.existsSync(wranglerJsoncPath)) {
+  errors.push('Missing wrangler.jsonc for Cloudflare Workers deployment');
+} else {
+  const wCfg = JSON.parse(fs.readFileSync(wranglerJsoncPath, 'utf-8'));
+  if (wCfg.main !== 'worker/index.js' || wCfg.assets?.directory !== './dist') {
+    errors.push('wrangler.jsonc must declare main: "worker/index.js" and assets.directory: "./dist"');
+  }
+  if (!Array.isArray(wCfg.assets?.run_worker_first) || !wCfg.assets.run_worker_first.includes('/go/*')) {
+    errors.push('wrangler.jsonc must configure assets.run_worker_first including "/go/*"');
   }
 }
 
